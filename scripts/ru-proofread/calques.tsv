@@ -321,3 +321,40 @@ api-дизайн	дизайн API / проектирование API	warn	calque
 слаб\w*\s+игрок	слабые сотрудники	warn	calque: weak players. Fine for players on a market
 верн\w*\s+(\S+\s+){0,3}?на\s+путь\b	вернуть в зелёный статус / снова выполнять в срок	warn	calque: back on track
 дела\w*\s+(людей|сотрудников|команд\w*|инженеров)\s+лучше	помогать людям становиться лучше	warn	calque: make people better
+
+# --- Zero to One (clarity pass)
+танцева\w*,?\s+пока\s+(играет|звучит)\s+музык\w*	скажите прямо: «пока рынок растёт, все рискуют»	warn	idiom: dance while the music plays
+привлека\w*\s+(лишн\w+\s+)?проверк\w*	привлекать лишнее внимание	warn	calque: draw scrutiny
+\bкличк\w*	ярлык / прозвище	warn	кличка is for animals; label, nickname
+свободн\w*\s+расход\w*	расходы на конкретные задачи (discretionary spending)	warn	calque: discretionary spending
+референсн\w*\s+клиент\w*	клиенты, которые уже успешно пользуются продуктом	warn	calque: reference customers
+\b(по|за)?гугли\w*	поискать в интернете	warn	slang: google it
+толка\w*\s+(приоритет|повестк)\w*	продвигать приоритеты	warn	calque: push priorities
+# --- The Hard Thing About Hard Things (clarity pass)
+пасова\w*\s+перед	прислушивались / принимали мнение	warn	calque: defer to
+из\s+центральн\w+\s+кастинг\w*	как из кино / типичный на вид	warn	idiom: straight out of central casting
+жизн\w+\s+в\s+больш\w+\s+город\w*	обычная жизнь растущей компании	warn	idiom: life in the big city
+карьерн\w+\s+вещ\w*	карьерные стимулы / карьерные цели	warn	calque: career things
+\bдерж\w*\s+качеств\w*	сохраняет качество	warn	calque: hold quality
+иска\w*\s+(\w+\s+)?в\s+зеркал\w*	виноват сам ...	warn	idiom: look in the mirror
+\bперв\w+\s+в\s+рынк\w*	первым на рынке	warn	calque: first in market
+(?:^|[.!?]\s+)дело\s+в\s+\w+\.	скажите, что именно и для кого	warn	empty opener: «Дело в X.»
+# --- The Innovator's Dilemma (clarity pass)
+теря\w*\s+отрыв\w*	уступить лидерство / отстать	warn	calque: lose the lead
+нужд\w*\s+(был\w*\s+)?закрыт\w*	нужды были удовлетворены	warn	slang: needs were covered
+на\s+неофициальн\w+\s+ресурс\w*	без официального бюджета	warn	calque: bootlegged resources
+прошл\w+\s+выбор\w*	решения, принятые в прошлом	warn	calque: past choices (выборы = elections)
+установивш\w+\s+(производител|компани|фирм|игрок|лидер)\w*	давно работающие компании / `established firm`	warn	calque: established firms
+ничего\s+не\s+(шло|пошло)\s+не\s+так	всё шло правильно	warn	calque: nothing went wrong
+платформ\w*\s+для\s+(атак|наступлени)\w*	с этой опорой пошли в ...	warn	calque: platform to attack
+(больше|нехватк\w*|не\s+хватает|недостат\w*)\s+видения	дальновидность	warn	calque: more vision
+товарн\w+\s+(кра|кон)\w*	самый малоприбыльный край рынка, где спорят только ценой	warn	calque: commodity end
+пойма\w*\s+(\w+\s+)?волн\w*	рано взяться за ...	warn	idiom: catch the wave
+закал[её]нн\w*	сложившийся (где-то)	warn	calque: forged by
+вед\w*\s+себя\s+классическ\w*	ведут себя так, как предсказывает теория	warn	calque: behave classically
+(по)?щупа\w*\s+рын\w*	входить в рынок осторожно	warn	calque: feel out the market
+сгора\w*\s+после	быстро теряют успех после ...	warn	slang: burn out after IPO
+двигател\w*\s+(переход|изменени|перемен)\w*	X запускает / ведёт к ...	warn	calque: engine of change
+власт\w*\s+клиент\w*	влияние клиентов	warn	calque: customer power
+в\s+двер\w*\s+вход\w*|вход\w*\s+в\s+двер\w*	на рынок приходят	warn	idiom: come in the door
+запах\w*\s+(технолог|продукт|успех|рынк|иде)\w*	признаки / похож на	warn	calque: smell of

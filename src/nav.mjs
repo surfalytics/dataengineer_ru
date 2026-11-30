@@ -179,6 +179,21 @@ export const topics = [
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/entrepreneurship/diary-of-a-ceo' } }],
           },
+          {
+            label: 'Zero to One',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/entrepreneurship/zero-to-one' } }],
+          },
+          {
+            label: 'The Hard Thing About Hard Things',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/entrepreneurship/the-hard-thing-about-hard-things' } }],
+          },
+          {
+            label: "The Innovator's Dilemma",
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/entrepreneurship/the-innovators-dilemma' } }],
+          },
         ],
       },
       {

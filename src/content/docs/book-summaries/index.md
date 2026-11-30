@@ -38,6 +38,9 @@ tags:
 | Предпринимательство | [The Startup Owner's Manual](/book-summaries/entrepreneurship/startup-owners-manual/) | Customer Development: как найти бизнес-модель стартапа через проверку гипотез |
 | Предпринимательство | [The Mom Test](/book-summaries/entrepreneurship/mom-test/) | Как говорить с клиентами и не получать ложных ответов |
 | Предпринимательство | [The Diary of a CEO](/book-summaries/entrepreneurship/diary-of-a-ceo/) | 33 закона бизнеса и жизни: личность, история, философия, команда |
+| Предпринимательство | [Zero to One](/book-summaries/entrepreneurship/zero-to-one/) | Как создать монополию на новом рынке, а не конкурировать на старом |
+| Предпринимательство | [The Hard Thing About Hard Things](/book-summaries/entrepreneurship/the-hard-thing-about-hard-things/) | Как руководить компанией, когда всё рушится: кризисы, сокращения, найм, культура, `wartime CEO` и истории Loudcloud и Opsware |
+| Предпринимательство | [The Innovator's Dilemma](/book-summaries/entrepreneurship/the-innovators-dilemma/) | Почему хорошо управляемые лидеры проигрывают `disruptive technology`: жёсткие диски, экскаваторы, сталь, `value network`, рамка RPV и кейс электромобиля |
 | Бизнес | [Lean Analytics](/book-summaries/business/lean-analytics/) | Как измерять стартап, метрики по бизнес-моделям и стадиям |
 | Бизнес | [Escaping the Build Trap](/book-summaries/business/escaping-the-build-trap/) | Как строится продукт: роль PM, стратегия, Product Kata, product-led компания |
 | Бизнес | [Measure What Matters](/book-summaries/business/measure-what-matters/) | Как ставить цели по системе `OKR`: фокус, согласованность, контроль прогресса, смелые цели, `CFR` и истории Intel, Google, YouTube |
