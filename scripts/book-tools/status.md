@@ -37,6 +37,7 @@ One row per book. Update it after every run or PR. `python3 -I scripts/book-tool
 | The Engineering Executive's Primer | `business/engineering-executives-primer` | 24 | done | 2026-11-16 | #110 | — |
 | Learning Spark, 2nd Edition | `engineering/learning-spark` | 12 | done | 2026-11-24 | #113 | — |
 | Measure What Matters | `business/measure-what-matters` | 21 | done | 2026-11-27 | #119 | — |
+| Потоковая обработка данных с Apache Flink | `engineering/stream-processing-with-apache-flink` | 11 | done | 2026-11-26 | #114 | — |
 | Practical Lakehouse Architecture | `engineering/practical-lakehouse-architecture` | 8 | done | 2026-11-27 | #117 | — |
 | Apache Iceberg: The Definitive Guide | `engineering/apache-iceberg-the-definitive-guide` | 14 | done | 2026-11-27 | #116 | — |
 | Zero to One: Notes on Startups, or How to Build the Future | `entrepreneurship/zero-to-one` | 16 | done | 2026-11-29 | #121 | — |

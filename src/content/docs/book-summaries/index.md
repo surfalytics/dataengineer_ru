@@ -26,6 +26,7 @@ tags:
 | Инжиниринг | [Data Pipelines with Apache Airflow](/book-summaries/engineering/data-pipelines-with-apache-airflow/) | Airflow 3: DAG, расписания, assets, операторы, тесты, production и безопасность |
 | Инжиниринг | [Apache Iceberg: The Definitive Guide](/book-summaries/engineering/apache-iceberg-the-definitive-guide/) | Как Iceberg хранит состояние таблицы, обрабатывает чтение и запись и поддерживает несколько движков. Каталоги, обслуживание и миграция |
 | Инжиниринг | [Learning Spark, 2-е издание](/book-summaries/engineering/learning-spark/) | Apache Spark: `DataFrame`, Spark SQL, оптимизация, Structured Streaming, Delta Lake, MLlib и MLflow. Код проверен на Spark 4.3 |
+| Инжиниринг | [Потоковая обработка данных с Apache Flink](/book-summaries/engineering/stream-processing-with-apache-flink/) | Время события, окна, состояние и эксплуатация. Примеры проверены на Flink 1.7.1. |
 | Инжиниринг | [Data Engineering Design Patterns](/book-summaries/engineering/data-engineering-design-patterns/) | Около 70 паттернов: загрузка, идемпотентность, ошибки, качество, наблюдаемость |
 | Инжиниринг | [Data Quality Fundamentals](/book-summaries/engineering/data-quality-fundamentals/) | Качество данных: data downtime, тесты, мониторинг, lineage, SLA, инциденты, data mesh. SQL-практика на DuckDB |
 | Инжиниринг | [The DataOps Way to Data Quality and Data Observability](/book-summaries/engineering/dataops-way-to-data-quality/) | Проверки данных в производстве и разработке, наблюдаемость, разбор инцидентов и выбор инструментов. 63 главы |
