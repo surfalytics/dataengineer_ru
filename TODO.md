@@ -62,7 +62,7 @@ Each planned course already has a page «О курсе» on the site (summary, l
 - [ ] CS193T. About $23.
 - [x] C support for lecture pages (2026-11-30): skill section "C code", `check_code.py` and `run_code.py` compile with `clang` and run `.c` and `.js` files.
 - [x] CS50x, all 12 lectures, 2026-11-30. $43 with prep and Python tasks. Owner's rule: clarity first, size only a guide (about 20% of the transcript). Pages 13-30%. Python tasks in every lecture (lecture 10: recap tasks).
-- [ ] CS50 AI with Python (Brian Yu, `PLhQjrBD2T381PopUTYtMSstgk-hsTGkVm`, 7 lectures, about 12 h) and CS50P lectures 5-9 (unit tests, files, regex, OOP, et cetera; lectures 0-4 repeat CS50x lecture 6). Owner's decision 2026-11-30: separate courses, not merged into CS50x; connect them with a learning path on the overview pages. In progress.
+- [x] CS50 AI with Python (7 lectures, $24) and CS50P lectures 5-9 ($16), 2026-11-30. Separate courses, connected by the «Путь по CS50» table on each overview page (CS50x → CS50P → CS50 AI → CME295).
 
 When a course starts, its first run turns the «О курсе» page into the full overview (see `.claude/skills/lecture-summary/references/lead.md`). Then remove the «скоро» badge in `src/nav.mjs` and change «Статус» in `src/content/docs/lecture-summaries/index.md`.
 

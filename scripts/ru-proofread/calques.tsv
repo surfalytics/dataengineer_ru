@@ -369,3 +369,18 @@ api-дизайн	дизайн API / проектирование API	warn	calque
 пруд\s+пруди	очень много	warn	idiom
 вста\w*\s+на\s+ноги	освоиться	warn	idiom: get one's footing
 выйд\w*\s+на\s+выходе	что получится на выходе / какой будет ответ	warn	tautology
+
+# --- from the lecture summaries (Harvard CS50 AI, 2026-11)
+говорит\s+о\s+том,?\s+что	говорит, что / называет это	warn	wordy: talks about the fact that
+безлик\w+\s+состояни	абстрактные состояния	warn	calque: faceless states
+выход\w*\s+из-под\s+контрол	растёт слишком быстро	warn	idiom: gets out of hand
+сам\w+\s+част\w+\s+ошибк\w*\s+новичк	частая ошибка (только если источник так говорит)	warn	invented claim
+тест\w*\s+с\s+точност\w+\s+\d	тест, который находит N% больных	warn	sensitivity is not accuracy
+пада\w*\s+на\s+\d[^.]{0,40}потом\s+на\s+\d	падает до N, потом до M	warn	drops to: «до», not «на»
+жив\s+ли\s+(этот\s+|эта\s+)?(путь|ветк|вариант)	ведёт ли этот путь к решению	warn	slang: is this path alive
+прилипа\w*\s+к	застревает на / держится за	warn	calque: sticks to
+в\s+сантиметре\s+от	совсем рядом с	warn	metaphor: a centimetre from
+на\s+сч[её]тах	на выходах / с числами	warn	calque: scores ≠ счёты
+(более\s+)?высок\w+\s+признак	более сложные признаки	warn	calque: higher-level features
+размазыва\w*	распределяют	warn	slang: smear meaning over a vector
+тем\s+(это\s+)?больнее	тем сильнее это мешает	warn	metaphor: the more it hurts

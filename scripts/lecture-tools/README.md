@@ -139,3 +139,12 @@ Third run: Harvard CS50x 2025, all 12 lectures (2-3 hours each, 302K words), 202
 
 - One 2-3 hour lecture costs about $3 at 13-30% of the transcript.
 - After the registers merge, run `check.py --glossary` on all pages: writers could not see each other's new terms.
+
+Fourth run: Harvard CS50 AI (7 lectures, 145K words) and CS50P lectures 5-9 (5 lectures, 110K words) in parallel, 2026-11-30. Same CS50 size rule; CS50P ran with `skipCourse` and got its Course step after CS50 AI, so the two runs did not edit `src/nav.mjs` at the same time.
+
+| Course | Prep | Run | Course step | Term pass | Total | Pages |
+|---|---|---|---|---|---|---|
+| CS50 AI | 0.85 | 22.37 (41 agents) | in the run | 1.12 | 24.34 | 22-32% |
+| CS50P | 0.78 | 12.66 (30 agents) | 1.79 | 0.64 | 15.87 | 15-24% |
+
+- A 1 h 45 min lecture costs about $3.2; a 2 h lecture about $3.

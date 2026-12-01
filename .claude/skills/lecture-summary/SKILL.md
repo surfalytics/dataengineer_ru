@@ -224,7 +224,7 @@ For courses that teach C (CS50x lectures 1-5).
 
 - Show how to compile and run once per page: `clang -o hello hello.c`, then `./hello`. The course uses `make hello`: say that `make` calls `clang` for you.
 - A short piece of syntax (`counter++;`) is a cut of a full program in a file: the check finds it there. A block that cannot run (it needs `cs50.h`, a browser) starts with `// не запускается: <причина>`.
-- Python files read input from `# stdin: ...` lines in the same way. JavaScript files (`.js`) run with `node`: only code without a page (no `document`). Browser code is an `html` or `js` block with `// не запускается: нужен браузер`.
+- Python files read input from `# stdin: ...` lines in the same way. The check runs Python with `-E -s`, so a file can import its neighbour (`from lec05_calculator import square`) as with `python3 file.py`: never add `sys.path` lines to page code. A file that cannot run here (a library we do not install) starts with `# не запускается: <причина>` and keeps the `lecNN_` name; the check compares its code only. JavaScript files (`.js`) run with `node`: only code without a page (no `document`). Browser code is an `html` or `js` block with `// не запускается: нужен браузер`.
 
 ### Practice
 

@@ -42,6 +42,17 @@ CS50 начинает с самого начала: как компьютер з
 - Компьютер, на котором можно поставить компилятор (`compiler`) C, то есть `clang`, и Python. При этом все примеры конспекта работают без библиотеки (`library`) курса `cs50.h`.
 - Для закрепления: наши практикумы [Базовый минимум Python](/practice/python/), [SQL](/practice/sql/) и [командная строка](/practice/cli/).
 
+## Путь по CS50
+
+На сайте есть конспекты трёх курсов CS50. Это отдельные курсы, и их удобно проходить по порядку. Четвёртый шаг ведёт дальше, в курс Stanford CME295.
+
+| Шаг | Курс | Что даёт |
+|---|---|---|
+| 1 | **CS50x: Introduction to Computer Science** (вы здесь) | Основы информатики: как компьютер хранит данные, C, алгоритмы, память, Python, SQL и веб |
+| 2 | [CS50P: Introduction to Programming with Python](/lecture-summaries/cs/harvard-cs50p/) | Python глубже: тесты, работа с файлами, регулярные выражения (`regular expression`), классы (`class`) |
+| 3 | [CS50 AI: Introduction to Artificial Intelligence with Python](/lecture-summaries/ai/harvard-cs50-ai/) | Алгоритмы AI на Python: поиск, логика, вероятность, машинное обучение (`machine learning`), нейросети (`neural network`) |
+| 4 | [Stanford CME295: Transformers and Large Language Models](/lecture-summaries/ai/stanford-cme295/) | Как устроены трансформер (`transformer`) и `LLM` (большие языковые модели) |
+
 ## Зачем проходить
 
 - Понять, что происходит внутри компьютера: биты, байты, адреса (`address`) и память.

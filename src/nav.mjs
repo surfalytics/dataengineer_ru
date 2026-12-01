@@ -278,6 +278,11 @@ export const topics = [
             collapsed: true,
             items: [{ autogenerate: { directory: 'lecture-summaries/ai/stanford-cme295' } }],
           },
+          {
+            label: 'CS50 AI: Introduction to AI with Python',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'lecture-summaries/ai/harvard-cs50-ai' } }],
+          },
           // Курсы со значком «скоро»: пока есть только страница «О курсе». Значок убирают, когда выходит первая лекция.
           {
             label: 'CS336: Language Modeling from Scratch',
@@ -306,6 +311,11 @@ export const topics = [
             label: 'CS50x: Introduction to Computer Science',
             collapsed: true,
             items: [{ autogenerate: { directory: 'lecture-summaries/cs/harvard-cs50x' } }],
+          },
+          {
+            label: 'CS50P: Introduction to Programming with Python',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'lecture-summaries/cs/harvard-cs50p' } }],
           },
         ],
       },
