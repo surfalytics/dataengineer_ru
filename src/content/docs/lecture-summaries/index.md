@@ -22,10 +22,12 @@ tags:
 | Раздел | Курс | О чём | Статус |
 |---|---|---|---|
 | AI и ML | [Stanford CME295: Transformers and Large Language Models](/lecture-summaries/ai/stanford-cme295/) | Как устроены трансформер и `LLM`: токены, внимание (`attention`), обучение, `RL` (обучение с подкреплением), `inference` (работа обученной модели), агенты (`agent`), оценка. 7 лекций | все 7 лекций |
+| AI и ML | [Harvard CS50 AI: Introduction to Artificial Intelligence with Python](/lecture-summaries/ai/harvard-cs50-ai/) | Основы `AI` (искусственный интеллект) на Python: поиск, логика, вероятность, оптимизация, машинное обучение, нейросети и обработка языка. 7 лекций | все 7 лекций |
 | AI и ML | [Stanford CS336: Language Modeling from Scratch](/lecture-summaries/ai/stanford-cs336/) | Как построить `LLM` с нуля: токенизатор (`tokenizer`), трансформер, GPU, данные, обучение. 18 лекций | скоро |
 | AI и ML | [Stanford CS329Z: Engineering AI Agents](/lecture-summaries/ai/stanford-cs329z/) | Как строить AI-агентов: RAG, вызов инструментов (`tool calling`), MCP, DSPy, память, оценка. 12 лекций | скоро |
 | AI и ML | [Stanford CS193T: Thinking with AI](/lecture-summaries/ai/stanford-cs193t/) | Как работать с AI без программирования: `prompt` (запрос к модели), источники, агенты, риски, цена. 8 лекций | скоро |
 | Computer Science | [Harvard CS50x: Introduction to Computer Science](/lecture-summaries/cs/harvard-cs50x/) | Введение в информатику: Scratch, C, алгоритмы, память, Python, `SQL` (язык запросов к базам данных), веб, Flask и `AI`. 12 лекций | все 12 лекций |
+| Computer Science | [Harvard CS50P: Introduction to Programming with Python](/lecture-summaries/cs/harvard-cs50p/) | Python для тех, кто знает основы: модульные тесты (`unit test`) и `pytest`, файлы и `CSV`, регулярные выражения (`regular expression`), классы (`class`) и генераторы (`generator`). 10 лекций | лекции 5–9 |
 
 ## Как устроен конспект
 

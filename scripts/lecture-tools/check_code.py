@@ -5,7 +5,8 @@
 
 For every <code dir>/<prefix>_*.py, *.c and *.js: the file's text must be a block on the page
 (```python, ```c, ```js), and the program's real output must be in a ```text block on the page.
-C is compiled with clang, JS runs with node. Directive lines in a file (// stdin: 3, // args: Alice...)
+C is compiled with clang, JS runs with node. A file with «не запускается: <причина>» in a comment in its
+first 3 lines is not run; only its code is compared. Directive lines in a file (// stdin: 3, // args: Alice...)
 set how it runs: see scripts/book-tools/check_code.py. The page may show the code without them.
 Lines of a ```text block that start with "$ " show a command and are not compared.
 Prints one line per file and exits 1 if any file differs. Run it after every edit of a page with code.
@@ -16,7 +17,7 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "book-tools"))
-from check_code import missing_lines, run_file, strip_directives  # noqa: E402
+from check_code import NOTRUN, missing_lines, run_file, strip_directives  # noqa: E402
 
 FENCE = {".py": ("python", "py"), ".c": ("c",), ".js": ("js", "javascript")}
 
@@ -40,6 +41,11 @@ def main():
         src = f.read_text(encoding="utf-8")
         shown = {s.rstrip("\n") + "\n" for s in (src, strip_directives(src))}   # with or without directive lines
         code_ok = any(b in shown for lang, b in blocks if lang in FENCE[f.suffix])
+        head = "\n".join(strip_directives(src).splitlines()[:3]).lower()
+        if NOTRUN.search(head):     # needs a GPU, a paid API, a library we do not install: the page says so
+            print(f"{'ok  ' if code_ok else 'DIFF'}  {f.name}: code {'ok' if code_ok else 'not on page or changed'}, not run ({head.splitlines()[0][:60]})")
+            bad += not code_ok
+            continue
         r = run_file(f, runner=a.python, repeat=1)
         if r["status"] != "ok":
             print(f"FAIL  {f.name}: {r['detail']}")

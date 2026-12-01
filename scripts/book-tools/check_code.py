@@ -31,7 +31,8 @@ A file can set how it runs with directive lines, usually at the top ("#" in Pyth
                              run once, check the exit code, do not compare the output
 The page shows the code without these lines: a block may equal the file with or without them.
 C is compiled without them, so compiler messages give the line numbers of the code on the page.
-The Python runner gets "-I <script> [args]" (it must accept python3 arguments).
+The Python runner gets "-E -s <script> [args]" (it must accept python3 arguments): like -I, it ignores
+PYTHON* variables and the user site-packages, but the script's folder stays importable, as with "python3 file.py".
 C and JS programs run in an empty temp folder, so files they write do not land in the repo.
 C and JS output = stdout + stderr. Python output = stdout.
 
@@ -190,7 +191,7 @@ def run_file(path, runner="python3", repeat=2, timeout=600, cc="clang"):
         elif path.suffix == ".js":
             cmd = ["node", str(path.resolve()), *h["args"]]
         else:
-            cmd, cwd = shlex.split(runner) + ["-I", str(path), *h["args"]], None
+            cmd, cwd = shlex.split(runner) + ["-E", "-s", str(path), *h["args"]], None
         outs = []
         for seed in range(1, (1 if varies else repeat) + 1):
             env = {**os.environ, **h["env"], "PYTHONHASHSEED": str(seed * 7919)}

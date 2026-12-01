@@ -32,6 +32,8 @@ tags:
 
 Весь код лекции лежит в папке [scripts/cs50x-code](https://github.com/surfalytics/dataengineer_ru/tree/main/scripts/cs50x-code) (файлы `lec06_*.py`). Запускайте их так: `python lec06_hello.py` (на macOS и Linux команда обычно называется `python3`). Все примеры написаны без библиотеки (`library`) CS50: ей нужна отдельная установка, а в Python есть `input`.
 
+Эта лекция даёт основы Python за два часа. Глубже язык разбирает отдельный курс: в [конспекте CS50P](/lecture-summaries/cs/harvard-cs50p/) есть тесты, работа с файлами, регулярные выражения (`regular expression`) и классы (`class`).
+
 ![Кирпичики C и их записи в Python: печать, переменная, условие, «или», цикл, массив, сравнение строк](/assets/harvard-cs50x/lec06-c-python.png)
 
 На рисунке слева стоят знакомые конструкции C, справа их запись в Python. Каждый раздел лекции разбирает одну такую пару.
