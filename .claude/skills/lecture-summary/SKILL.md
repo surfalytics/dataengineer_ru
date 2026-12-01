@@ -14,7 +14,7 @@ It works like the `book-summary` skill. This file covers what is different. For 
 - **Reader:** a Russian-speaking data engineer who has NOT watched the lecture and may not know the field.
 - **Goal: learn the fundamentals.** After a lecture page the reader understands the main ideas of the lecture: what they are, why they matter, and how they work. The page teaches. It does not only list what the lecturer said.
 - **Detailed summary, not a transcript.** Keep every main idea, definition, argument, number, example and warning. Keep the lecture's order. Cut filler, jokes, repeats, logistics and pauses in live coding.
-- **Size target: 30-40% of the transcript, aim for 35%.** These courses teach fundamentals, so quality beats a short page (the owner's decision, 2026-11-24; it was 15-25%). Use the room to explain: each main concept gets what it is, why it is needed, how it works, and an example or a small calculation. Do not use it for filler, jokes or repeats of the lecturer. A 75-minute lecture has about 11,000 words, so its page has 3,300-4,400 words. Count with `python3 -I scripts/book-tools/words.py --target 30-40 --source <lecNN.md> <page.md>`, not by eye.
+- **Size target: 30-40% of the transcript, aim for 35%** (a course can set its own range with the workflow option `size`; then the range in the writer prompt wins). These courses teach fundamentals, so quality beats a short page (the owner's decision, 2026-11-24; it was 15-25%). Use the room to explain: each main concept gets what it is, why it is needed, how it works, and an example or a small calculation. Do not use it for filler, jokes or repeats of the lecturer. A 75-minute lecture has about 11,000 words, so its page has 3,300-4,400 words. Count with `python3 -I scripts/book-tools/words.py --target 30-40 --source <lecNN.md> <page.md>`, not by eye.
 - **Clear first.** Clarity beats brevity. The clarity pass may take the page up to 45%.
 
 ### Teach, not just retell
@@ -49,6 +49,7 @@ The reader learns each term in Russian and in English: Russian to understand it,
 - Headings and diagram labels use the leading form only, without brackets.
 - The table `## Ключевые термины` shows both languages: Термин | English | Значение.
 - The course glossary has the line `<!-- ru-proofread: two-languages -->`. With it, `check.py --glossary` warns `first-mention` when a first mention has one language only, and `term-lead` when the English form of a term where Russian leads comes back outside brackets.
+- Everyday words that are only sometimes terms («схема» is also a picture, «множество» also means «много», «элемент массива», «строка кода») go to a second table at the end of the glossary, with the column «Форма термина» instead of «Как пишем». `check.py` keeps their bans but does not check their first mention: in the main table they give a false warning on almost every page.
 
 ### Spoken source: what is different from a book
 
@@ -129,12 +130,14 @@ The same rules as for books: never `haiku` for Russian text, never `xhigh` or `m
 - `videos: ["<URL or ID>", ...]` instead of `playlist` takes single videos, in your order.
 - **Test first:** run step 3 with `"only": [2]` and read the page. Lecture 1 is often mostly logistics, so it is a poor test.
 - **Publish lectures one by one:** add `"publish": true` to a run with `only`. The Course and Build steps then run too: the overview lists every lecture of the course, links the written ones and marks the others «скоро». Links between lectures point only to written pages. The next run with `publish` adds the missing «Следующая» links.
+- **Size and practice per course:** `"size": {"lo": 15, "hi": 40, "aim": 25, "draftMax": 32, "flowMax": 40, "clarityMax": 40}` changes the size range (default 30-40%, aim 35%). Use it when the owner asks for a different size, for example for 2-3 hour lectures with long demos. A lecture in `lectures` can have its own `"practice"` (`python`, `c`, `duckdb`, `none`).
 - **Rerun, some lectures only, review only, models:** the same options as `book-summary`: `"redo": true`, `"only": [3, 5]`, `"reviewOnly": true`, `"checkCode": true`, `"codeRunner"`, `"fullReport": true`, `"models": {"write": "opus/high"}`, `"notes"`, `"courseNotes"`. Model keys: `status`, `write`, `diagrams`, `size`, `review`, `flow`, `clarity`, `codecheck`, `code`, `registers`, `course`, `build`.
 - **Code check:** with `checkCode`, the script `scripts/book-tools/check_code.py` runs every python and SQL block and compares the outputs with the page. An agent starts only for the blocks it flags. The runner is `codeRunner` (a venv python or a Docker wrapper), or by default a shared venv `<scratch>/venv-code` made from `requirements.txt`. Set up the environment before the test lecture. Stage markers are `<scratch>/state/lecNN.<stage>.done`.
 - `only` means different things: in `lecture-prep` it is a string of playlist positions (`"1-5,8"`), in `lecture-summary` a list of lecture numbers (`[3, 5]`).
 - **Status file:** every run updates the course's row in `scripts/lecture-tools/status.md`. Add the PR number: `python3 -I scripts/book-tools/status.py <slug> --kind lecture --pr "#N"`.
 - **Cost** (measured on CME295 lecture 1): about $2.30 per lecture (write, review, clarity), plus about $1.50 for the Course step of each run and $0.80 for the prep. So write several lectures in one run. Numbers: `scripts/lecture-tools/README.md`.
 - If the workflow name is not found, start a new session or pass `scriptPath: ".claude/workflows/<name>.js"`.
+- **Long args** (12+ lectures with notes): write `next.args` to a JSON file in the scratchpad and make a copy of `lecture-summary.js` there with `const a = { ...BASE, ...(args || {}) }`, where `BASE` is that JSON. Then run the copy with `scriptPath` and small args like `{"only": [1]}`. CS50x ran this way.
 
 ## Lecture steps (writer)
 
@@ -195,15 +198,42 @@ The lecture's slides and board drawings are its figures. Use the `diagrams` skil
 
 ## Code and practice
 
-- **Code from the lecture.** If the lecturer shows code (live coding, a notebook, an "executable lecture"), write our own short version that shows the same idea: `scripts/<prefix>-code/lecNN_<name>.py`, our names, our data, comments in Russian. Python with the standard library or `numpy`. Pin versions in `requirements.txt`. No GPU, no paid API keys, no large model downloads. If the idea needs a GPU or a big model, show a tiny version that runs on a laptop and say so.
-- **Real output only.** Run the script, paste its real output under the code as `text`. Check it is the same on every run: `python3 -I scripts/book-tools/same_output.py <script.py>`.
+- **Code from the lecture.** If the lecturer shows code (live coding, a notebook, an "executable lecture"), write our own short version that shows the same idea: `scripts/<prefix>-code/lecNN_<name>.py` (or `.c`, `.js`, see below), our names, our data, comments in Russian. Python with the standard library or `numpy`. Pin versions in `requirements.txt`. No GPU, no paid API keys, no large model downloads. If the idea needs a GPU or a big model, show a tiny version that runs on a laptop and say so.
+- **Real output only.** Run all files of the lecture in one command and paste the real output under each code block as `text`: `python3 -I scripts/book-tools/run_code.py --python <venv>/bin/python scripts/<prefix>-code/lecNN_*`. It runs each file twice and says `same x2` or shows the problem. For a closer check: `python3 -I scripts/book-tools/same_output.py <file>` (6 runs).
 - **Check the page against the files:** `python3 -I scripts/lecture-tools/check_code.py <page.md> scripts/<prefix>-code --prefix lecNN --python <venv>/bin/python` prints `ok` for every file. Run it again after any edit of a code block.
+- A `text` block may show the command before the output: lines that start with `$ ` (`$ ./hello`, `$ echo 3 | ./mario`) are not compared with the real output.
 - You may build the page from a template with an embed script, but do not commit that script: its template stays in the scratchpad, and after proofreading the page itself is the source.
-- **Practice** (the `practice` value of the course plan):
+
+### C code
+
+For courses that teach C (CS50x lectures 1-5).
+
+- **Files:** `scripts/<prefix>-code/lecNN_<name>.c`. Standard C (C17) and the standard library only. No `cs50.h`: it is not installed on a reader's computer. Say once on the page what the course library does (`get_int`, `get_string`), then use `scanf`, `fgets`, `argv` or fixed data.
+- **How the check runs it:** `clang -std=c17 -Wall -Werror -O0 ... -lm`, then the program, in an empty temp folder. Output = stdout + stderr.
+- **Directive lines** in the file tell the check how to run it. The page shows the code without them, and line numbers in compiler messages match the code on the page:
+
+| Line | Meaning |
+|---|---|
+| `// stdin: 3` | One line of input. Several lines give several input lines. Do not print prompts like `Height: ` in such programs: piped input is not shown, so the output looks broken. Show the run as `$ echo 3 \| ./mario` |
+| `// args: Alice` | Command-line arguments: `argv[1]` = `Alice` |
+| `// exit: 1` | The expected exit code (default 0), or `any` |
+| `// cflags: -fsanitize=address -g` | Extra compiler flags, for example AddressSanitizer instead of `valgrind` |
+| `// file: hello.c` | The file name in compiler messages |
+| `// expect: compile-error` | The code must not compile. The compiler message is the output: use it to show a typical error |
+| `// output: varies` | Addresses, garbage values: the program runs once and its output is not compared. Say on the page that the reader will see other numbers |
+
+- Show how to compile and run once per page: `clang -o hello hello.c`, then `./hello`. The course uses `make hello`: say that `make` calls `clang` for you.
+- A short piece of syntax (`counter++;`) is a cut of a full program in a file: the check finds it there. A block that cannot run (it needs `cs50.h`, a browser) starts with `// не запускается: <причина>`.
+- Python files read input from `# stdin: ...` lines in the same way. JavaScript files (`.js`) run with `node`: only code without a page (no `document`). Browser code is an `html` or `js` block with `// не запускается: нужен браузер`.
+
+### Practice
+
+The `practice` value of the course plan. A lecture can override it with its own `practice` (CS50x: C in lectures 1-5, Python in 6, DuckDB in 7). Python is the language of a data engineer, so a lecture with practice in another language can get Python tasks after its own: CS50x lectures 1-5 have tasks 1-3 in C and 4-6 in Python, lecture 7 has SQL and then Python.
 
 | `practice` | Courses | `## Практика` |
 |---|---|---|
 | `python` | Programming, ML, LLM (CS336, CME295, CS50 Python) | 2-3 small tasks in Python. Each solution is a file `lecNN_task<k>.py`, shown in `<details><summary>Решение</summary>` with its real output |
+| `c` | C programming (CS50x lectures 1-5) | 2-3 small tasks in C. Each solution is a file `lecNN_task<k>.c`, shown the same way |
 | `duckdb` | Databases and SQL (CS50 SQL, CMU 15-445) | 2-3 SQL tasks. Follow `.claude/skills/book-summary/references/duckdb-practice.md`. Check: `python3 scripts/kimball-diagrams/check_sql.py <page.md>` prints `OK` |
 | `none` | Theory, talks, management | No `## Практика` section |
 

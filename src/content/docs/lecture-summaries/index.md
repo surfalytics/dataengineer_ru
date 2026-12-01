@@ -25,12 +25,12 @@ tags:
 | AI и ML | [Stanford CS336: Language Modeling from Scratch](/lecture-summaries/ai/stanford-cs336/) | Как построить `LLM` с нуля: токенизатор (`tokenizer`), трансформер, GPU, данные, обучение. 18 лекций | скоро |
 | AI и ML | [Stanford CS329Z: Engineering AI Agents](/lecture-summaries/ai/stanford-cs329z/) | Как строить AI-агентов: RAG, вызов инструментов (`tool calling`), MCP, DSPy, память, оценка. 12 лекций | скоро |
 | AI и ML | [Stanford CS193T: Thinking with AI](/lecture-summaries/ai/stanford-cs193t/) | Как работать с AI без программирования: `prompt` (запрос к модели), источники, агенты, риски, цена. 8 лекций | скоро |
-| Computer Science | [Harvard CS50x: Introduction to Computer Science](/lecture-summaries/cs/harvard-cs50x/) | Введение в информатику: C, алгоритмы, память, Python, SQL, веб. 12 лекций | скоро |
+| Computer Science | [Harvard CS50x: Introduction to Computer Science](/lecture-summaries/cs/harvard-cs50x/) | Введение в информатику: Scratch, C, алгоритмы, память, Python, `SQL` (язык запросов к базам данных), веб, Flask и `AI`. 12 лекций | все 12 лекций |
 
 ## Как устроен конспект
 
 - **Обзор курса:** о чём курс, что знать заранее, карта лекций и главные идеи.
 - **Страница лекции:** главная мысль, разбор по темам в порядке лекции и ссылки ▶ на нужную минуту видео.
 - **Схемы:** наши собственные схемы для сложных механизмов, например внимания, с подписями на русском.
-- **Практика:** небольшие задачи на Python с решениями. При этом код запускается на обычном компьютере.
+- **Практика:** небольшие задачи на Python, C или `SQL` с решениями. Код запускается на обычном компьютере.
 - **Вопросы для самопроверки:** у каждого вопроса есть короткий ответ под спойлером.
