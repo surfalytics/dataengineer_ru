@@ -8,8 +8,9 @@ Helpers for book summaries (`book-summary` skill) and the `book-prep` / `book-su
 | `words.py` | Prose words of a page or source; with `--source`, page size in % (target 20-40%, or `--target 30-40` for lectures) |
 | `pipeline_state.py` | Stage markers and page size per chapter, as JSON, for the workflow's Status step |
 | `status.py` | Updates one row of `status.md` (books) or, with `--kind lecture`, of `scripts/lecture-tools/status.md` |
-| `same_output.py` | Runs a script 6 times, prints `same x6` or the first difference |
-| `check_code.py` | Runs every python and SQL block of a page (python through `--runner`) and compares outputs with the page. Agents get only the flagged blocks |
+| `same_output.py` | Runs a script 6 times, prints `same x6` or the first difference. Takes `.py`, `.c` and `.js` |
+| `run_code.py` | Runs `.py`, `.c` (compiled with `clang`) and `.js` (`node`) files as the page check does, twice each, and prints their real output to paste on the page |
+| `check_code.py` | Runs every python, C, JavaScript and SQL block of a page (python through `--runner`, C through `clang`, JS through `node`) and compares outputs with the page. Directive lines in a file (`// stdin: 3`, `// args: Alice`, `// output: varies`) set how it runs. Agents get only the flagged blocks |
 | `merge_registers.py` | Merges the per-chapter glossary, figures and code README parts into the registers |
 | `contact_sheet.mjs` | Up to 12 PNGs on one image with file names, for one `Read` |
 | `token_usage.py` | Tokens and estimated API cost per agent and phase of a workflow run |

@@ -24,10 +24,12 @@ tags:
 | Инжиниринг | [Designing Data-Intensive Applications, 2-е издание](/book-summaries/engineering/designing-data-intensive-applications/) | Как устроены базы данных и распределённые системы: хранение, репликация, `sharding`, транзакции, консенсус, пакеты и потоки, этика данных. 14 глав |
 | Инжиниринг | [DuckDB: Up and Running](/book-summaries/engineering/duckdb-up-and-running/) | DuckDB: CSV, Parquet, JSON, Polars, JupySQL, удалённые данные, MotherDuck. SQL-практика |
 | Инжиниринг | [Data Pipelines with Apache Airflow](/book-summaries/engineering/data-pipelines-with-apache-airflow/) | Airflow 3: DAG, расписания, assets, операторы, тесты, production и безопасность |
+| Инжиниринг | [Apache Iceberg: The Definitive Guide](/book-summaries/engineering/apache-iceberg-the-definitive-guide/) | Как Iceberg хранит состояние таблицы, обрабатывает чтение и запись и поддерживает несколько движков. Каталоги, обслуживание и миграция |
 | Инжиниринг | [Learning Spark, 2-е издание](/book-summaries/engineering/learning-spark/) | Apache Spark: `DataFrame`, Spark SQL, оптимизация, Structured Streaming, Delta Lake, MLlib и MLflow. Код проверен на Spark 4.3 |
 | Инжиниринг | [Потоковая обработка данных с Apache Flink](/book-summaries/engineering/stream-processing-with-apache-flink/) | Время события, окна, состояние и эксплуатация. Примеры проверены на Flink 1.7.1. |
 | Инжиниринг | [Data Engineering Design Patterns](/book-summaries/engineering/data-engineering-design-patterns/) | Около 70 паттернов: загрузка, идемпотентность, ошибки, качество, наблюдаемость |
 | Инжиниринг | [Data Quality Fundamentals](/book-summaries/engineering/data-quality-fundamentals/) | Качество данных: data downtime, тесты, мониторинг, lineage, SLA, инциденты, data mesh. SQL-практика на DuckDB |
+| Инжиниринг | [The DataOps Way to Data Quality and Data Observability](/book-summaries/engineering/dataops-way-to-data-quality/) | Проверки данных в производстве и разработке, наблюдаемость, разбор инцидентов и выбор инструментов. 63 главы |
 | Инжиниринг | [Analytics Engineering with SQL and dbt](/book-summaries/engineering/analytics-engineering-with-sql-and-dbt/) | Analytics engineering на `dbt`: моделирование данных, SQL, модели, тесты, документация, `incremental`, `snapshot`, `semantic layer`. SQL-практика на DuckDB |
 | Инжиниринг | [Practical Lakehouse Architecture](/book-summaries/engineering/practical-lakehouse-architecture/) | Архитектура lakehouse, открытые форматы, каталоги, движки, безопасность и миграция. Восемь глав Early Release |
 | Инжиниринг | [Redefining Data Engineering with AI](/book-summaries/engineering/redefining-data-engineering-with-ai/) | Инжиниринг данных в эпоху AI: data governance, AI slop, LLM, RAG, MCP, агенты. Early Release, вышли главы 1–2 |
@@ -38,8 +40,12 @@ tags:
 | Предпринимательство | [The Startup Owner's Manual](/book-summaries/entrepreneurship/startup-owners-manual/) | Customer Development: как найти бизнес-модель стартапа через проверку гипотез |
 | Предпринимательство | [The Mom Test](/book-summaries/entrepreneurship/mom-test/) | Как говорить с клиентами и не получать ложных ответов |
 | Предпринимательство | [The Diary of a CEO](/book-summaries/entrepreneurship/diary-of-a-ceo/) | 33 закона бизнеса и жизни: личность, история, философия, команда |
+| Предпринимательство | [Zero to One](/book-summaries/entrepreneurship/zero-to-one/) | Как создать монополию на новом рынке, а не конкурировать на старом |
+| Предпринимательство | [The Hard Thing About Hard Things](/book-summaries/entrepreneurship/the-hard-thing-about-hard-things/) | Как руководить компанией, когда всё рушится: кризисы, сокращения, найм, культура, `wartime CEO` и истории Loudcloud и Opsware |
+| Предпринимательство | [The Innovator's Dilemma](/book-summaries/entrepreneurship/the-innovators-dilemma/) | Почему хорошо управляемые лидеры проигрывают `disruptive technology`: жёсткие диски, экскаваторы, сталь, `value network`, рамка RPV и кейс электромобиля |
 | Бизнес | [Lean Analytics](/book-summaries/business/lean-analytics/) | Как измерять стартап, метрики по бизнес-моделям и стадиям |
 | Бизнес | [Escaping the Build Trap](/book-summaries/business/escaping-the-build-trap/) | Как строится продукт: роль PM, стратегия, Product Kata, product-led компания |
+| Бизнес | [Measure What Matters](/book-summaries/business/measure-what-matters/) | Как ставить цели по системе `OKR`: фокус, согласованность, контроль прогресса, смелые цели, `CFR` и истории Intel, Google, YouTube |
 | Лидерство | [The Manager's Path](/book-summaries/business/managers-path/) | Путь от ментора и техлида до CTO: встречи 1:1, команды, менеджеры, стратегия, культура |
 | Лидерство | [Staff Engineer](/book-summaries/business/staff-engineer/) | Техническая линия роста после Senior: архетипы Staff-инженера, стратегия, качество, влияние, повышение и 14 историй |
 | Лидерство | [The Staff Engineer's Path](/book-summaries/business/staff-engineers-path/) | Как вырасти до Staff-инженера: роль, три карты организации, стратегия, большие проекты, влияние на коллег и карьера |

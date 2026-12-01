@@ -14,4 +14,4 @@ One row per course. Update it after every run or PR. `python3 -I scripts/book-to
 | Stanford CS336: Language Modeling from Scratch | `ai/stanford-cs336` | 0/18 | planned | 2026-11-23 | #112 | all lectures; «О курсе» page is on the site |
 | Stanford CS329Z: Engineering AI Agents | `ai/stanford-cs329z` | 0/12 | planned | 2026-11-23 | #112 | all lectures; 2 videos are private now |
 | Stanford CS193T: Thinking with AI | `ai/stanford-cs193t` | 0/8 | planned | 2026-11-23 | #112 | all lectures; lecture 8 is not on YouTube yet |
-| Harvard CS50x: Introduction to Computer Science | `cs/harvard-cs50x` | 0/12 | planned | 2026-11-23 | #112 | all lectures; add C support to the skill first |
+| Harvard CS50x: Introduction to Computer Science | `cs/harvard-cs50x` | 12 | done | 2026-11-30 | #122 | — |

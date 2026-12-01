@@ -17,6 +17,7 @@ One row per book. Update it after every run or PR. `python3 -I scripts/book-tool
 | Data Pipelines with Apache Airflow | `engineering/data-pipelines-with-apache-airflow` | 17 | done | 2026-11-15 | #105 | — |
 | Data Engineering Design Patterns | `engineering/data-engineering-design-patterns` | 10 | done | 2026-11-16 | #108 | — |
 | Data Quality Fundamentals | `engineering/data-quality-fundamentals` | 10 | done | 2026-11-15 | #103 | — |
+| The DataOps Way to Data Quality and Data Observability | `engineering/dataops-way-to-data-quality` | 63 | done | 2026-11-26 | #115 | — |
 | Analytics Engineering with SQL and dbt | `engineering/analytics-engineering-with-sql-and-dbt` | 6 | done | 2026-11-15 | #105 | — |
 | Redefining Data Engineering with AI | `engineering/redefining-data-engineering-with-ai` | 2 | done | 2026-11-15 | #103 | Early Release: add chapters when they come out |
 | AI Engineering | `ai/ai-engineering` | 10 | done | 2026-11-16 | #108 | reviewed against the German edition (only copy); recheck with the English original if available |
@@ -35,5 +36,10 @@ One row per book. Update it after every run or PR. `python3 -I scripts/book-tool
 | Crafting Engineering Strategy | `business/crafting-engineering-strategy` | 24 | done | 2026-11-16 | #110 | — |
 | The Engineering Executive's Primer | `business/engineering-executives-primer` | 24 | done | 2026-11-16 | #110 | — |
 | Learning Spark, 2nd Edition | `engineering/learning-spark` | 12 | done | 2026-11-24 | #113 | — |
+| Measure What Matters | `business/measure-what-matters` | 21 | done | 2026-11-27 | #119 | — |
 | Потоковая обработка данных с Apache Flink | `engineering/stream-processing-with-apache-flink` | 11 | done | 2026-11-26 | #114 | — |
 | Practical Lakehouse Architecture | `engineering/practical-lakehouse-architecture` | 8 | done | 2026-11-27 | #117 | — |
+| Apache Iceberg: The Definitive Guide | `engineering/apache-iceberg-the-definitive-guide` | 14 | done | 2026-11-27 | #116 | — |
+| Zero to One: Notes on Startups, or How to Build the Future | `entrepreneurship/zero-to-one` | 16 | done | 2026-11-29 | #121 | — |
+| The Hard Thing About Hard Things | `entrepreneurship/the-hard-thing-about-hard-things` | 9 | done | 2026-11-29 | #121 | — |
+| The Innovator's Dilemma | `entrepreneurship/the-innovators-dilemma` | 12 | done | 2026-11-29 | #121 | — |
