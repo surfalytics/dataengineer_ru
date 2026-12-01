@@ -94,7 +94,9 @@ def merge_glossary(d, dry):
             have.add(key(r))
             added.append(r)
     if not dry:
-        target.write_text(text.rstrip("\n") + "\n" + "".join(r + "\n" for r in added), encoding="utf-8")
+        # into the first table: a glossary can have a second table of everyday words that check.py skips
+        merged = insert_rows(text, added) or text.rstrip("\n") + "\n" + "".join(r + "\n" for r in added)
+        target.write_text(merged, encoding="utf-8")
         for p in ps:
             p.unlink()
     return f"glossary: +{len(added)} rows, {dup} duplicates skipped, {len(ps)} parts"

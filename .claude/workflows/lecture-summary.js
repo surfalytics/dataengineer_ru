@@ -6,7 +6,7 @@ export const meta = {
     { title: 'Status', detail: 'which lecture stages are already done (script, copied by sonnet)', model: 'sonnet' },
     { title: 'Write', detail: 'one writer per lecture (sonnet, high); writes diagram specs, does not draw', model: 'sonnet' },
     { title: 'Diagrams', detail: 'draw the specs, check them on one contact sheet (sonnet, medium)', model: 'sonnet' },
-    { title: 'Size', detail: 'fix pages outside 30-40% of the transcript (max one retry)', model: 'opus' },
+    { title: 'Size', detail: 'fix pages outside the size range, 30-40% of the transcript by default (max one retry)', model: 'opus' },
     { title: 'Review', detail: 'correctness review (sonnet, medium)', model: 'sonnet' },
     { title: 'Flow', detail: 'flow pass only when --stats is LOW (opus, medium)', model: 'opus' },
     { title: 'Clarity', detail: 'final read: vague text, AI slop, contradictions, gaps in explanations (opus, medium)', model: 'opus' },
@@ -17,10 +17,10 @@ export const meta = {
 }
 
 // args: the "next.args" object returned by lecture-prep:
-// { slug, group, scratch, scriptsPrefix, glossary, practice: 'python' | 'duckdb' | 'none',
+// { slug, group, scratch, scriptsPrefix, glossary, practice: 'python' | 'duckdb' | 'c' | 'none',
 //   course: { title, code, school, term, lecturers, site, playlistUrl, license },
 //   lectures: [{ n, title, titleRu, file, src, videoId, url, minutes, words, captions, lecturer,
-//                materials, slidesUrl, oldPage, notes? }],
+//                materials, slidesUrl, oldPage, notes?, practice? }],   // practice: overrides the course's practice for this lecture
 //   notes?: "text for every writer", courseNotes?: "text for the Course step",
 //   only?: [n, ...], skipCourse?: false, redo?: false, checkCode?: false,
 //   codeRunner?: "<venv>/bin/python" (runs a script like python3; default: a shared venv in <scratch>/venv-code from requirements.txt),
@@ -28,6 +28,7 @@ export const meta = {
 //   publish?: false,      // with only: still run the Course and Build steps, so the written lectures go on the site
 //                         // (the overview lists every lecture and links only the written ones)
 //   reviewOnly?: false,   // pages exist: skip write and size, run review/flow/clarity/code, skip course steps
+//   size?: { lo: 30, hi: 40, aim: 35, draftMax: 37, flowMax: 42, clarityMax: 45 },  // page size in % of the transcript
 //   models?: { write: 'opus/high', ... } }  // per-stage model/effort override. Never use haiku for Russian text.
 const a = args || {}
 const missing = ['slug', 'group', 'scratch', 'course', 'glossary', 'lectures'].filter(k => !a[k])
@@ -46,7 +47,9 @@ const M = (stage, model, effort) => {
 }
 // Size of a lecture page in % of its transcript.
 // 2026-11-24: the owner asked for full pages (quality over size): lectures teach fundamentals. Was 15-25%.
-const LO = 30, HI = 40, AIM = 35, DRAFT_MAX = 37, FLOW_MAX = 42, CLARITY_MAX = 45
+// A course can set its own range (args.size): CS50x lectures are 2-3 hours with long demos, so clarity decides there.
+const SZ = { lo: 30, hi: 40, aim: 35, draftMax: 37, flowMax: 42, clarityMax: 45, ...(a.size || {}) }
+const LO = SZ.lo, HI = SZ.hi, AIM = SZ.aim, DRAFT_MAX = SZ.draftMax, FLOW_MAX = SZ.flowMax, CLARITY_MAX = SZ.clarityMax
 const TARGET = `--target ${LO}-${HI}`
 const courseDir = `src/content/docs/lecture-summaries/${a.group}/${a.slug}`
 const urlBase = `/lecture-summaries/${a.group}/${a.slug}`
@@ -178,11 +181,18 @@ const CODE = {
   required: ['blocks', 'ok', 'fixed', 'notRun', 'problems'],
 }
 
-const PRACTICE = {
-  python: 'This course has Python practice: add `## Практика` with 2-3 small Python tasks (skill section "Code and practice").',
-  duckdb: 'This course has SQL practice: add `## Практика` with 2-3 SQL tasks on DuckDB (skill section "Code and practice").',
-  none: 'This course has no practice: no `## Практика` section. Code the lecturer shows still goes on the page as "Code and practice" says.',
-}[practice] || ''
+const PRACTICES = {
+  python: 'This lecture has Python practice: add `## Практика` with 2-3 small Python tasks (skill section "Code and practice").',
+  duckdb: 'This lecture has SQL practice: add `## Практика` with 2-3 SQL tasks on DuckDB (skill section "Code and practice").',
+  c: 'This lecture teaches C: code examples are C files (skill section "C code"), and `## Практика` has 2-3 small tasks in C, each solution a file lecNN_task<k>.c.',
+  none: 'This lecture has no practice: no `## Практика` section. Code the lecturer shows still goes on the page as "Code and practice" says.',
+}
+const practiceOf = l => l.practice || practice
+const PRACTICE = l => PRACTICES[practiceOf(l)] || ''
+// Runner for .py files: the writer, the code check and the fix agent use the same one.
+const venv = `${a.scratch}/venv-code`
+const runner = a.codeRunner || `${venv}/bin/python`
+const RUN = files => `python3 -I scripts/book-tools/run_code.py --python ${JSON.stringify(runner)} ${files}`
 
 // ---------- Per-lecture pipeline (no barrier: lecture 1 can be in review while lecture 7 is still writing)
 const results = await pipeline(
@@ -202,7 +212,7 @@ const results = await pipeline(
     const write = await agent(`Write lecture ${l.n} of the Russian summary of the course "${C.title}" (${C.school}${C.lecturers ? '; ' + C.lecturers : ''}).
 
 Load the \`lecture-summary\` skill and follow "Lecture steps (writer)". It tells you which parts of the \`book-summary\` skill to read too.
-${PRACTICE}
+${PRACTICE(l)}
 Work in few, large steps: plan the whole page, write it with one \`Write\`, then fix with \`Edit\`. Every extra turn re-reads your whole context (about 100K tokens), so batch your commands:
 - write all scripts of the lecture first, then run them all in ONE command (a for loop), printing only short results (\`| tail -5\` per script); run the determinism check for all of them in one command too;
 - write the diagram specs file once with \`Write\`; do not draw (see "Diagram specs" below);
@@ -226,7 +236,7 @@ Other lectures of this course (other writers work at the same time): ${all.filte
 | Your registers | scripts/${prefix}-diagrams/glossary-lec${pad(l.n)}.md, figures-lec${pad(l.n)}.md; scripts/${prefix}-code/README-lec${pad(l.n)}.md |
 | Diagram specs (write only, do NOT run) | scripts/${prefix}-diagrams/lec${pad(l.n)}_diagrams.py: a \`D = {...}\` dict of specs with the \`N\`, \`E\`, \`Z\`, \`T\` helpers of excb.py, like any other *_diagrams.py in scripts/. Do not run it and do not open PNGs: the next stage (a separate diagram agent) draws, looks at and fixes every diagram. Lay nodes out in rows and columns so arrows do not cross boxes. |
 | Images (put the lines on the page now) | \`![<alt по-русски>](/assets/${a.slug}/lec${pad(l.n)}-<name>.png)\`, where <name> is the key in D without the \`lec${pad(l.n)}-\` prefix |
-| Code | scripts/${prefix}-code/lec${pad(l.n)}_<name>.py |
+| Code | scripts/${prefix}-code/lec${pad(l.n)}_<name>.py${practiceOf(l) === 'c' ? ' or .c (C)' : ''} (.js for JavaScript without a browser). Run all of them in one command and paste the real output: \`${RUN(`scripts/${prefix}-code/lec${pad(l.n)}_*`)}\` |
 | Size target | ${w(l.words * LO / 100)}-${w(l.words * HI / 100)} prose words, aim for ${w(l.words * AIM / 100)} |
 | Previous / next | ${prevLink} / ${nextLink} |
 ${(a.notes || l.notes) ? `\nNotes from the lead (follow them, they win over the defaults above):\n${a.notes ? '- ' + a.notes + '\n' : ''}${l.notes ? '- ' + l.notes + '\n' : ''}` : ''}
@@ -334,8 +344,6 @@ ${COMMON}`, { label: `clarity lec${r.l.n}`, phase: 'Clarity', schema: CLARITY, .
   // A script (book-tools/check_code.py) runs the code and compares outputs; an agent only gets the blocks it flags.
   async (r) => {
     if (!r || !a.checkCode || st(r.l.n).done.includes('code')) return r
-    const venv = `${a.scratch}/venv-code`
-    const runner = a.codeRunner || `${venv}/bin/python`
     const setup = a.codeRunner ? '' : `[ -x ${venv}/bin/python ] || { python3 -m venv ${venv} && ${venv}/bin/pip install -q -r scripts/${prefix}-code/requirements.txt; } >/dev/null 2>&1; `
     const cmd = `python3 -I scripts/book-tools/check_code.py ${page(r.l)} --code-dir scripts/${prefix}-code --runner ${JSON.stringify(runner)} --json`
     const check = await agent(`Run this one command. Reply with exactly the JSON it prints, copied as is. Do not run anything else and do not guess any value.
@@ -345,13 +353,13 @@ ${setup}${cmd} && touch ${mark(r.l, 'code')}`, { label: `code check lec${r.l.n}`
     const notRun = (check.count && check.count.notrun) || 0
     if (!check.problems.length) return { ...r, code: { blocks: total, ok: total - notRun, fixed: 0, notRun, problems: check.unusedScripts.map(u => `not used on the page: ${u}`) } }
     const fix = await agent(`Fix the code examples of lecture ${r.l.n} that the checker flagged: ${page(r.l)}.
-Code folder: scripts/${prefix}-code/ (files lec${pad(r.l.n)}_*, requirements.txt, README.md). Runner for scripts: ${runner} (\`<runner> -I <script>\`).
+Code folder: scripts/${prefix}-code/ (files lec${pad(r.l.n)}_*: .py, .c, .js; requirements.txt, README.md). Run any of them and see the real output: \`${RUN('<file> ...')}\` (C is compiled with clang; header lines like \`// stdin: 3\` are explained in scripts/book-tools/check_code.py).
 The checker (\`${cmd}\`) found these blocks (line on the page, status, detail):
 ${check.problems.map(p => `- L${p.line} ${p.lang} ${p.status}${p.script ? ' ' + p.script : ''}: ${p.detail || ''}`).join('\n')}
 
 Statuses: diff = the \`text\` block under the code is not in the real output; error = the script or SQL fails; unstable = output differs between runs; unmatched = a python block that is not in any script.
 1. Look only at the flagged blocks: \`sed -n '<from>,<to>p' ${page(r.l)}\`. Do not read the whole page.
-2. unmatched: make the block equal to (or a cut of) a script in the code folder, adding the code to a lec${pad(r.l.n)}_*.py script if needed, and paste its real output. If it cannot run here (GPU, paid API, large model), put \`# не запускается: <причина>\` as the first line of the block.
+2. unmatched: make the block equal to (or a cut of) a file in the code folder, adding the code to a lec${pad(r.l.n)}_*.py (or .c, .js) file if needed, and paste its real output. If it cannot run here (GPU, paid API, large model, a browser), put \`# не запускается: <причина>\` (\`// не запускается: <причина>\` in C and JS) as the first line of the block.
 3. diff / error / unstable: run the script, paste the real output, or make the smallest fix that keeps what the example teaches. Never type output by hand.
 4. Edit only code blocks, their outputs and one sentence about them; no other prose.
 5. Run \`${cmd} && touch ${mark(r.l, 'code')}\` again. Repeat until it prints no problems, or explain in problems what is left.

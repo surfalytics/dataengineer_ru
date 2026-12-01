@@ -294,7 +294,6 @@ export const topics = [
         items: [
           {
             label: 'CS50x: Introduction to Computer Science',
-            badge: { text: 'скоро', variant: 'note' },
             collapsed: true,
             items: [{ autogenerate: { directory: 'lecture-summaries/cs/harvard-cs50x' } }],
           },

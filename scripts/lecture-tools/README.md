@@ -5,7 +5,7 @@ Helpers for lecture summaries (`lecture-summary` skill) and the `lecture-prep` /
 | File | What it does |
 |---|---|
 | `fetch_transcripts.py` | YouTube playlist or videos → `lecMM.md` transcripts with chapters and timestamps, `lecMM.json` metadata, `index.json` |
-| `check_code.py` | Every `lecNN_*.py` of a course is on the lecture page, and its output on the page is the real output |
+| `check_code.py` | Every `lecNN_*.py`, `.c` and `.js` file of a course is on the lecture page, and its output on the page is the real output. C is compiled with `clang` (see "C code" in the `lecture-summary` skill) |
 | `status.md` | One row per course: status, lectures done, PR, what is left |
 | `status.md` rows `planned` | Courses with only the «О курсе» page. The plan and its order: `TODO.md` in the repo root |
 
@@ -120,3 +120,22 @@ Second run: CME295, all 7 lectures (lecture 1 expanded), 2026-11-24. New size 30
 
 - One lecture now costs about $2.50 at 35% (it was $2.30 at 22%): pages 1.6 times longer for 7% more money.
 - A course of N lectures: about $2.50 × N + $3 (prep, course step, build).
+
+Third run: Harvard CS50x 2025, all 12 lectures (2-3 hours each, 302K words), 2026-11-30. Size guide 20% (owner: clarity first, no 30% target), C code checked with `clang`.
+
+| Step | Model | Agents | Est. $ | Note |
+|---|---|---|---|---|
+| Prep: 12 transcripts, CS50 notes, glossary | sonnet | 3 | 0.79 | No slide PDFs: the notes pages show the code |
+| Test: lecture 1 (30.5K words) | sonnet + opus | 7 | 3.95 | Page 13%, 19 C programs, 4 diagrams |
+| Write 11 lectures | sonnet/high | 11 | 15.90 | Pages 17-30% |
+| Diagrams (52 drawn) | sonnet/medium | 11 | 1.81 | |
+| Review | sonnet/medium | 11 | 2.88 | |
+| Clarity | opus/medium | 11 | 8.12 | Flow pass not needed |
+| Code check (187 blocks run ok, 10 need a browser or a paid API) | sonnet | 14 | 1.69 | Fix agents in 3 lectures, most work in lecture 7 (15 SQL outputs) |
+| Course + build + status | opus + sonnet | 5 | 2.61 | |
+| Term pass (two languages) | sonnet/medium | 13 | 2.56 | 338 → 112 warnings. Run by the lead after the merge |
+| Python tasks for lectures 1-5 and 7 (owner's request) | sonnet | 12 | 2.70 | 18 tasks: writer + fresh reviewer per lecture |
+| **Total** | | **98** | **43.01** | About 45 minutes of runs |
+
+- One 2-3 hour lecture costs about $3 at 13-30% of the transcript.
+- After the registers merge, run `check.py --glossary` on all pages: writers could not see each other's new terms.

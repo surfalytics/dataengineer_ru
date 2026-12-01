@@ -8,6 +8,8 @@ Usage:
   python3 -I scripts/book-tools/same_output.py -n 6 --python scripts/<book>-code/.venv/bin/python script.py
 
 Each run uses `python -I`, so hash randomization stays on.
+C (.c) and JavaScript (.js) files work too: C is compiled once with clang, and directive lines
+(// stdin: 3, // args: Alice) are used as in scripts/book-tools/check_code.py.
 Exit code: 0 if all runs match, 1 if they differ or a run fails.
 """
 import argparse
@@ -24,6 +26,19 @@ def main():
     ap.add_argument("-n", type=int, default=6, help="number of runs (default 6)")
     ap.add_argument("--python", default=sys.executable)
     a = ap.parse_args()
+    # C, JS, and Python without extra arguments: run as the page check does, so the directive
+    # lines (# args:, # stdin:) work. Arguments on the command line: the plain python loop below.
+    if a.script.endswith((".c", ".js")) or not a.args:
+        import pathlib
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+        from check_code import run_file
+        r = run_file(a.script, runner=a.python, repeat=a.n)
+        if r["status"] == "ok":
+            note = "output varies: ran once" if r.get("varies") else f"same x{a.n}"
+            print(f"{note}  {len(r['stdout'].splitlines())} lines  {a.script}")
+            return
+        print(f"{'DIFF' if r['status'] == 'unstable' else 'FAIL'}: {r['detail']}  {a.script}")
+        sys.exit(1)
     runs = []
     for _ in range(a.n):
         r = subprocess.run([a.python, "-I", a.script, *a.args], capture_output=True, text=True)

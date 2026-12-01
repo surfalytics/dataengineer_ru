@@ -1,23 +1,39 @@
 #!/usr/bin/env python3
 """Check the code blocks of a summary page without an LLM: run them and compare their output with the page.
 
-  check_code.py <page.md> --code-dir scripts/<book>-code [--runner CMD] [--repeat 2] [--json]
+  check_code.py <page.md> --code-dir scripts/<book>-code [--runner CMD] [--cc clang] [--repeat 2] [--json]
 
 What it does, block by block (in page order):
-- ```python: finds the script in --code-dir that the block equals (exact) or is cut from (excerpt:
-  every code line of the block is in the file). Runs that script with --runner (default: python3),
-  --repeat times with different PYTHONHASHSEED values, and checks that the output is the same each time.
+- ```python, ```c, ```js: finds the file in --code-dir (.py, .c, .js) that the block equals (exact)
+  or is cut from (excerpt: at least 80% of the block's code lines are in the file).
+  Python runs with --runner (default: python3), --repeat times with different PYTHONHASHSEED values.
+  C is compiled with --cc (default: clang -std=c17 -Wall -Werror -O0 ... -lm) and the program runs
+  --repeat times. JavaScript runs with node. The output must be the same each time.
   The ```text block right under it must be part of the real output: each of its lines must be in
-  the output ("..." lines are skipped, so a page may show a cut).
-  A python block that matches no script is "unmatched": an agent has to check it.
+  the output ("..." lines are skipped, so a page may show a cut; lines that start with "$ " show
+  a command, like "$ ./hello", and are skipped too).
+  A code block that matches no file is "unmatched": an agent has to check it.
 - ```sql: all sql blocks run in order in one DuckDB session (duckdb CLI). The ```text block under
   a sql block must be part of that block's output.
-- A python block with "# не запускается: <причина>" in its first 3 lines: "notrun", not a problem.
-- Other languages (bash, yaml, scala...): counted as "other", not run.
+- A code block with "# не запускается: <причина>" (or "// не запускается: ...") in its first
+  3 lines: "notrun", not a problem.
+- Other languages (bash, html, css, yaml, scala...): counted as "other", not run.
 
-A script can ask for its own environment with a header line, for example
-  # runner-env: SPARK_IMAGE=learning-spark:4.2.0-delta
-The runner gets "-I <script>" as arguments (it must accept python3 arguments).
+A file can set how it runs with directive lines, usually at the top ("#" in Python, "//" in C and JS):
+  # runner-env: SPARK_IMAGE=learning-spark:4.2.0-delta   environment variable for the run
+  // stdin: 3                one line of input; several stdin lines give several input lines
+  // args: Alice Bob         command-line arguments
+  // exit: 1                 the expected exit code (default 0), or "any"
+  // cflags: -fsanitize=address -g    extra compiler flags (C)
+  // file: hello.c           the file name the compiler sees, so its messages say hello.c (C)
+  // expect: compile-error   the code must NOT compile; the compiler message is the output (C)
+  // output: varies          the output differs between runs (addresses, garbage values):
+                             run once, check the exit code, do not compare the output
+The page shows the code without these lines: a block may equal the file with or without them.
+C is compiled without them, so compiler messages give the line numbers of the code on the page.
+The Python runner gets "-I <script> [args]" (it must accept python3 arguments).
+C and JS programs run in an empty temp folder, so files they write do not land in the repo.
+C and JS output = stdout + stderr. Python output = stdout.
 
 Exit code 0 when no block is diff, error, unstable or unmatched.
 """
@@ -29,11 +45,17 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 
 FENCE = re.compile(r"^```(\w*)[^\n]*\n(.*?)^```", re.S | re.M)
 SKIP = {"...", "…", "[...]"}
 # a block that cannot run here says so in a comment in its first 3 lines
-NOTRUN = re.compile(r"#.*(не запускается|не запускаем|not run)")
+NOTRUN = re.compile(r"(#|//|--).*(не запускается|не запускаем|not run)")
+# code fence language -> file suffix in the code dir
+LANG = {"python": ".py", "py": ".py", "c": ".c", "js": ".js", "javascript": ".js"}
+OUTPUT_OF = set(LANG) | {"sql"}
+CFLAGS = ["-std=c17", "-Wall", "-Werror", "-O0"]
+HEADER = re.compile(r"^\s*(?:#|//)\s*(runner-env|stdin|args|exit|cflags|file|expect|output):\s?(.*?)\s*$")
 
 
 def blocks(text):
@@ -44,33 +66,40 @@ def blocks(text):
     # the output block is the next block, if it is ```text and only prose (no other code) lies between
     for i, b in enumerate(out):
         b["out"] = None
-        if b["lang"] in ("python", "py", "sql") and i + 1 < len(out) and out[i + 1]["lang"] in ("text", "txt", ""):
+        if b["lang"] in OUTPUT_OF and i + 1 < len(out) and out[i + 1]["lang"] in ("text", "txt", ""):
             b["out"] = out[i + 1]
     return out
 
 
-def code_lines(s):
-    """Code lines without comments and extra spaces, so a page excerpt matches its script."""
+def code_lines(s, suffix=".py"):
+    """Code lines without comments and extra spaces, so a page excerpt matches its file."""
     out = []
     for l in s.splitlines():
-        l = re.sub(r"\s+#\s.*$", "", l).strip()      # inline comment: code  # text
-        if l and not l.startswith("#"):
+        if suffix == ".py":
+            l = re.sub(r"\s+#\s.*$", "", l).strip()      # inline comment: code  # text
+            if l.startswith("#"):
+                continue
+        else:                                            # C, JS: // and one-line /* */ comments; #include stays
+            l = re.sub(r"/\*.*?\*/", "", l)
+            l = re.sub(r"(^|\s)//.*$", "", l).strip()
+        if l:
             out.append(re.sub(r"\s+", " ", l))
     return out
 
 
-def find_script(body, scripts, min_share=0.8):
-    """exact: same text; excerpt: at least min_share of the block's code lines are in one script."""
+def find_script(body, scripts, suffix=".py", min_share=0.8):
+    """exact: same text; excerpt: at least min_share of the block's code lines are in one file."""
+    scripts = {p: s for p, s in scripts.items() if p.suffix == suffix}
     want = body.strip()
     for p, src in scripts.items():
-        if src.strip() == want:
+        if want in (src.strip(), strip_directives(src).strip()):
             return p, "exact"
-    lines = code_lines(body)
+    lines = code_lines(body, suffix)
     if not lines:
         return None, None
     best, share = None, 0.0
     for p, src in scripts.items():
-        have = set(code_lines(src))
+        have = set(code_lines(src, suffix))
         s = sum(l in have for l in lines) / len(lines)
         if s > share:
             best, share = p, s
@@ -90,33 +119,91 @@ def missing_lines(expected, actual):
     miss = []
     for l in expected.splitlines():
         c = cells(l)
-        if not c or l.strip() in SKIP:
+        if not c or l.strip() in SKIP or l.startswith("$ "):
             continue
         if c not in have:
             miss.append(l.rstrip())
     return miss
 
 
-def run_script(path, runner, repeat, timeout):
-    env_extra = {}
-    for l in path.read_text(encoding="utf-8").splitlines()[:15]:
-        m = re.match(r"#\s*runner-env:\s*(\w+)=(\S+)", l)
-        if m:
-            env_extra[m.group(1)] = m.group(2)
-    outs = []
-    for seed in range(1, repeat + 1):
-        env = {**os.environ, **env_extra, "PYTHONHASHSEED": str(seed * 7919)}
-        cmd = shlex.split(runner) + ["-I", str(path)]
-        try:
-            r = subprocess.run(cmd, capture_output=True, text=True, env=env, timeout=timeout)
-        except subprocess.TimeoutExpired:
-            return {"status": "error", "detail": f"timeout {timeout}s"}
-        if r.returncode != 0:
-            return {"status": "error", "detail": (r.stderr.strip().splitlines() or ["exit %d" % r.returncode])[-1][:300]}
-        outs.append(r.stdout)
+def strip_directives(src):
+    """The code as the page shows it: without directive lines and the blank lines right after them."""
+    lines = [l for l in src.splitlines(keepends=True) if not HEADER.match(l)]
+    return "".join(lines).lstrip("\n")
+
+
+def headers(src):
+    """Run settings from the directive lines of a file (see the module docstring)."""
+    h = {"env": {}, "stdin": [], "args": [], "exit": "0", "cflags": [], "file": "", "expect": "", "output": ""}
+    for l in src.splitlines():
+        m = HEADER.match(l)
+        if not m:
+            continue
+        k, v = m.groups()
+        if k == "runner-env":
+            kv = re.match(r"(\w+)=(\S+)", v)
+            if kv:
+                h["env"][kv.group(1)] = kv.group(2)
+        elif k == "stdin":
+            h["stdin"].append(v)
+        elif k in ("args", "cflags"):
+            h[k] += shlex.split(v)
+        else:
+            h[k] = v
+    return h
+
+
+def _exit_ok(code, want):
+    return want == "any" or code == int(want)
+
+
+def _last(s, default):
+    return (s.strip().splitlines() or [default])[-1][:300]
+
+
+def run_file(path, runner="python3", repeat=2, timeout=600, cc="clang"):
+    """Run one .py, .c or .js file as the page check does. Returns {status, detail?, stdout?, varies?}."""
+    path = pathlib.Path(path)
+    src = path.read_text(encoding="utf-8")
+    h = headers(src)
+    stdin = "".join(x + "\n" for x in h["stdin"])     # empty input = EOF, so a program never waits for a keyboard
+    varies = h["output"] == "varies"
+    with tempfile.TemporaryDirectory() as tmp:
+        cwd = tmp
+        if path.suffix == ".c":
+            name = h["file"] or path.name
+            pathlib.Path(tmp, name).write_text(strip_directives(src), encoding="utf-8")
+            exe = os.path.join(tmp, "prog")
+            try:
+                c = subprocess.run([*shlex.split(cc), *CFLAGS, *h["cflags"], "-o", exe, name, "-lm"],
+                                   cwd=tmp, capture_output=True, text=True, timeout=timeout)
+            except FileNotFoundError:
+                return {"status": "error", "detail": f"compiler not found: {cc}"}
+            if h["expect"] == "compile-error":
+                if c.returncode == 0:
+                    return {"status": "error", "detail": "it compiled, but the header says expect: compile-error"}
+                return {"status": "ok", "stdout": c.stderr}
+            if c.returncode != 0:
+                err = [l for l in c.stderr.splitlines() if "error" in l] or c.stderr.splitlines() or ["compile failed"]
+                return {"status": "error", "detail": "compile: " + err[0][:300]}
+            cmd = [exe, *h["args"]]
+        elif path.suffix == ".js":
+            cmd = ["node", str(path.resolve()), *h["args"]]
+        else:
+            cmd, cwd = shlex.split(runner) + ["-I", str(path), *h["args"]], None
+        outs = []
+        for seed in range(1, (1 if varies else repeat) + 1):
+            env = {**os.environ, **h["env"], "PYTHONHASHSEED": str(seed * 7919)}
+            try:
+                r = subprocess.run(cmd, input=stdin, capture_output=True, text=True, env=env, timeout=timeout, cwd=cwd)
+            except subprocess.TimeoutExpired:
+                return {"status": "error", "detail": f"timeout {timeout}s"}
+            if not _exit_ok(r.returncode, h["exit"]):
+                return {"status": "error", "detail": f"exit {r.returncode}: " + _last(r.stderr, "no stderr")}
+            outs.append(r.stdout if path.suffix == ".py" else r.stdout + r.stderr)
     if any(o != outs[0] for o in outs[1:]):
         return {"status": "unstable", "detail": "output differs between runs", "stdout": outs[0]}
-    return {"status": "ok", "stdout": outs[0]}
+    return {"status": "ok", "stdout": outs[0], "varies": varies}
 
 
 def run_sql(sql_blocks):
@@ -137,6 +224,7 @@ def main():
     ap.add_argument("page")
     ap.add_argument("--code-dir", required=True)
     ap.add_argument("--runner", default="python3")
+    ap.add_argument("--cc", default="clang")
     ap.add_argument("--repeat", type=int, default=2)
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--json", action="store_true")
@@ -145,7 +233,8 @@ def main():
     page = pathlib.Path(a.page)
     text = page.read_text(encoding="utf-8")
     code_dir = pathlib.Path(a.code_dir)
-    scripts = {p: p.read_text(encoding="utf-8") for p in sorted(code_dir.glob("*.py"))}
+    scripts = {p: p.read_text(encoding="utf-8") for p in sorted(code_dir.glob("*"))
+               if p.suffix in (".py", ".c", ".js")}
     bl = blocks(text)
 
     results, runs = [], {}
@@ -155,22 +244,22 @@ def main():
         if b["lang"] in ("text", "txt", "") or any(b is x["out"] for x in bl if x["out"]):
             continue
         r = {"line": b["line"], "lang": b["lang"] or "none"}
-        if b["lang"] in ("python", "py"):
-            path, how = find_script(b["body"], scripts)
+        if b["lang"] in LANG:
+            path, how = find_script(b["body"], scripts, LANG[b["lang"]])
             head = "\n".join(b["body"].splitlines()[:3]).lower()
             if NOTRUN.search(head):
                 r.update(status="notrun", detail=head.splitlines()[0][:120])
             elif not path:
-                r.update(status="unmatched", detail="no script in code dir has this code")
+                r.update(status="unmatched", detail=f"no {LANG[b['lang']]} file in code dir has this code")
             else:
                 r.update(script=str(path), match=how)
                 if path not in runs:
-                    runs[path] = run_script(path, a.runner, a.repeat, a.timeout)
+                    runs[path] = run_file(path, a.runner, a.repeat, a.timeout, a.cc)
                 run = runs[path]
                 r["status"] = run["status"]
                 if run["status"] in ("error", "unstable"):
                     r["detail"] = run["detail"]
-                elif b["out"]:
+                elif b["out"] and not run.get("varies"):
                     miss = missing_lines(b["out"]["body"], run["stdout"])
                     if miss:
                         r.update(status="diff", detail=f"{len(miss)} output lines not in real output, first: {miss[0][:120]}")

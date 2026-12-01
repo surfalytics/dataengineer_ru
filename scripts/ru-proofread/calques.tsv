@@ -358,3 +358,14 @@ api-дизайн	дизайн API / проектирование API	warn	calque
 власт\w*\s+клиент\w*	влияние клиентов	warn	calque: customer power
 в\s+двер\w*\s+вход\w*|вход\w*\s+в\s+двер\w*	на рынок приходят	warn	idiom: come in the door
 запах\w*\s+(технолог|продукт|успех|рынк|иде)\w*	признаки / похож на	warn	calque: smell of
+
+# --- from the lecture summaries (Harvard CS50x, 2026-11)
+(^|[.!?]\s+)важно,\s+что	X (delete «Важно, что», say the fact)	warn	filler
+важно\s+понимать,?\s+что	Нужно знать, что	warn	filler: it is important to understand
+сним\w*\s+крышк	показывает, что стоит за этим	warn	calque: lift the hood
+органичн\w+\s+(процесс|рост)	стихийный процесс	warn	calque: organic
+углов\w+\s+случа	особый случай (`corner case`)	warn	calque: corner case
+техтекст	технический текст	warn	slang
+пруд\s+пруди	очень много	warn	idiom
+вста\w*\s+на\s+ноги	освоиться	warn	idiom: get one's footing
+выйд\w*\s+на\s+выходе	что получится на выходе / какой будет ответ	warn	tautology
