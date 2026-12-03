@@ -237,6 +237,7 @@ The `practice` value of the course plan. A lecture can override it with its own 
 | `duckdb` | Databases and SQL (CS50 SQL, CMU 15-445) | 2-3 SQL tasks. Follow `.claude/skills/book-summary/references/duckdb-practice.md`. Check: `python3 scripts/kimball-diagrams/check_sql.py <page.md>` prints `OK` |
 | `none` | Theory, talks, management | No `## Практика` section |
 
+- SQL that DuckDB cannot run (MySQL or PostgreSQL syntax, triggers, `GRANT`, `ON DELETE CASCADE`) stays in a ```` ```sql ```` block whose first line is `-- не запускается: <причина>`. `check_code.py` and `check_sql.py` skip such blocks. Do not change the fence to `mysql` or `postgresql` to hide a block from the check.
 - A task trains the lecture's main idea, not a side detail. Give the expected result in the task text so the reader can check themselves.
 - Keep the code list in `scripts/<prefix>-code/README-lecNN.md`: `Лекция | Пример | Файл | Статус (ok / не запускается: причина)`.
 

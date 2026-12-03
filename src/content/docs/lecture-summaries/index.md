@@ -3,7 +3,7 @@ title: Конспекты лекций
 head:
   - tag: title
     content: "Конспекты лекций Stanford и Harvard на русском | Инжиниринг Данных"
-description: "Конспекты курсов Stanford и Harvard на русском: трансформер (transformer), LLM, AI-агенты, основы программирования. Схемы, код и вопросы с ответами."
+description: "Конспекты курсов Stanford и Harvard на русском: трансформер, LLM, AI-агенты, основы программирования, SQL и базы данных. Схемы, код и ответы."
 sidebar:
   order: 1
   label: Обзор
@@ -11,7 +11,7 @@ tags:
   - lectures
 ---
 
-Здесь собраны конспекты университетских курсов на русском: от устройства трансформера (`transformer`) и `LLM` (большие языковые модели) до основ программирования. Каждый курс разбит по лекциям, и на каждую лекцию есть страница. Её можно прочитать без видео, но видео при этом остаётся под рукой: ссылки ведут к нужной минуте.
+Здесь собраны конспекты университетских курсов на русском: от устройства трансформера (`transformer`) и `LLM` (большие языковые модели) до основ программирования и баз данных. Каждый курс разбит по лекциям, и на каждую лекцию есть страница. Её можно прочитать без видео, но видео при этом остаётся под рукой: ссылки ведут к нужной минуте.
 
 > Это собственные пересказы лекций, а не переводы. Видео, слайды и задания — на сайте каждого курса.
 
@@ -28,6 +28,8 @@ tags:
 | AI и ML | [Stanford CS193T: Thinking with AI](/lecture-summaries/ai/stanford-cs193t/) | Как работать с AI без программирования: `prompt` (запрос к модели), источники, агенты, риски, цена. 8 лекций | скоро |
 | Computer Science | [Harvard CS50x: Introduction to Computer Science](/lecture-summaries/cs/harvard-cs50x/) | Введение в информатику: Scratch, C, алгоритмы, память, Python, `SQL` (язык запросов к базам данных), веб, Flask и `AI`. 12 лекций | все 12 лекций |
 | Computer Science | [Harvard CS50P: Introduction to Programming with Python](/lecture-summaries/cs/harvard-cs50p/) | Python для тех, кто знает основы: модульные тесты (`unit test`) и `pytest`, файлы и `CSV`, регулярные выражения (`regular expression`), классы (`class`) и генераторы (`generator`). 10 лекций | лекции 5–9 |
+| Базы данных | [Harvard CS50 SQL: Introduction to Databases with SQL](/lecture-summaries/data/harvard-cs50-sql/) | Базы данных (`database`) и `SQL`: запросы (`query`), соединение таблиц (`JOIN`), схема (`schema`) и нормализация (`normalization`), индексы (`index`), транзакции (`transaction`), репликация (`replication`). Примеры на DuckDB и Python. 7 лекций | все 7 лекций |
+| Базы данных | [Stanford Databases: Modeling and Theory](/lecture-summaries/data/stanford-databases-modeling/) | Теория под `SQL`: реляционная алгебра (`relational algebra`), функциональные зависимости (`functional dependency`), `BCNF` (нормальная форма Бойса — Кодда) и `4NF`, моделирование на `UML`. Примеры на DuckDB и Python. 9 лекций | все 9 лекций |
 
 ## Как устроен конспект
 

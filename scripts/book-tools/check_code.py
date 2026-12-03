@@ -15,8 +15,9 @@ What it does, block by block (in page order):
   A code block that matches no file is "unmatched": an agent has to check it.
 - ```sql: all sql blocks run in order in one DuckDB session (duckdb CLI). The ```text block under
   a sql block must be part of that block's output.
-- A code block with "# не запускается: <причина>" (or "// не запускается: ...") in its first
-  3 lines: "notrun", not a problem.
+- A code block with "# не запускается: <причина>" (or "// не запускается: ...", or
+  "-- не запускается: ..." in sql) in its first 3 lines: "notrun", not a problem. A marked sql
+  block is not sent to DuckDB (MySQL or PostgreSQL syntax, triggers, GRANT).
 - Other languages (bash, html, css, yaml, scala...): counted as "other", not run.
 
 A file can set how it runs with directive lines, usually at the top ("#" in Python, "//" in C and JS):
@@ -239,7 +240,9 @@ def main():
     bl = blocks(text)
 
     results, runs = [], {}
-    sql_bl = [b for b in bl if b["lang"] == "sql"]
+    # A sql block marked "-- не запускается" in its first lines is not run (MySQL, PostgreSQL, triggers).
+    skip_sql = lambda b: NOTRUN.search("\n".join(b["body"].splitlines()[:3]).lower())
+    sql_bl = [b for b in bl if b["lang"] == "sql" and not skip_sql(b)]
     sql_out, sql_err = run_sql(sql_bl) if sql_bl else ({}, "")
     for b in bl:
         if b["lang"] in ("text", "txt", "") or any(b is x["out"] for x in bl if x["out"]):
@@ -264,6 +267,8 @@ def main():
                     miss = missing_lines(b["out"]["body"], run["stdout"])
                     if miss:
                         r.update(status="diff", detail=f"{len(miss)} output lines not in real output, first: {miss[0][:120]}")
+        elif b["lang"] == "sql" and skip_sql(b):
+            r.update(status="notrun", detail=b["body"].splitlines()[0][:120])
         elif b["lang"] == "sql":
             i = sql_bl.index(b)
             if i not in sql_out:
