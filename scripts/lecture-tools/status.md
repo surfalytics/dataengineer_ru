@@ -17,3 +17,5 @@ One row per course. Update it after every run or PR. `python3 -I scripts/book-to
 | Harvard CS50x: Introduction to Computer Science | `cs/harvard-cs50x` | 12 | done | 2026-11-30 | #122 | — |
 | Harvard CS50P: Introduction to Programming with Python | `cs/harvard-cs50p` | 5 | done | 2026-11-30 | #123 | — |
 | Harvard CS50 AI: Introduction to Artificial Intelligence with Python | `ai/harvard-cs50-ai` | 7 | done | 2026-11-30 | #123 | — |
+| Stanford Databases: Modeling and Theory | `data/stanford-databases-modeling` | 9 | done | 2026-12-02 | — | — |
+| Harvard CS50's Introduction to Databases with SQL | `data/harvard-cs50-sql` | 7 | done | 2026-12-02 | — | — |

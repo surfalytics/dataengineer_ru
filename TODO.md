@@ -63,6 +63,7 @@ Each planned course already has a page «О курсе» on the site (summary, l
 - [x] C support for lecture pages (2026-11-30): skill section "C code", `check_code.py` and `run_code.py` compile with `clang` and run `.c` and `.js` files.
 - [x] CS50x, all 12 lectures, 2026-11-30. $43 with prep and Python tasks. Owner's rule: clarity first, size only a guide (about 20% of the transcript). Pages 13-30%. Python tasks in every lecture (lecture 10: recap tasks).
 - [x] CS50 AI with Python (7 lectures, $24) and CS50P lectures 5-9 ($16), 2026-11-30. Separate courses, connected by the «Путь по CS50» table on each overview page (CS50x → CS50P → CS50 AI → CME295).
+- [x] Harvard CS50 SQL (7 lectures) and Stanford Databases: Modeling and Theory (9 short videos by Jennifer Widom, channel «Stanford Dbclass»), 2026-12-02. New group «Базы данных». Owner's rules: any size, clarity first; practice DuckDB + Python, no SQLite.
 
 When a course starts, its first run turns the «О курсе» page into the full overview (see `.claude/skills/lecture-summary/references/lead.md`). Then remove the «скоро» badge in `src/nav.mjs` and change «Статус» in `src/content/docs/lecture-summaries/index.md`.
 
@@ -96,7 +97,6 @@ The strongest free courses on YouTube for a data engineer, from official channel
 | CMU 15-445/645 Intro to Database Systems (Andy Pavlo) | CMU Database Group channel, latest fall semester ("#01 - Relational Model & Algebra (CMU Intro to Database Systems)") | about 25 lectures | How a database works inside: storage, indexes, joins, query optimizer, transactions, recovery. The best database course. Practice: duckdb |
 | CMU 15-721 Advanced Database Systems, Spring 2024 (Andy Pavlo) | CMU Database Group channel ("S2024 #01 - Modern OLAP Database Systems") | about 20 lectures | How modern warehouses work: columnar storage, vectorized execution, query compilation, Snowflake, Databricks, DuckDB |
 | MIT 6.824 Distributed Systems, 2020 (Robert Morris) | channel "MIT 6.824: Distributed Systems" | 20 lectures | MapReduce, Raft, replication, Spanner, consistency. A companion to our DDIA summary |
-| Harvard CS50 SQL (Carter Zenke) | CS50 channel ("CS50 SQL - Lecture 0 - Querying") | 7 lectures | The friendliest SQL course. Fits our SQL practice. Practice: duckdb |
 | Neural Networks: Zero to Hero (Andrej Karpathy) | `PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ` | 10 videos, 19.4 h | Build a neural network, a tokenizer and GPT from scratch, line by line. The best way to learn LLM basics by code. Not a university course |
 | Stanford CS229 Machine Learning, Spring 2026 | `PLaqpC4kq8Gpw` | 17 videos, 20.6 h | Machine learning basics: regression, classification, neural networks, evaluation. Andrew Ng's 2018 version: `PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU` |
 | Berkeley Agentic AI MOOC, Fall 2025 | `PLS01nW3RtgoqGkm4UeqNeZLccW-OGc1fJ` | 11 talks, 12.9 h | Talks by researchers and engineers who build agents. After CS329Z. Talks, not a course: each page stands alone |

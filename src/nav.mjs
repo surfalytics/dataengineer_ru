@@ -319,6 +319,21 @@ export const topics = [
           },
         ],
       },
+      {
+        label: 'Базы данных',
+        items: [
+          {
+            label: 'CS50 SQL: Introduction to Databases with SQL',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'lecture-summaries/data/harvard-cs50-sql' } }],
+          },
+          {
+            label: 'Stanford Databases: Modeling and Theory',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'lecture-summaries/data/stanford-databases-modeling' } }],
+          },
+        ],
+      },
     ],
   },
   {

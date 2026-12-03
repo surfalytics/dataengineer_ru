@@ -384,3 +384,11 @@ api-дизайн	дизайн API / проектирование API	warn	calque
 (более\s+)?высок\w+\s+признак	более сложные признаки	warn	calque: higher-level features
 размазыва\w*	распределяют	warn	slang: smear meaning over a vector
 тем\s+(это\s+)?больнее	тем сильнее это мешает	warn	metaphor: the more it hurts
+по\s+честному\s+слову	просто договориться / на честном слове	warn	wrong idiom form (CS50 SQL)
+лекци\w*\s+замкнул	Итак / В итоге	warn	metaphor: the lecture closed the loop
+выда\w*\s+тег	присваивает метку / ставит метку	warn	calque: gives a tag
+возвраща\w*\s+нас\s+к\s+реальност	напоминает, как всё устроено на деле	warn	calque: brings us back to reality
+сам\w+\s+резк\w+\s+(команд|операц)	скажите, что именно она удаляет или меняет	warn	metaphor: the harshest command
+слово\s+есть\s+в\s+языке	служебное слово языка запросов	warn	vague: a keyword of the language
+клад[её]м\s+в\s+(запрос|sql)	пишем в запросе	warn	slang: put into the query
+може\w*\s+быть\s+изобретательн\w*	скажите, что именно она делает	warn	vague: can be creative
