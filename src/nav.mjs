@@ -259,6 +259,26 @@ export const topics = [
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/business/engineering-executives-primer' } }],
           },
+          {
+            label: 'Software Engineering: The Soft Parts',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/business/software-engineering-soft-parts' } }],
+          },
+          {
+            label: 'Influence: The Psychology of Persuasion',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/business/influence-psychology-of-persuasion' } }],
+          },
+          {
+            label: 'How to Win Friends in the Digital Age',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/business/how-to-win-friends-digital-age' } }],
+          },
+          {
+            label: 'Emotional Intelligence',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/business/emotional-intelligence' } }],
+          },
         ],
       },
     ],

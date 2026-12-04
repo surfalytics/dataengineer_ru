@@ -392,3 +392,59 @@ api-дизайн	дизайн API / проектирование API	warn	calque
 слово\s+есть\s+в\s+языке	служебное слово языка запросов	warn	vague: a keyword of the language
 клад[её]м\s+в\s+(запрос|sql)	пишем в запросе	warn	slang: put into the query
 може\w*\s+быть\s+изобретательн\w*	скажите, что именно она делает	warn	vague: can be creative
+
+# --- clarity patterns from The Soft Parts (Osmani)
+выгляд\w*\s+отзывчив	показать быструю реакцию / быстро отвечать	warn	calque: appear responsive
+в\s+рамках\s+ограничени	укладывается в ограничения	warn	calque: within the constraints
+плохо\s+стыку	плохо работают вместе	warn	calque: do not fit well together
+сво[дж]\w*\s+(?:\w+\s+){0,2}на\s+нет	теряет смысл / не даёт пользы	warn	idiom: negates the benefit
+консервативн\w+\s+оценк	оценка с большим запасом	warn	calque: conservative estimate
+истори\w*\s+для\s+пользовател	понятное решение для пользователей	warn	calque: a story for users
+
+# --- from Emotional Intelligence (Goleman), 2026-12
+выпят\w*	подчеркнуть / переоценить	warn	slang for overstated
+служ\w+\s+(?:\w+\s+)?проводник	подсказывает, как поступить	warn	calque: serve as guides
+став\w*\s+(?:\w+\s+){0,2}на\s+взводе	ставит на взвод / держит на взводе	warn	wrong case after «ставить»
+прикрепл\w*\s+(?:\w+\s+)?внимани	приковывает внимание	warn	wrong collocation
+диагностичн\w*	показательный	warn	calque: diagnostic (telling)
+розов\w+\s+взгляд	оптимистичный взгляд / смотрит сквозь розовые очки	warn	calque: rosy view
+перевыуч\w*	отработать до автоматизма / переучиться	error	not a Russian word
+перенауч\w*	переучиться	error	not a Russian word
+пусте\w*\s+лиц	лицо каменеет	warn	calque: goes blank in the face
+гор[еюя]\s+о\s+(?:потер|утрат)	горе по утрате	warn	wrong preposition: grief over a loss
+решает\s+слово	ключевое слово здесь	warn	calque: the word decides
+(?:т[её]пл|эмоциональн)\w*\s+обмен	тёплое общение / эмоциональный контакт	warn	calque: exchanges
+«?низк\w+»?\s+депресси	лёгкая депрессия	warn	calque: low-grade depression
+делят\s+(?:\w+\s+)?(?:навык|черт|ценност)	у них общие навыки	warn	calque: share skills
+знаки\s+говорят	есть признаки, что	warn	calque: signs say
+связ(?:ать|ыват)ся\s+с\s+(?:людьми|сотрудниками)	наладить контакт с людьми	warn	calque: connect with people
+упражнени\w+\s+(?:потребност|желани)	действовать по своим потребностям	warn	calque: exercising desires
+\bне\s+незаконн	закон не запрещает	warn	double negation from not illegal
+(?:клад[её]т|положи\w*)\s+на\s+стол\b	называет / предлагает	warn	calque: put on the table
+скрыт\w*\s+под\s+поверхностью	чего не видно сразу	warn	calque: hidden beneath the surface
+(?:интересы|цели)\s+закрыва	интересы удовлетворяются / вы достигаете целей	warn	calque: goals are closed
+сердц\w+\s+и\s+(?:мысл|умы\b|умов)	то, что люди чувствуют и думают	warn	calque: hearts and minds
+дари\w*\s+присутстви	быть рядом	warn	calque: give the gift of presence
+с\s+открытым\s+умом	открыто / без готового вывода	warn	calque: with an open mind
+вернуть\s+себе\s+жизнь	вернуться к нормальной жизни	warn	calque: get his life back
+\bал(?:ая|ой|ую)\s+букв	клеймо	warn	calque: scarlet letter
+разда\w+\s+вин[уы]	сваливать вину на других	warn	calque: hand out blame
+резинов\w+\s+сил	скажите прямо, что имеется в виду	warn	metaphor: rubber force
+держал\w*\s+магазин	владел магазинами	warn	calque: kept stores
+мало\s+оправданий	трудно оправдать	warn	calque: little excuse to
+пока\s+не\s+пора	только когда нужно	warn	calque: until it is time
+\bцифра\s+(?:упрощ|помога)	цифровые инструменты помогают	warn	slang: digital makes it easier
+показ\s+себя	показать себя / рассказ о себе	warn	calque: self-presentation as noun
+грязн\w+\s+слов	в этом нет ничего плохого	warn	calque: not a dirty word
+крут\w+\s+иерархи	многоуровневая иерархия	warn	calque: steep hierarchy
+войн\w+\s+за\s+территори	война за сферы влияния	warn	calque: turf war
+да[её]т\s+обид	вызывает обиду	warn	wrong verb: gives offense
+\bотскакива	быстро восстанавливаются	warn	calque: bounce back
+систем\w+\s+риска\b	система работы с риском	warn	calque: risk system
+«push»	активно предлагать (say it in Russian)	warn	English word in quotes in Russian prose
+ключев\w+\s+рол\w*\s+(сыграл|играет|играют|играл)	главное (say how)	warn	AI slop: key role (reversed order)
+плы(в[её]м|ть|вут|в[её]т|ли)\s+по\s+течени	действуем не думая	warn	idiom: go with the flow
+вы(зва|зыва)\w*\s+принцип	задействовать принцип	warn	calque: invoke a principle
+сердц[ае]\s+сердец	`heart of hearts` / самое глубокое «я»	warn	calque: heart of hearts
+банд\w*\s+братьев	братья по оружию	warn	calque: band of brothers
+в\s+современном\s+мире	сегодня / теперь	warn	filler: in the modern world
