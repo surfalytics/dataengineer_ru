@@ -49,9 +49,13 @@ tags:
 | Лидерство | [The Manager's Path](/book-summaries/business/managers-path/) | Путь от ментора и техлида до CTO: встречи 1:1, команды, менеджеры, стратегия, культура |
 | Лидерство | [Staff Engineer](/book-summaries/business/staff-engineer/) | Техническая линия роста после Senior: архетипы Staff-инженера, стратегия, качество, влияние, повышение и 14 историй |
 | Лидерство | [The Staff Engineer's Path](/book-summaries/business/staff-engineers-path/) | Как вырасти до Staff-инженера: роль, три карты организации, стратегия, большие проекты, влияние на коллег и карьера |
+| Лидерство | [Software Engineering: The Soft Parts](/book-summaries/business/software-engineering-soft-parts/) | Навыки инженера вне кода от Адди Османи из Google Chrome: учёба, сложность кода, коммуникация, рост уровня, команда, менторство, время и выгорание |
 | Лидерство | [Engineering Leadership: The Hard Parts](/book-summaries/business/engineering-leadership-hard-parts/) | Как руководить инженерной командой в хаосе: роль, сплочённая команда, направление, бюджет, техническая стратегия, `RFC`, метрики |
 | Лидерство | [Crafting Engineering Strategy](/book-summaries/business/crafting-engineering-strategy/) | Как написать инженерную стратегию: исследование, диагноз, политика, проверка, `systems modeling`, `Wardley mapping` и кейсы Uber, Calm, Stripe |
 | Лидерство | [The Engineering Executive's Primer](/book-summaries/business/engineering-executives-primer/) | Как работать `CTO` или `VP of engineering`: получение роли, первые 90 дней, стратегия, планирование, найм, оценка, команда руководителей и уход |
+| Лидерство | [Influence: The Psychology of Persuasion](/book-summaries/business/influence-psychology-of-persuasion/) | Семь принципов убеждения Чалдини: взаимность, симпатия, социальное доказательство, авторитет, дефицит, последовательность, единство |
+| Лидерство | [How to Win Friends and Influence People in the Digital Age](/book-summaries/business/how-to-win-friends-digital-age/) | Принципы Карнеги для писем, соцсетей и команды: без критики и споров, слушание, признание ошибок, вопросы вместо приказов, похвала |
+| Лидерство | [Emotional Intelligence](/book-summaries/business/emotional-intelligence/) | Почему эмоциональный интеллект важнее IQ: как мозг управляет чувствами, самоконтроль, эмпатия, отношения, работа в команде и обучение эмоциям |
 
 ## Как устроен конспект
 

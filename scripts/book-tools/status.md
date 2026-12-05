@@ -43,3 +43,7 @@ One row per book. Update it after every run or PR. `python3 -I scripts/book-tool
 | Zero to One: Notes on Startups, or How to Build the Future | `entrepreneurship/zero-to-one` | 16 | done | 2026-11-29 | #121 | — |
 | The Hard Thing About Hard Things | `entrepreneurship/the-hard-thing-about-hard-things` | 9 | done | 2026-11-29 | #121 | — |
 | The Innovator's Dilemma | `entrepreneurship/the-innovators-dilemma` | 12 | done | 2026-11-29 | #121 | — |
+| Software Engineering: The Soft Parts | `business/software-engineering-soft-parts` | 6 | done | 2026-12-04 | #125 | — |
+| Emotional Intelligence: Why It Can Matter More Than IQ | `business/emotional-intelligence` | 17 | done | 2026-12-04 | #125 | — |
+| Influence, New and Expanded: The Psychology of Persuasion | `business/influence-psychology-of-persuasion` | 10 | done | 2026-12-04 | #125 | — |
+| How to Win Friends and Influence People in the Digital Age | `business/how-to-win-friends-digital-age` | 28 | done | 2026-12-04 | #125 | — |
