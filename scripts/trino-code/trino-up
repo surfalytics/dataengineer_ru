@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Запускает локальный Trino 484 в Docker (контейнер trino-tdg, порт 8086 на хосте), если он ещё не запущен,
+# и ждёт, пока сервер начнёт принимать запросы. Каталоги образа: tpch, tpcds, memory, jmx, system.
+# Остановить: docker rm -f trino-tdg
+set -euo pipefail
+IMAGE="${TRINO_IMAGE:-trinodb/trino:484}"
+NAME=trino-tdg
+if ! docker ps --format '{{.Names}}' | grep -qx "$NAME"; then
+  docker rm -f "$NAME" >/dev/null 2>&1 || true
+  docker run -d --name "$NAME" -p "${TRINO_PORT:-8086}:8080" "$IMAGE" >/dev/null 2>&1 || true
+fi
+for _ in $(seq 1 90); do
+  if docker exec "$NAME" trino --execute "SELECT 1" >/dev/null 2>&1; then exit 0; fi
+  sleep 2
+done
+echo "Trino did not start in 180 s" >&2; exit 1

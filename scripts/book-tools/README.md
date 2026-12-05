@@ -158,3 +158,23 @@ Test of the new workflow on ch04 (same chapter, same args, `redo`): Diagrams sta
 | Blind Opus judge | 39.5 / 50 | 40 / 50 (more runnable code; slightly thinner option lists) |
 
 After the test, the writer prompt forbids reading other pages, registers and tool sources, and asks for all fixes in one turn. One chapter is a noisy sample: compare on the next whole book.
+
+First clean run of the new workflow on whole technical books, 2026-12-04: 4 books in parallel, `checkCode` on, a venv or Docker runner per book, ch01 as a test first. Writers on sonnet/high; Diagrams stage, `check_code.py` and `merge_registers.py` as described above. Trino SQL ran in Trino 484 through the new `--sql-runner` option.
+
+| Book | Chapters | Source words | Agents | Tokens | M tokens per 1,000 words | Est. $ | $ per 1,000 words |
+|---|---|---|---|---|---|---|---|
+| Data Contracts | 12 | 101K | 69 | 52M | 0.52 | 28.81 | 0.28 |
+| Trino: The Definitive Guide | 13 | 77K | 80 | 63M | 0.82 | 32.90 | 0.43 |
+| Reinforcement Learning | 11 | 125K | 65 | 61M | 0.49 | 31.39 | 0.25 |
+| Data Engineering for Multimodal AI | 12 | 129K | 75 | 75M | 0.58 | 39.60 | 0.31 |
+| **Total** | **48** | **432K** | **289** | **251M** | **0.58** | **132.70** | **0.31** |
+
+Tokens without the lead session. Learning Spark took about 0.9M tokens per 1,000 words, so this is about 35% less. Trino costs more per word: its source prose is small (much of the chapter is SQL), and every SQL block runs in Trino.
+
+What we learned:
+
+- All 48 chapters ended at 31-42% (except Trino ch09: 90% of a small prose count, the chapter is mostly SQL). The code check fixed outputs in only 4 chapters.
+- Writers guessed the URLs of other chapters. Pass the exact URL list in `notes`.
+- The Trino CLI writes status lines (`CREATE TABLE: 5 rows`) to stderr. `trino-sql` merges stderr into stdout, so the page and the check see the same output.
+- Some writers drew far more than 3-4 diagrams (Multimodal ch12: 13). The writer prompt does not cap the number.
+- Parallel books collide in the build step: the first books failed `npm run build` because the last book was not in `nav.mjs` yet. Run the build once after all books finish.

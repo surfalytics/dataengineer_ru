@@ -1,0 +1,4 @@
+SHOW CATALOGS;
+SHOW SCHEMAS FROM tpch;
+SHOW TABLES FROM tpch.tiny;
+DESCRIBE tpch.tiny.region;

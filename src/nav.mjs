@@ -115,6 +115,11 @@ export const topics = [
             items: [{ autogenerate: { directory: 'book-summaries/engineering/stream-processing-with-apache-flink' } }],
           },
           {
+            label: 'Trino: The Definitive Guide',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/trino-the-definitive-guide' } }],
+          },
+          {
             label: 'Data Engineering Design Patterns',
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/engineering/data-engineering-design-patterns' } }],
@@ -130,6 +135,11 @@ export const topics = [
             items: [{ autogenerate: { directory: 'book-summaries/engineering/dataops-way-to-data-quality' } }],
           },
           {
+            label: 'Data Contracts',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/data-contracts' } }],
+          },
+          {
             label: 'Analytics Engineering with SQL and dbt',
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/engineering/analytics-engineering-with-sql-and-dbt' } }],
@@ -143,6 +153,11 @@ export const topics = [
             label: 'Redefining Data Engineering with AI',
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/engineering/redefining-data-engineering-with-ai' } }],
+          },
+          {
+            label: 'Data Engineering for Multimodal AI',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/data-engineering-for-multimodal-ai' } }],
           },
         ],
       },
@@ -168,6 +183,11 @@ export const topics = [
             label: 'Claude AI Bible',
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/ai/claude-ai-bible' } }],
+          },
+          {
+            label: 'Reinforcement Learning',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/ai/reinforcement-learning' } }],
           },
         ],
       },

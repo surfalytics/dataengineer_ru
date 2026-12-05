@@ -1,0 +1,7 @@
+{
+  "catalogs": [
+    {"user": "admin", "catalog": ".*", "allow": "all"},
+    {"user": "alice", "catalog": "tpch", "allow": "read-only"},
+    {"user": "alice", "catalog": "memory", "allow": "all"}
+  ]
+}

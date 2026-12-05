@@ -39,7 +39,9 @@ The same changes are now in the `lecture-summary` workflow (Diagrams stage, `che
 
 **First real test: CME295, 7 lectures (2026-11-24).** It worked. Writers made 0 diagram runs and almost no off-task reads (14-33 turns). The code check found nothing to fix, so no fix agent ran ($0.10 per lecture). The Diagrams stage drew 28 diagrams for $1.03 and fixed 4. One lecture cost $2.50 at 35% size, against $2.30 at 22% with the old workflow. Details: "Measured cost" in `scripts/lecture-tools/README.md`.
 
-**Next time:**
+**First clean book run: 4 technical books (Data Contracts, Trino, RL, Multimodal AI), 2026-12-04.** It worked: 0.58M tokens per 1,000 source words against 0.9M for Learning Spark, $133 for 48 chapters. Details: "Measured cost" in `scripts/book-tools/README.md`. Open: cap the diagrams per chapter in the writer prompt (some chapters got 8-13).
+
+**Next time (done 2026-12-04, kept for reference):**
 
 1. Run a whole new technical book with `checkCode` and `codeRunner`. Books are not tested yet in a clean run.
 2. `python3 -I scripts/book-tools/token_usage.py <transcript dir>`. Compare tokens per 1,000 source words with Learning Spark (about 0.9M per 1,000 words).

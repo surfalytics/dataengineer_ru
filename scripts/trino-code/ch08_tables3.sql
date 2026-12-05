@@ -1,0 +1,10 @@
+CREATE SCHEMA IF NOT EXISTS memory.ch08;
+DROP TABLE IF EXISTS memory.ch08.t;
+CREATE TABLE memory.ch08.t AS SELECT nationkey, name FROM tpch.tiny.nation;
+ALTER TABLE memory.ch08.t ADD COLUMN note varchar;
+ALTER TABLE memory.ch08.t RENAME COLUMN note TO remark;
+ALTER TABLE memory.ch08.t RENAME TO t2;
+SELECT count(*) AS n FROM memory.ch08.t2;
+TRUNCATE TABLE memory.ch08.t2;
+SELECT count(*) AS n FROM memory.ch08.t2;
+DROP TABLE memory.ch08.t2;

@@ -23,6 +23,7 @@ export const meta = {
 //   bookNotes?: "text for the Book step" (overview page, registers),
 //   only?: [n, ...], skipBook?: false, redo?: false, checkCode?: false,
 //   codeRunner?: "python3" (command that runs a script like python3: a venv python or a Docker wrapper),
+//   sqlRunner?: command that runs one SQL block from stdin, instead of DuckDB (for example scripts/trino-code/trino-sql),
 //   fullReport?: false (true: return every agent's notes; default: a short report, details are in the run's journal.jsonl),
 //   reviewOnly?: false,
 //   models?: { write: 'opus/high', ... } }  // per-stage model/effort override  // reviewOnly: pages exist; skip write and size, run review/flow/clarity/code, skip book steps
@@ -307,7 +308,7 @@ ${COMMON}`, { label: `clarity ch${r.c.n}`, phase: 'Clarity', schema: CLARITY, ..
   async (r) => {
     if (!r || !a.checkCode || st(r.c.n).done.includes('code')) return r
     const marker = `${stateDir}/ch${pad(r.c.n)}.code.done`
-    const cmd = `python3 -I scripts/book-tools/check_code.py ${page(r.c)} --code-dir scripts/${prefix}-code --runner ${JSON.stringify(a.codeRunner || 'python3')} --json`
+    const cmd = `python3 -I scripts/book-tools/check_code.py ${page(r.c)} --code-dir scripts/${prefix}-code --runner ${JSON.stringify(a.codeRunner || 'python3')}${a.sqlRunner ? ' --sql-runner ' + JSON.stringify(a.sqlRunner) : ''} --json`
     const check = await agent(`Run this one command. Reply with exactly the JSON it prints, copied as is. Do not run anything else and do not guess any value.
 ${cmd} && touch ${marker}`, { label: `code check ch${r.c.n}`, phase: 'Code', schema: CODECHECK, ...M('codecheck', 'sonnet', 'low') })
     if (!check) { log(`chapter ${r.c.n}: code check script failed`); return r }

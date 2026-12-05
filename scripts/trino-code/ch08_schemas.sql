@@ -1,0 +1,12 @@
+DROP SCHEMA IF EXISTS memory.ch08 CASCADE;
+CREATE SCHEMA memory.ch08;
+SHOW SCHEMAS FROM memory LIKE 'ch08%';
+ALTER SCHEMA memory.ch08 RENAME TO ch08_tmp;
+SHOW SCHEMAS FROM memory LIKE 'ch08%';
+DROP SCHEMA memory.ch08_tmp;
+CREATE SCHEMA memory.ch08;
+DROP SCHEMA IF EXISTS memory.ch08_x;
+CREATE SCHEMA memory.ch08_x;
+CREATE TABLE memory.ch08_x.t (a int);
+DROP SCHEMA memory.ch08_x CASCADE;
+SHOW SCHEMAS FROM memory LIKE 'ch08%';
