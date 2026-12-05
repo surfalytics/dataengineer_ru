@@ -47,7 +47,7 @@ One row per book. Update it after every run or PR. `python3 -I scripts/book-tool
 | Emotional Intelligence: Why It Can Matter More Than IQ | `business/emotional-intelligence` | 17 | done | 2026-12-04 | #125 | — |
 | Influence, New and Expanded: The Psychology of Persuasion | `business/influence-psychology-of-persuasion` | 10 | done | 2026-12-04 | #125 | — |
 | How to Win Friends and Influence People in the Digital Age | `business/how-to-win-friends-digital-age` | 28 | done | 2026-12-04 | #125 | — |
-| Trino: The Definitive Guide, 2nd Edition | `engineering/trino-the-definitive-guide` | 13 | done | 2026-12-04 | — | — |
-| Reinforcement Learning | `ai/reinforcement-learning` | 11 | done | 2026-12-04 | — | — |
-| Data Engineering for Multimodal AI | `engineering/data-engineering-for-multimodal-ai` | 12 | done | 2026-12-04 | — | — |
-| Data Contracts: Developing Production-Grade Pipelines at Scale | `engineering/data-contracts` | 12 | done | 2026-12-04 | — | — |
+| Trino: The Definitive Guide, 2nd Edition | `engineering/trino-the-definitive-guide` | 13 | done | 2026-12-04 | #126 | — |
+| Reinforcement Learning | `ai/reinforcement-learning` | 11 | done | 2026-12-04 | #126 | — |
+| Data Engineering for Multimodal AI | `engineering/data-engineering-for-multimodal-ai` | 12 | done | 2026-12-04 | #126 | — |
+| Data Contracts: Developing Production-Grade Pipelines at Scale | `engineering/data-contracts` | 12 | done | 2026-12-04 | #126 | — |
