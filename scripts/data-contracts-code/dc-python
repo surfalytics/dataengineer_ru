@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Запускает python из .venv этой папки. Если скрипт использует PostgreSQL (psycopg),
+# сначала поднимает Postgres 17 в Docker (контейнер dc-postgres, порт 5433, пароль demo).
+# Пример: scripts/data-contracts-code/dc-python -I scripts/data-contracts-code/ch07_contract_check.py
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+if grep -qs psycopg "${@: -1}"; then
+  if ! docker ps --format '{{.Names}}' | grep -qx dc-postgres; then
+    docker rm -f dc-postgres >/dev/null 2>&1 || true
+    docker run -d --name dc-postgres -p 5433:5432 -e POSTGRES_PASSWORD=demo postgres:17 >/dev/null
+  fi
+  for _ in $(seq 1 30); do docker exec dc-postgres pg_isready -U postgres >/dev/null 2>&1 && break; sleep 1; done
+fi
+exec "$DIR/.venv/bin/python" "$@"

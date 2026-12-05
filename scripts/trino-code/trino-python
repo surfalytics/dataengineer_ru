@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Запускает python из .venv этой папки (клиент trino) и перед этим поднимает локальный Trino.
+# Скрипты подключаются к localhost:8086. Пример: scripts/trino-code/trino-python -I scripts/trino-code/ch03_cli.py
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+"$DIR/trino-up"
+exec "$DIR/.venv/bin/python" "$@"

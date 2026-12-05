@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Выполняет SQL из stdin в локальном Trino через CLI внутри контейнера.
+# Вывод в формате ALIGNED, как в интерактивном CLI. Статусные строки CLI (CREATE TABLE: 5 rows)
+# идут в stderr, поэтому stderr склеен с stdout: вывод совпадает с тем, что видно в терминале.
+# Пример: scripts/trino-code/trino-sql < query.sql
+set -euo pipefail
+"$(dirname "$0")/trino-up"
+exec docker exec -i trino-tdg trino --output-format=ALIGNED --progress=false "$@" 2>&1

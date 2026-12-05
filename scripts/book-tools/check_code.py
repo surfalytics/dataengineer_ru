@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the code blocks of a summary page without an LLM: run them and compare their output with the page.
 
-  check_code.py <page.md> --code-dir scripts/<book>-code [--runner CMD] [--cc clang] [--repeat 2] [--json]
+  check_code.py <page.md> --code-dir scripts/<book>-code [--runner CMD] [--sql-runner CMD] [--cc clang] [--repeat 2] [--json]
 
 What it does, block by block (in page order):
 - ```python, ```c, ```js: finds the file in --code-dir (.py, .c, .js) that the block equals (exact)
@@ -15,6 +15,8 @@ What it does, block by block (in page order):
   A code block that matches no file is "unmatched": an agent has to check it.
 - ```sql: all sql blocks run in order in one DuckDB session (duckdb CLI). The ```text block under
   a sql block must be part of that block's output.
+  With --sql-runner CMD (for example scripts/trino-code/trino-sql), each sql block goes to CMD on
+  stdin instead, one call per block, in page order. The first failing block stops the run.
 - A code block with "# не запускается: <причина>" (or "// не запускается: ...", or
   "-- не запускается: ..." in sql) in its first 3 lines: "notrun", not a problem. A marked sql
   block is not sent to DuckDB (MySQL or PostgreSQL syntax, triggers, GRANT).
@@ -208,8 +210,16 @@ def run_file(path, runner="python3", repeat=2, timeout=600, cc="clang"):
     return {"status": "ok", "stdout": outs[0], "varies": varies}
 
 
-def run_sql(sql_blocks):
+def run_sql(sql_blocks, runner=None):
     """Run sql blocks in one session; return the output of each block (or an error)."""
+    if runner:
+        res = {}
+        for i, b in enumerate(sql_blocks):
+            r = subprocess.run(shlex.split(runner), input=b["body"], text=True, capture_output=True)
+            if r.returncode != 0:
+                return res, (r.stderr or r.stdout).strip()
+            res[i] = r.stdout
+        return res, ""
     script = ""
     for i, b in enumerate(sql_blocks):
         script += f"\n.print @@BLOCK {i}@@\n" + b["body"]
@@ -226,6 +236,7 @@ def main():
     ap.add_argument("page")
     ap.add_argument("--code-dir", required=True)
     ap.add_argument("--runner", default="python3")
+    ap.add_argument("--sql-runner", default=None, help="command that runs SQL from stdin (default: duckdb)")
     ap.add_argument("--cc", default="clang")
     ap.add_argument("--repeat", type=int, default=2)
     ap.add_argument("--timeout", type=int, default=600)
@@ -243,7 +254,7 @@ def main():
     # A sql block marked "-- не запускается" in its first lines is not run (MySQL, PostgreSQL, triggers).
     skip_sql = lambda b: NOTRUN.search("\n".join(b["body"].splitlines()[:3]).lower())
     sql_bl = [b for b in bl if b["lang"] == "sql" and not skip_sql(b)]
-    sql_out, sql_err = run_sql(sql_bl) if sql_bl else ({}, "")
+    sql_out, sql_err = run_sql(sql_bl, a.sql_runner) if sql_bl else ({}, "")
     for b in bl:
         if b["lang"] in ("text", "txt", "") or any(b is x["out"] for x in bl if x["out"]):
             continue

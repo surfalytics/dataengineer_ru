@@ -1,0 +1,3 @@
+SELECT TIME '12:00' + INTERVAL '1' HOUR AS plus_hour,
+       INTERVAL '1' YEAR + INTERVAL '15' MONTH AS interval_sum,
+       TIMESTAMP '2019-03-17 21:05:19 UTC' AT TIME ZONE '-08:00' AS shifted;

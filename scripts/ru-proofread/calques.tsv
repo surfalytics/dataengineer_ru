@@ -448,3 +448,98 @@ api-дизайн	дизайн API / проектирование API	warn	calque
 сердц[ае]\s+сердец	`heart of hearts` / самое глубокое «я»	warn	calque: heart of hearts
 банд\w*\s+братьев	братья по оружию	warn	calque: band of brothers
 в\s+современном\s+мире	сегодня / теперь	warn	filler: in the modern world
+
+# --- clarity patterns from Data Contracts (Dec 2026)
+радиус\w*\s+поражени	масштаб ущерба	warn	calque: blast radius
+получ\w*\s+силу\b	получить право / иметь возможность	warn	calque: be empowered
+обесцени\w*\s+(\w+\s+)?тест	тесты теряют смысл	warn	calque: devalue tests
+лицом\s+(сбо|инцидент|проблем)	команду винят в сбое	warn	calque: face of the failure
+коротк\w+\s+обратн\w+\s+связ	быстрая обратная связь	warn	calque: short feedback loop
+\bитерируют?ся\b	шаг за шагом уточняют / дорабатывают	warn	calque: iterate
+\bв\s+моде\b	о X много говорят / стало популярным	warn	calque: in vogue
+не\s+вход\w*\s+в\s+(их\s+|его\s+|её\s+)?ограничени	не думают о / не входит в круг задач	warn	calque: not in their constraints
+по\s+сути,\s+так\s+и\b	say what exactly works the same way	warn	vague reference
+\bэто\s+удобно:	name the thing that is useful	warn	vague subject
+похож\w*\s+на\s+анекдот	частный случай	warn	calque: anecdotal
+влива\w*\s+(\(?`?merge|в\s+(main|master|ветк))	сливает (merge)	warn	calque: merge
+данн\w+\s+о\s+метаданн	метаданные	warn	tautology: data about metadata
+не\s+ломайте\s+только	следите только за тем, чтобы не ломать	warn	calque: just don't break
+для\s+удобства\s+данных	для удобной работы с данными	warn	wrong object
+обманчиво\s+(\w+\s+)?сложн	сложнее, чем кажется	warn	calque: deceptively complex
+в\s+вакууме	не зная контекста / отдельно от всего	warn	calque: in a vacuum
+качественн\w+\s+признак	неформальные признаки / признаки, которые трудно выразить в цифрах	warn	calque: qualitative signals
+не\s+прода[её]т\s+(сам\w*\s+)?себ	само по себе никого не убеждает	warn	calque: does not sell itself
+бол[ьи]\s+(слабе|утиха)	проблемы слабеют	warn	calque: pain points
+автор\w*\s+дума(ет|ют),\s+что	по мнению авторов / авторы считают	warn	calque: the authors think
+
+# --- from Trino: The Definitive Guide (2026-12)
+верси\w+\s+\d[\d.]*\s+и\s+старше	версии N и более ранние / версии N и новее (say which)	warn	ambiguous: N and older
+счита\w*\s+вечно	считается очень долго / может не закончиться	warn	calque: runs forever
+\bмозг\w*\s+(установк|кластер|`?cluster|систем)	центр управления	warn	metaphor: the brain of the cluster
+воплощени\w+\s+(фрагмент|план|`?stage|`?task)	фрагмент плана, который выполняется на	warn	calque: instantiation
+\b(вест|вед)\w*\s+себя\s+(иначе|по-другому)	say what differs: другой план, другой результат	warn	vague: behaves differently
+\bвесь\s+трафик\s+(\w+\s+)?по\b	весь обмен идёт по	warn	calque: all traffic over
+\bвыход\s+есть[.!]	delete, or name the options	warn	empty phrase: there is a way out
+как\s+(говорит|пишет|утверждает)\s+книга	delete, or state the fact	warn	filler: as the book says
+теч[её]т\s+по\s+(систем|`?pipeline|конвейер)	какие данные идут через систему	warn	calque: flows through the system
+данн\w+\s+мигрир\w+	данные переносят	warn	calque: data migrates
+станов\w+\s+неуправляем	их трудно поддерживать	warn	calque: become unmanageable
+скрыва\w+\s+(\S+\s+){0,3}?внутри\b	используют X внутри	warn	calque: hide X inside
+каталог\w*\s+(для\s+)?кэш	папка для кэша	warn	calque: cache directory (каталог = catalog)
+\bвнутренност	внутреннее устройство	warn	calque: internals
+
+# --- Data Engineering for Multimodal AI (Dec 2026)
+законн\w+\s+(старт|начал|отправн)	нормальная точка старта	warn	calque: legitimate starting point
+быстрее\s+(одной\s+)?миллисекунд	меньше чем за миллисекунду	warn	calque: faster than a millisecond
+набор\w*\s+(\S+\s+)?остров	разрозненные данные	warn	calque: a set of islands
+редакци\w+\s+`?(pii|phi|персональн)|\(redaction\)	маскирование PII / скрытие персональных данных	warn	calque: PII redaction
+станов\w+\s+товаром	становится типовой услугой	warn	calque: commoditizing
+синхронн\w+\s+состояни	синхронизированное состояние	warn	calque: synchronized state
+радиус\w*\s+ущерб	масштаб вреда	warn	calque: blast radius
+самописывающ	который сам себя переписывает	warn	calque: self-writing
+самодельн\w+\s+признак|признак\w*\s+(\S+\s+)?самодельн	признаки, построенные вручную	warn	calque: handcrafted features
+\bфедеративн(ы|а|о)\b	у каждой команды своё хранилище	warn	calque: are federated
+поверхност\w+\s+(вход|стоимост|затрат)	внешняя структура входа / стоимость	warn	calque: input surface, cost surface
+запоздал\w+\s+мысл	закладывают сразу, а не добавляют потом	warn	calque: afterthought
+да[её]т\s+интуици	помогает понять	warn	calque: gives intuition
+план\w*\s+метаданн	каталог метаданных / слой метаданных	warn	calque: metadata plane
+операционн\w+\s+представлени	describe what it means	warn	calque: operational representation
+\bключевать\b|\bключу(ют|ет|ем)\b	группировать по ключу	warn	calque: to key by
+\bгни(ют|ёт|ть)\b	тихо портятся	warn	calque: results rot
+\bрябь\b	мелкий всплеск	warn	calque: every ripple
+крут(ят|ит|ить)\s+(\S+\s+)?`?(модел|inference|llm|сервис)	запускают	warn	slang: run models
+(датчик|сенсор)\w*\s+«?взрыва|«?взрыва\w*»?\s+(датчик|сенсор)	шлют всплеск данных	warn	calque: sensors burst
+облачн\w+\s+(дн|погод)	пасмурные дни	warn	false friend: cloudy days
+вариант\w*\s+во\s+время\s+работы	продолжает проверку, пока модель работает в production	warn	calque: runtime counterpart
+плотн\w+\s+обратн\w+\s+связ	более быстрая обратная связь	warn	calque: tighter feedback
+либо\s+делается,?\s+либо\s+ломается	от этого зависит	warn	calque: make or break
+(начина\w+|начн\w+)\s+трескат	перестают справляться	warn	calque: begin to crack
+полож(ит|ат|ить)\s+(всю\s+)?(систем|кластер|сервис|прод)	станет аварией всей системы	warn	slang: bring down
+прикручен\w*\s+(потом|позже|сверху|сбоку)	добавленный потом	warn	slang: bolted on later
+(дела\w+|сдела\w+)\s+(\S+\s+){0,2}осязаем	превращает идеи в код / показывает на примере	warn	calque: makes ideas tangible
+мелк\w+\s+голов	неглубокая голова (shallow head)	warn	calque: shallow head
+(почти|примерно|около|ещё)\s+\d+\s+раза?\s+(больше|меньше|быстрее|медленнее|дороже|дешевле)	почти в N раз больше	error	missing «в»: N times more
+долж\w+\s+утекать\s+(данн|`|pii|персональн|секрет)	через X не должны утекать данные	warn	wrong verb use: leak X
+захват\w*\s+следовани\w+\s+инструкци	заставить модель выполнять чужие инструкции	warn	calque: hijack instruction following
+\bмор(ит|ят|ить)\s+(голодом\s+)?(остальн|други|соседн)	остальные остаются без данных	warn	calque: starves others
+расход\w+\s+волн	не затрагивает получателей ниже по потоку	warn	calque: ripple out
+провалива\w+\s+на\s+(задач|запрос|пример)	не могут решить	warn	calque: fail on
+не\s+шум(ит|ят)\b	не вызывает ошибок	warn	calque: is not noisy
+границ\w+\s+отсечени	не успевают к отсечке	warn	calque: cross the cutoff boundary
+
+# --- clarity patterns from Reinforcement Learning (Dec 2026)
+модел\w+\s+област\w*	модель предметной области / предметная область	warn	calque: domain model
+предупрежда\w+:\s+(детал|подробност)	за подробностями автор отправляет к	warn	wrong verb: warn → refer to
+сократи\w*\s+(\w+\s+){0,3}до\s+\d+[,.]?\d*\s*%|снизи\w*\s+(\w+\s+){0,3}до\s+\d+[,.]?\d*\s*%	check "by up to N%": сократил на величину до N%	warn	calque: by up to N%
+\bс[еэ]мплир(овать|уем|ует|уют|овал\w*)\b	взять выборку / оценить по выборке	warn	calque: sample
+слегка\s+заработа\w*	кое-чему научился / работает, но слабо	warn	calque: kind of works
+дельтавидн\w*	с треугольным крылом	warn	calque: delta-wing
+\bцен[аыуе]\s+(\w+\s+)?состояни	ценность состояния	warn	calque: value of a state (RL)
+дела\w*\s+(\w+\s+)?задач\w*\s+решаем	так задачу можно решить на практике	warn	calque: makes tractable
+взвес\w*\s+(\w+\s+){0,2}забот	взвесить все требования	warn	calque: weigh all concerns
+шотган	стрельба дробью	warn	calque: shotgun
+\bкаш[аиуе]\b	код становится запутанным	warn	slang: mess
+легко\s+обнаружива\w*,?\s+что	часто	warn	calque: easily find that
+\bэто\s+(лишь\s+)?потенциал\.	это пока лишь возможность	warn	calque: but it is a potential
+добавля\w*\s+(ещё\s+)?(одно\s+)?(нов\w+\s+)?измерени	добавляет свои трудности	warn	calque: adds another dimension
+порожда\w*\s+(\w+\s+)?вызов	создаёт трудности / трудности для	warn	calque: challenges

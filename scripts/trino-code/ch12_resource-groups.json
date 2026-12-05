@@ -1,0 +1,25 @@
+{
+  "rootGroups": [
+    {
+      "name": "ddl",
+      "maxQueued": 100,
+      "hardConcurrencyLimit": 10,
+      "softMemoryLimit": "10%"
+    },
+    {
+      "name": "ad-hoc",
+      "maxQueued": 50,
+      "hardConcurrencyLimit": 1,
+      "softMemoryLimit": "100%"
+    }
+  ],
+  "selectors": [
+    {
+      "queryType": "DATA_DEFINITION",
+      "group": "ddl"
+    },
+    {
+      "group": "ad-hoc"
+    }
+  ]
+}

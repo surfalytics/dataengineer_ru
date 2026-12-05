@@ -1,0 +1,6 @@
+numpy==2.3.4
+pandas==2.3.3
+pyarrow==22.0.0
+duckdb==1.4.2
+pillow==12.0.0
+scikit-learn==1.7.2
