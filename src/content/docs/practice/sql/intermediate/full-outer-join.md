@@ -80,3 +80,46 @@ FULL JOIN tutorial.crunchbase_investments_part1 investments
 ```
 
 </details>
+
+### Задание 2. Сверить выписку с внутренним реестром
+
+В каждом источнике бывает несколько строк за день. Даты уже приведены к одной отчётной зоне. Покажите все дни из обоих источников и посчитайте для каждой стороны число записей и сумму. Для отсутствующего источника выведите 0 в счётчике и оставьте сумму `NULL`.
+
+```sql
+CREATE TEMP TABLE ledger(day DATE, amount DECIMAL(10, 2));
+CREATE TEMP TABLE statement(day DATE, amount DECIMAL(10, 2));
+
+INSERT INTO ledger VALUES
+  ('2026-11-10', 100), ('2026-11-10', 200),
+  ('2026-11-12', 510),
+  ('2026-11-13', 50), ('2026-11-13', 50);
+
+INSERT INTO statement VALUES
+  ('2026-11-10', 120), ('2026-11-10', 180),
+  ('2026-11-11', 490),
+  ('2026-11-13', 50), ('2026-11-13', 50);
+```
+
+Проверка: 4 дня. За 10 ноября в обеих таблицах по две записи на общую сумму 300, хотя отдельные суммы различаются. За 11 ноября есть только выписка, за 12 ноября только реестр. За 13 ноября в каждой таблице по две записи на сумму 100.
+
+<details>
+<summary>Решение</summary>
+
+```sql
+WITH l AS (
+  SELECT day, COUNT(*) AS n, SUM(amount) AS total FROM ledger GROUP BY day
+),
+s AS (
+  SELECT day, COUNT(*) AS n, SUM(amount) AS total FROM statement GROUP BY day
+)
+SELECT COALESCE(l.day, s.day) AS day,
+       COALESCE(l.n, 0) AS ledger_count, l.total AS ledger_total,
+       COALESCE(s.n, 0) AS statement_count, s.total AS statement_total
+FROM l
+FULL OUTER JOIN s ON l.day = s.day
+ORDER BY day;
+```
+
+Сначала группируем каждую таблицу по дате. При соединении исходных данных две строки слева и две справа образуют четыре пары: 10 ноября сумма каждой стороны вырастет с 300 до 600. Равенство дневных итогов тоже не доказывает совпадение состава. Для дополнительной проверки сравните количество строк в каждой паре «дата + сумма». Идентификаторы отдельных платежей проверяются отдельно.
+
+</details>
