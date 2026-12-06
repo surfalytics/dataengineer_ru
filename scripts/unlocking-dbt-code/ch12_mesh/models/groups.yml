@@ -1,0 +1,13 @@
+groups:
+  - name: sales
+    owner:
+      name: Команда Sales
+      email: sales@example.com
+  - name: finance
+    owner:
+      name: Команда Finance
+      email: finance@example.com
+  - name: marketing
+    owner:
+      name: Команда Marketing
+      email: marketing@example.com

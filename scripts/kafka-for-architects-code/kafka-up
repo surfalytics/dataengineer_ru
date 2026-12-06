@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Поднимает Kafka (localhost:9192) и Schema Registry (localhost:8182) в Docker и ждёт, пока они ответят.
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+docker compose -f "$DIR/docker-compose.yml" up -d >/dev/null 2>&1 || true
+for _ in $(seq 1 60); do
+  if "$DIR/.venv/bin/python" -I -c "from confluent_kafka.admin import AdminClient; AdminClient({'bootstrap.servers': 'localhost:9192'}).list_topics(timeout=2)" >/dev/null 2>&1 \
+     && curl -sf http://localhost:8182/subjects >/dev/null; then
+    exit 0
+  fi
+  sleep 2
+done
+echo "kafka-up: Kafka или Schema Registry не ответили за 2 минуты" >&2
+exit 1

@@ -1,0 +1,7 @@
+ch05_models:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch05.duckdb
+      threads: 1

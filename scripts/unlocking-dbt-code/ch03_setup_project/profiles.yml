@@ -1,0 +1,18 @@
+ch03_setup_project:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch03.duckdb
+      schema: dbt_ivan
+      threads: 4
+    prod:
+      type: duckdb
+      path: ch03.duckdb
+      schema: analytics
+      threads: 4
+    ci:
+      type: duckdb
+      path: ch03.duckdb
+      schema: ci_pr_42
+      threads: 4

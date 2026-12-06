@@ -1,0 +1,7 @@
+sales_id,order_id,status,price,customer_id
+1,100,placed,50.0,1
+2,100,shipped,30.0,1
+3,101,completed,20.0,2
+4,101,returned,-10.0,2
+5,102,refunded,15.0,3
+6,103,placed,40.0,99

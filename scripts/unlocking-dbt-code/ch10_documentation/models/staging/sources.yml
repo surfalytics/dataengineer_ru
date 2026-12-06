@@ -1,0 +1,17 @@
+sources:
+  - name: product_db
+    schema: raw
+    description: Выгрузка заказов из учётной системы магазина.
+    meta:
+      department_owner: Продажи
+      contact: Анна
+      contact_email: anna@example.com
+      contains_pii: false
+      refresh_interval: 1 hour
+    tables:
+      - name: orders
+        columns:
+          - name: order_id
+            description: Номер заказа в учётной системе.
+          - name: status
+            description: '{{ doc("order_status") }}'

@@ -1,0 +1,68 @@
+snapshots:
+  # 1. strategy timestamp: самый простой и точный способ
+  - name: customers_ts
+    relation: source('shop', 'customers')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: timestamp
+      updated_at: updated_at
+
+  # 2. strategy check: все колонки
+  - name: customers_check_all
+    relation: source('shop', 'customers')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: check
+      check_cols: all
+
+  # 3. strategy check: список колонок
+  - name: customers_check_list
+    relation: source('shop', 'customers')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: check
+      check_cols:
+        - name
+        - phone
+
+  # 4. strategy check: одна колонка с хешем
+  - name: customers_check_hash
+    relation: source('shop', 'customers')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: check
+      check_cols:
+        - hash_diff
+
+  # 5. hard_deletes: invalidate
+  - name: customers_hd_invalidate
+    relation: source('shop', 'customers')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: timestamp
+      updated_at: updated_at
+      hard_deletes: invalidate
+
+  # 6. hard_deletes: new_record
+  - name: customers_hd_new_record
+    relation: source('shop', 'customers')
+    config:
+      schema: snapshots
+      unique_key: customer_id
+      strategy: timestamp
+      updated_at: updated_at
+      hard_deletes: new_record
+
+  # 7. заказы: быстро меняются, снимок их пропускает
+  - name: orders_ts
+    relation: source('shop', 'orders')
+    config:
+      schema: snapshots
+      unique_key: order_id
+      strategy: timestamp
+      updated_at: updated_at

@@ -1,0 +1,16 @@
+models:
+  - name: sales
+    description: |
+      Продажи по товарам и дням.
+      ![Логотип компании](assets/company_logo.png)
+    meta:
+      owner: data-team
+      contact: Анна
+      contains_pii: false
+    columns:
+      - name: product
+        description: Название товара.
+      - name: sales_date
+        description: День заказа.
+      - name: sales_total
+        description: '{{ doc("sales_total") }}'

@@ -1,0 +1,11 @@
+name: ch04_sources_seeds
+version: "1.0.0"
+config-version: 2
+profile: ch04_sources_seeds
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  ch04_sources_seeds:
+    +materialized: view

@@ -1,0 +1,20 @@
+name: ch01_intro_dbt
+version: "1.0.0"
+config-version: 2
+profile: ch01_intro_dbt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+
+models:
+  ch01_intro_dbt:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table

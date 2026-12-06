@@ -51,3 +51,13 @@ One row per book. Update it after every run or PR. `python3 -I scripts/book-tool
 | Reinforcement Learning | `ai/reinforcement-learning` | 11 | done | 2026-12-04 | #126 | — |
 | Data Engineering for Multimodal AI | `engineering/data-engineering-for-multimodal-ai` | 12 | done | 2026-12-04 | #126 | — |
 | Data Contracts: Developing Production-Grade Pipelines at Scale | `engineering/data-contracts` | 12 | done | 2026-12-04 | #126 | — |
+| 97 Things Every Data Engineer Should Know | `engineering/97-things-every-data-engineer-should-know` | 11 | done | 2026-12-06 | — | — |
+| Architecting an Apache Iceberg Lakehouse | `engineering/architecting-an-apache-iceberg-lakehouse` | 11 | done | 2026-12-06 | — | — |
+| Data Engineering Best Practices | `engineering/data-engineering-best-practices` | 18 | done | 2026-12-06 | — | — |
+| Data Engineering for Beginners | `engineering/data-engineering-for-beginners` | 13 | done | 2026-12-06 | — | — |
+| Data Engineering with AWS, 2nd Edition | `engineering/data-engineering-with-aws` | 17 | done | 2026-12-06 | — | — |
+| Data Management at Scale, 2nd Edition | `engineering/data-management-at-scale` | 12 | done | 2026-12-06 | — | — |
+| Deciphering Data Architectures | `engineering/deciphering-data-architectures` | 16 | done | 2026-12-06 | — | — |
+| Kafka for Architects | `engineering/kafka-for-architects` | 12 | done | 2026-12-06 | — | — |
+| Practical Data Engineering with Apache Projects | `engineering/practical-data-engineering-with-apache-projects` | 10 | done | 2026-12-06 | — | — |
+| Unlocking dbt, 2nd Edition | `engineering/unlocking-dbt` | 13 | done | 2026-12-06 | — | — |

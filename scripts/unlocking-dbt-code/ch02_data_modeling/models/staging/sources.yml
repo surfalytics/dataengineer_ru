@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: shop
+    schema: raw
+    tables:
+      - name: customer_versions
+      - name: products
+      - name: sale_items

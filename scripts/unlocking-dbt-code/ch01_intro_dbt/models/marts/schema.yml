@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: orders_by_country
+    description: Крупные заказы (от 20) по странам
+    columns:
+      - name: country_name
+        data_tests:
+          - unique
+          - not_null

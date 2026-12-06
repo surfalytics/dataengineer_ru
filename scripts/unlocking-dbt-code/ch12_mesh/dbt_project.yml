@@ -1,0 +1,16 @@
+name: ch12_mesh
+version: "1.0.0"
+config-version: 2
+profile: ch12_mesh
+
+model-paths: ["models"]
+
+models:
+  ch12_mesh:
+    +materialized: table
+    sales:
+      +group: sales
+    finance:
+      +group: finance
+    marketing:
+      +group: marketing

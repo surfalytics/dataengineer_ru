@@ -1,0 +1,7 @@
+name: ch13_semantic_layer
+version: "1.0.0"
+profile: ch13_semantic_layer
+model-paths: ["models"]
+models:
+  ch13_semantic_layer:
+    +materialized: table

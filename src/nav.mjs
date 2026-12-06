@@ -80,6 +80,16 @@ export const topics = [
             items: [{ autogenerate: { directory: 'book-summaries/engineering/fundamentals-of-data-engineering' } }],
           },
           {
+            label: 'Data Engineering for Beginners',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/data-engineering-for-beginners' } }],
+          },
+          {
+            label: '97 Things Every Data Engineer Should Know',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/97-things-every-data-engineer-should-know' } }],
+          },
+          {
             label: 'The Data Warehouse Toolkit',
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/engineering/data-warehouse-toolkit' } }],
@@ -88,6 +98,16 @@ export const topics = [
             label: 'Designing Data-Intensive Applications',
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/engineering/designing-data-intensive-applications' } }],
+          },
+          {
+            label: 'Deciphering Data Architectures',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/deciphering-data-architectures' } }],
+          },
+          {
+            label: 'Data Management at Scale',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/data-management-at-scale' } }],
           },
           {
             label: 'DuckDB: Up and Running',
@@ -105,9 +125,19 @@ export const topics = [
             items: [{ autogenerate: { directory: 'book-summaries/engineering/apache-iceberg-the-definitive-guide' } }],
           },
           {
+            label: 'Architecting an Apache Iceberg Lakehouse',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/architecting-an-apache-iceberg-lakehouse' } }],
+          },
+          {
             label: 'Learning Spark',
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/engineering/learning-spark' } }],
+          },
+          {
+            label: 'Kafka for Architects',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/kafka-for-architects' } }],
           },
           {
             label: 'Потоковая обработка данных с Apache Flink',
@@ -120,9 +150,19 @@ export const topics = [
             items: [{ autogenerate: { directory: 'book-summaries/engineering/trino-the-definitive-guide' } }],
           },
           {
+            label: 'Data Engineering with AWS',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/data-engineering-with-aws' } }],
+          },
+          {
             label: 'Data Engineering Design Patterns',
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/engineering/data-engineering-design-patterns' } }],
+          },
+          {
+            label: 'Data Engineering Best Practices',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/data-engineering-best-practices' } }],
           },
           {
             label: 'Data Quality Fundamentals',
@@ -145,9 +185,19 @@ export const topics = [
             items: [{ autogenerate: { directory: 'book-summaries/engineering/analytics-engineering-with-sql-and-dbt' } }],
           },
           {
+            label: 'Unlocking dbt',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/unlocking-dbt' } }],
+          },
+          {
             label: 'Practical Lakehouse Architecture',
             collapsed: true,
             items: [{ autogenerate: { directory: 'book-summaries/engineering/practical-lakehouse-architecture' } }],
+          },
+          {
+            label: 'Practical Data Engineering with Apache Projects',
+            collapsed: true,
+            items: [{ autogenerate: { directory: 'book-summaries/engineering/practical-data-engineering-with-apache-projects' } }],
           },
           {
             label: 'Redefining Data Engineering with AI',

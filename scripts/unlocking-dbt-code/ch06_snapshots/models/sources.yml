@@ -1,0 +1,7 @@
+sources:
+  - name: shop
+    schema: raw
+    tables:
+      - name: customers
+      - name: sales
+      - name: orders

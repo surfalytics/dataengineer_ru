@@ -1,0 +1,7 @@
+ch02_data_modeling:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch02.duckdb
+      threads: 1

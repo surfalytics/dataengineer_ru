@@ -1,0 +1,7 @@
+ch04_sources_seeds:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch04.duckdb
+      threads: 1

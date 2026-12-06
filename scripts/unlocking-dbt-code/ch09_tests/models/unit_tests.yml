@@ -1,0 +1,30 @@
+unit_tests:
+  - name: order_totals_size_band_boundaries
+    model: order_totals
+    given:
+      - input: ref('stg_sales')
+        rows:
+          - {order_id: 1, price: 50.0}
+          - {order_id: 1, price: 20.0}   # ровно 70: large
+          - {order_id: 2, price: 30.0}   # ровно 30: medium
+          - {order_id: 3, price: 29.99}  # чуть меньше 30: small
+    expect:
+      rows:
+        - {order_id: 1, revenue: 70.0, size_band: large}
+        - {order_id: 2, revenue: 30.0, size_band: medium}
+        - {order_id: 3, revenue: 29.99, size_band: small}
+
+  - name: order_totals_negative_revenue_is_small
+    model: order_totals
+    given:
+      - input: ref('stg_sales')
+        format: csv
+        rows: |
+          order_id,price
+          7,-10.0
+          7,4.0
+    expect:
+      format: csv
+      rows: |
+        order_id,revenue,size_band
+        7,-6.0,small

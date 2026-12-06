@@ -1,0 +1,7 @@
+ch13_semantic_layer:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch13.duckdb
+      threads: 1

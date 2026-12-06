@@ -1,0 +1,17 @@
+# не запускается: нужен GitHub Actions
+name: dbt-ci
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install dbt-core==1.12.8 dbt-duckdb==1.11.1 sqlfluff
+      - run: sqlfluff lint models --dialect duckdb
+      # manifest.json последнего prod-запуска лежит в prod_state/
+      - run: dbt build --target ci --select state:modified+ --defer --state prod_state
+        env:
+          DBT_PROFILES_DIR: .
+          PR_ID: ${{ github.event.number }}

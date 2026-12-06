@@ -1,0 +1,38 @@
+models:
+  - name: orders
+    description: Заказы. Публичная модель команды Sales
+    access: public
+    latest_version: 2
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: order_id
+        data_type: integer
+        constraints:
+          - type: not_null
+          - type: primary_key
+      - name: customer_id
+        data_type: integer
+        constraints:
+          - type: not_null
+      - name: order_date
+        data_type: date
+        constraints:
+          - type: not_null
+      - name: amount
+        data_type: decimal(10,2)
+    versions:
+      - v: 1
+        deprecation_date: 2027-06-30
+        columns:
+          - include: [order_id, customer_id, order_date]
+      - v: 2
+        columns:
+          - include: [order_id, customer_id, amount]
+          - name: purchased_at
+            data_type: date
+            constraints:
+              - type: not_null
+          - name: source_channel
+            data_type: varchar

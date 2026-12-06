@@ -1,0 +1,5 @@
+*.duckdb
+*.duckdb.wal
+target/
+logs/
+state/

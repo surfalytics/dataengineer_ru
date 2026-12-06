@@ -39,17 +39,20 @@ def call(path, payload=None, method="POST"):
                                  headers={"content-type": "application/json"}, method=method)
     return json.load(urllib.request.urlopen(req, timeout=60))
 
+def plain(s):  # labels are plain text: a Markdown backtick would be drawn as a character
+    return s.replace("`", "")
+
 def N(id, text, x, y, k="p", w=W, h=H, shape="rectangle"):
-    return dict(id=id, text=text, x=x, y=y, k=k, w=w, h=h, shape=shape)
+    return dict(id=id, text=plain(text), x=x, y=y, k=k, w=w, h=h, shape=shape)
 
 def E(a, b, label="", dashed=False, head=True):
-    return dict(a=a, b=b, label=label, dashed=dashed, head=head)
+    return dict(a=a, b=b, label=plain(label), dashed=dashed, head=head)
 
 def Z(text, x, y, w, h):  # dashed zone + title
-    return dict(zone=True, text=text, x=x, y=y, w=w, h=h)
+    return dict(zone=True, text=plain(text), x=x, y=y, w=w, h=h)
 
 def T(text, x, y, size=18, color="#868e96"):  # free text note
-    return dict(note=True, text=text, x=x, y=y, size=size, color=color)
+    return dict(note=True, text=plain(text), x=x, y=y, size=size, color=color)
 
 def check_labels(spec):
     """Fail if an arrow label is wider than the gap between its boxes: the label then hides the arrow."""

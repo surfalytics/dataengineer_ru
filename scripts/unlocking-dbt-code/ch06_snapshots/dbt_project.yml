@@ -1,0 +1,11 @@
+name: ch06_snapshots
+version: "1.0.0"
+config-version: 2
+profile: ch06_snapshots
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+
+models:
+  ch06_snapshots:
+    +materialized: view

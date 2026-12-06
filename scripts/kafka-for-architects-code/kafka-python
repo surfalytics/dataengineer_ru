@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Запускает python из .venv этой папки (confluent-kafka) и перед этим поднимает локальную Kafka.
+# Скрипты подключаются к localhost:9192 (Kafka) и http://localhost:8182 (Schema Registry).
+# Пример: scripts/kafka-for-architects-code/kafka-python -I scripts/kafka-for-architects-code/ch03_producer.py
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+"$DIR/kafka-up"
+exec "$DIR/.venv/bin/python" "$@"

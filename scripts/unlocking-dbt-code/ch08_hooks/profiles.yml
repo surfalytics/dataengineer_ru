@@ -1,0 +1,11 @@
+ch08_hooks:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch08.duckdb
+      threads: 1
+    prod:
+      type: duckdb
+      path: ch08.duckdb
+      threads: 1

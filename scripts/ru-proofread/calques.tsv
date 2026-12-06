@@ -543,3 +543,249 @@ api-дизайн	дизайн API / проектирование API	warn	calque
 \bэто\s+(лишь\s+)?потенциал\.	это пока лишь возможность	warn	calque: but it is a potential
 добавля\w*\s+(ещё\s+)?(одно\s+)?(нов\w+\s+)?измерени	добавляет свои трудности	warn	calque: adds another dimension
 порожда\w*\s+(\w+\s+)?вызов	создаёт трудности / трудности для	warn	calque: challenges
+
+# --- Deciphering Data Architectures (Dec 2026)
+важно\s+понимать,\s+где	скажите, кому что нужно знать	warn	filler: it is important to understand where
+задним\s+числом	уже после события	warn	calque: after the fact
+бизнес\w*\s+и\s+техник\w*	бизнес и технические команды	warn	calque: business and tech
+бизнес-возможност	бизнес-задачи	warn	calque: business opportunities
+должн\w+\s+занимать\s+время	нужно потратить время	warn	calque: should take time
+(да[её]т|дают)\s+видимост|видимост\w*\s+данн	показывает, какие данные есть	warn	calque: gives visibility
+правильн\w+\s+инструмент\w*\s+для\s+правильн	подходящий инструмент для каждой задачи	warn	calque: right tool for the right job
+\bв\s+не\s+графов	в неграфовой базе / в базе другого типа	warn	spelling: non-graph
+\bкороче:	Итог:	warn	slang: in short
+да[её]т\s+общий\s+язык	все читают данные по одной общей схеме	warn	calque: gives a common language
+для\s+простых\s+потребностей|потребност\w*\s+данных	если данные проще / что бизнесу нужно от данных	warn	calque: data needs
+данн\w+\s+(стали|стан\w+)\s+рабочими	данные использовали в ежедневной работе	warn	calque: make data actionable
+\bкорм(ит|ят|ить)\b	отдаёт данные в	warn	slang: feeds
+не\s+тян(ет|ут)\b	не справляется с	warn	slang: cannot handle
+с\s+любой\s+мощностью	на стольких вычислительных ресурсах, сколько нужно	warn	calque: at any scale
+апгрейд	переходят на / улучшают до	warn	slang: upgrade
+тонко\s+фильтру	можно точно настроить, кто какие данные видит	warn	calque: fine-grained filtering
+\bэкспертиз	опыт / опытные специалисты	warn	calque: expertise
+технически\w+\s+и\s+организационн\w+\s+рост	техническое и организационное масштабирование	warn	calque: scaling
+сложн\w+\s+клубок	станет очень запутанной	warn	metaphor: tangled ball
+свободно\s+централизован	с нестрогой централизацией	warn	calque: loosely centralized
+закрыва\w+\s+запрос	выполняют запросы	warn	slang: close queries
+\bearly\s+adopters?\b	те, кто первыми берут новые технологии	warn	English phrase in plain text
+производственн\w+\s+отч[её]т	рабочий отчёт	warn	calque: production report
+в\s+окопах	ведёт проект каждый день	warn	metaphor: in the trenches
+проблем\w*\s+с\s+соответствием\s+требованиям	нарушения регуляторных требований	warn	calque: compliance issues
+мыслить\s+категориями	относиться к ним как к	warn	calque: think in terms of
+за\s+сч[её]т\s+этого\s+достига	назовите, кто что делает: «так система ...»	warn	passive: this is achieved by
+ветк\w+\s+с\s+метками	ветки и метки (branching and tagging)	warn	calque: branching and tagging (Iceberg Lakehouse)
+\bуча(т|ет)\s+\S+\s+работать\s+с	нужны, чтобы X работал с	warn	personification: teach X to work with
+открыва\w+\s+истори	показывают историю	warn	calque: expose history
+разреша\w+\s+метаданн	читает метаданные / находит файл метаданных	warn	calque: resolve metadata
+пережива\w+\s+платформ	людям работается с платформой	warn	calque: experience the platform
+\bs3-точк	S3-совместимые хранилища / точки доступа (`endpoint`)	warn	calque: S3 endpoints
+долг\w+\s+устойчивост	долгая жизнь архитектуры / долговечность	warn	calque: long-term sustainability
+логическ\w+\s+личност	идентичность / столбец узнают по ID	warn	calque: logical identity
+примен\w+\s+отображени	сопоставить поля	warn	calque: apply a mapping
+\bдруж(ат|ит|ить|ат)\s+с\b	работает с	warn	slang: plays well with
+жив(ут|ёт)\s+в\s+экосистем	работают с	warn	calque: live in the ecosystem
+плотн\w+\s+совместимост	полная совместимость	warn	calque: tight compatibility
+согласованн\w+\s+взгляд	видят одни и те же (consistent view)	warn	calque: consistent view
+\bвозн[яиеюё]\b	постоянное ручное обслуживание	warn	slang: hassle
+составн\w+\s+интерфейс	интерфейс, из которого собирают (composable)	warn	calque: composable interface
+\bлюб(ят|ит)\s+декларативн	лучше работают с декларативной	warn	personification: tools love
+болев\w+\s+(пункт|точк)	проблема	warn	calque: pain point
+\bзаточен	построен вокруг / рассчитан на	warn	slang: tailored for
+плоскост\w+\s+управлени	слой управления (`control plane`)	warn	calque: control plane
+коммерческ\w+\s+«?хранител	компания, которая коммерчески развивает	warn	calque: commercial steward
+с\s+лучшей\s+скоростью	быстрее	warn	calque: with better speed
+эксплуатационн\w+\s+квалификаци	нужен опыт эксплуатации	warn	calque: operational expertise
+одн(у|а)\s+правд	одни и те же цифры	warn	calque: one truth
+счита\w+\s+использовани	отслеживают использование	warn	calque: monitor usage
+оговорк\w+\s+к\s+тексту	ошибка в книге / в листинге	warn	calque: erratum
+(здесь|тут)\s+центральн	играют главную роль	warn	calque: central here
+быть\s+понят\w*\s+в\s+контексте	нужно учитывать	warn	calque: must be understood in the context
+лучшее\s+из\s+возможного	по возможности (best-effort)	warn	calque: best-effort
+автор\s+честно	Автор	warn	filler: honestly
+
+# --- 97 Things Every Data Engineer Should Know (Dec 2026)
+бесшовн	слаженно / без сбоев	warn	calque: seamlessly
+нов\w+\s+штук	новый инструмент	warn	slang: new thing
+\bбез\s+боли\b	без усилий / без проблем	warn	calque: painless
+ждать\s+(\w+\s+)?боли	если ждать, пока упрётесь в предел, будет поздно	warn	calque: wait for the pain
+\bсли(ть|вать|вают|ли|ваем)\s+(\w+\s+)?озер	начать data lake заново	warn	calque: drain the lake
+стоит\s+(\w+\s+)?скорост	снижает скорость	warn	calque: costs speed
+плох\w+\s+парн	берёт на себя неприятную роль	warn	idiom: the bad guy
+станов\w+\s+личн	приходится уговаривать людей	warn	calque: becomes personal
+цели\s+спор	цели противоречат друг другу	warn	calque: goals compete
+одинаков\w+\s+опыт	одну и ту же версию (продукта)	warn	calque: same experience (A/B test)
+получить\s+[«"]?да\b	добиться «да»	warn	calque: get a yes
+долг\w+\s+решени\w*\s+с\s+коротк	долгосрочные решения со срочными потребностями	warn	calque: long-term vs short-term
+\bдела\w*\s+`?(event sourcing|cqrs)	реализуют event sourcing / CQRS	warn	calque: do event sourcing
+тянул\w*\s+до\s+\d	выдерживал / поддерживал до N	warn	slang: handled up to N
+требу\w+\s+обдумывани	скажите, что именно сложно, или «с X сложнее»	warn	calque: requires thought
+\bв\s+логике\s+это\b	по смыслу это / в логических понятиях это	warn	calque: logically these are
+шлюз\w*\s+поставщик	шлюз облачного провайдера	warn	calque: provider gateway
+главн\w*\s+бол(ь|и|ью)\b	главная проблема	warn	slang: main pain
+инсайт\w*	выводы, наблюдения	warn	anglicism: insights
+кастомн\w*	собственный, свой	warn	anglicism: custom
+подход\w*\s+подход	подход хорошо сочетается с	warn	tautology: approach fits
+\bед(ут|ет)\s+(по\s+)?разн\w+\s+канал	идут по разным каналам	warn	calque: travel by different channels
+\bвоз(ит|ят|ить)\s+(\w+\s+)?схем	схема идёт вместе с данными	warn	slang: carries the schema
+(чита\w*|хран\w*)\s+прозрачно|прозрачно\s+хран	незаметно для читателя / приложения	warn	calque: transparently
+во\s+время\s+съёмк	во время сохранения состояния	warn	calque: during snapshot taking
+коннектор\w*\s+(\w+\s+)?жёстк	негибкие	warn	calque: rigid connectors
+глубок\w+\s+видимост	чтобы видеть, что происходит внутри	warn	calque: deep visibility
+единого\s+предложени	единого решения / библиотеки	warn	calque: unified offering
+по\s+безопасности\s+нуж	для безопасности нужен	warn	calque: for security you need
+вынести\s+помощник	вынести во вспомогательный метод	warn	calque: extract a helper
+critical-\w+	критичные (сценарии)	warn	mixed: critical-сценарии
+ид(ём|ем)\s+в\s+эксплуатаци	переходим к эксплуатации	warn	calque: go to production
+снимок\s+на\s+момент\s+времени	согласованный снимок на один момент времени	warn	calque: point-in-time snapshot
+(^|[.!?]\s+)по\s+сути,	(удалите или скажите, что с чем сравниваете)	warn	filler: essentially
+
+# --- Data Management at Scale (Dec 2026)
+верхнеуровнево\b	на верхнем уровне / в общих чертах	warn	calque: high-level
+долг\w+\s+марш	долго идти в неверном направлении	warn	calque: long march
+лома\w*\s+(границ|барьер)	преодолевать границы / убрать барьеры	warn	calque: break down silos
+использ\w+\s+мощь	использовать (сказать, что именно: распределённую обработку, облако)	warn	calque: harness the power
+(нужно|следует|стоит)\s+не\s+поощря	не стоит / лучше избегать	warn	calque: should be discouraged
+последстви\w+\s+коротк\w+\s+решени	последствия временных (краткосрочных) решений	warn	calque: short-term decisions
+не\s+подход\w+\s+точно	не полностью отвечают требованиям	warn	calque: do not fit exactly
+(данн\w+\s+(\w+\s+)?волатильн|волатильн\w+\s+данн)	данные постоянно меняются	warn	calque: volatile data
+регулятор\w*\s+(будут\s+)?доволь	это важно для регуляторов	warn	calque: keeps regulators happy
+(topic|топик)\w*\s+(можно\s+)?сжима	topic можно уплотнять (compaction)	warn	compaction is not compression
+следит\w*\s+за\s+перекрыти	следите, чтобы сервисы не дублировали друг друга	warn	calque: watch for overlap
+вед(ёт|ет|ут)\s+решение\s+проблем	лидер в решении проблем	warn	calque: leads problem solving
+организационн\w+\s+взгляд	по организационным признакам	warn	calque: organizational views
+это\s+отдельное,	это отдельная задача / тема	warn	missing noun: a separate one
+долж\w+\s+что-то\s+измени	скажите, что именно надо изменить	warn	vague: must change something
+(^|[.!?]\s+)так\s+же\s+с\s+	Тот же принцип касается	warn	calque: same with X
+
+# --- Data Engineering for Beginners clarity pass (2026-12)
+сохранил\w*\s+(\w+\s+)?деньги	сократили расходы / сэкономили	warn	calque: saved money
+назад\s+можно\s+вернуться	Обзор всей книги — на странице …	warn	awkward nav: you can go back to
+зато\s+[^.!?]{0,40}\bдорож\w*	но … дороже (зато только перед плюсом)	warn	зато before a minus
+(^|[.!?]\s+)это\s+как\s+(при|в|с|у)\b	Это похоже на …	warn	calque: it is like
+стал\w*\s+тесно	стало не хватать (места, ресурсов)	warn	slang: got crowded
+на\s+рисунк\w+\s+автора	Пример автора (если рисунка нет на странице)	warn	points to a figure the reader does not see
+(задач\w*\s+закрыва|закрыва\w+\s+задач)	задачи решают	warn	slang: close tasks
+упира\w+\s+в\s+запрос	нужны запросы	warn	slang: comes down to queries
+\bмутн\w+	непонятный	warn	slang: murky
+\bтехнар	технические специалисты / технические команды	warn	slang: techies
+\b(гоня(ют|ть|йте|ет|ем)|гон(ит|ят|им))\b	запускают / передают	warn	slang: run (a job)
+крив\w+\s+(отчёт|отчет|данн|дашборд|цифр)	искажённые / ошибочные отчёты	warn	slang: crooked reports
+одинаковост\w*	данные совпадают / согласованность	warn	awkward noun: sameness
+с\s+долгим\s+доступ	до них долго добираться	warn	calque: with long access
+данн\w+\s+управля(ется|ются)	с данными работают / это и есть data management	warn	calque: data is managed
+(две|обе)\s+стороны\s+одной\s+(монеты|медали)	две части одного целого (скажите, как они связаны)	warn	idiom: two sides of a coin
+перевар\w+	обработать	warn	slang: digest
+это\s+двигател	на ней держится / она запускает …	warn	metaphor: is the engine
+избыточн\w+\s+по\s+надёжност	встроена избыточность (`redundancy`)	warn	calque: redundant for reliability
+сам\w+\s+доступн\w+\s+(модел|инструмент|сервис|вариант|способ)	самая простая в использовании	warn	most accessible reads as cheapest
+реальн\w+\s+режим\w*\s+времени	режим реального времени / реальное время	error	word order: real-time mode
+частичн\w+\s+балл	засчитать часть решения	warn	calque: partial credit
+вам\s+сюда	эта роль вам подойдёт	warn	slang: this is for you
+закро\w+\s+(\w+\s+)?двер	не позовут на собеседование / откажут	warn	idiom: close doors
+(^|\s)бонус:	Плюсом будет, если …	warn	calque: Bonus:
+
+# --- Unlocking dbt (Dec 2026)
+дорого\s+только\s+на\s+бумаге	скажите, во что это обходится на деле	warn	vague: expensive only on paper
+выш\w+\s+за\s+(эти\s+)?рамки	задумывали шире / стал шире	warn	calque: went beyond
+годами\s+не\s+замеча	годами пренебрегали	warn	calque: overlooked for years
+\bзамап\w*	описать соответствие полей	warn	slang: map
+таблиц\w*-документ	электронная таблица	warn	calque: spreadsheet
+\bимпульс\w*\s+(появля|возника)	работа ускоряется	warn	calque: momentum
+\bболи\s*\(pain|\bбол(и|ей|ям)\s+(бизнес|команд|пользовател|клиент|аналитик)	проблемы	warn	calque: pain points
+измерительн\w+\s+модел	dimensional-модель	warn	wrong term: dimensional model
+занима\w+\s+(лишь\s+)?долю\s+времени	занимают гораздо меньше времени	warn	calque: a fraction of the time
+известн?\w*\s+(своими\s+)?ошибками	часто даёт ошибки	warn	calque: known for errors
+сокраща\w+\s+путь\s+к\s+результат	быстрее даёт пользу (скажите, за счёт чего)	warn	vague: shortens time to value
+стар\w*,\s+как\s+сам	существует столько же, сколько	warn	idiom: as old as
+\bвне\s+книги	не входит в книгу	warn	calque: outside the book
+бь(ёт|ет|ют)\s+по\s+(скорост|производительност)	замедляет / становится медленным	warn	slang: hits performance
+игнорируется\s+целиком	не действует	warn	calque: ignored entirely
+таблиц\w*\s+\w+-снимк	со снимком таблицы клиентов	warn	broken compound: snapshot table
+кролич\w+\s+нор	на это легко потратить много времени	warn	idiom: rabbit hole
+сам\s+себя\s+не\s+(пишет|напишет)	его приходится писать вручную	warn	idiom: does not write itself
+важнейш\w+\s+аспект	самых важных задач / частей	warn	calque: most important aspects
+ad[\s-]hoc\s+sql	произвольный SQL	warn	English phrase in plain text
+честно\s+предупрежда	предупреждают	warn	filler: honestly
+стабильн\w+\s+строк	строки, которые не меняются от запуска к запуску	warn	calque: stable rows
+результат\s+понятен:	(удалите, сразу скажите результат)	warn	filler: the result is clear
+со\s+временем\s+«уход	со временем отстаёт / устаревает	warn	calque: drift
+богатств\w+\s+интерфейс	в интерфейсе больше функций (назовите их)	warn	calque: rich interface
+быстро\s+итерир	часто выпускать небольшие изменения	warn	calque: iterate quickly
+\b(капс(ом)?|капслок\w*)\b	заглавные буквы	warn	slang: caps
+полн\w+\s+сил\w*\s+(\S+\s+){0,3}вид(на|ны|но|ен)	X работает в полную силу	warn	calque: full power is visible
+сломанн\w+\s+схем	с ломающим изменением схемы	warn	wrong meaning: breaking change
+меньше\s+переключений\.	Меньше переключений между инструментами.	warn	missing object: context switching
+какие\s+вопросы\s+закрыва	На какие вопросы отвечает	warn	slang: close questions
+встретить\s+(\w+\s+)?там,\s+где	дать X там, где люди уже работают	warn	calque: meet users where they are
+устаревш\w+\s+bi-инструмент	старый BI-инструмент	warn	calque: legacy BI tool
+# --- Data Engineering Best Practices (Dec 2026)
+\bшорткат	упрощение / обходной путь	warn	slang: shortcut
+общ\w+\s+рычаг	готовый продукт даёт набор общих возможностей	warn	calque: common leverage
+остр\w+\s+кра(я|ев|ями|ях)\b	опасности / трудности	warn	calque: sharp edges
+(сесть|сел\w*|сади\w+|запрыгн\w+)\s+на\s+подножку	пойти за всеми	warn	calque: jump on the bandwagon
+приоритетн\w+\s+документаци	документация, которую пишут в первую очередь	warn	calque: documentation-first
+отказ\w*\s+эксплуатаци	серьёзные сбои в эксплуатации	warn	calque: operational failure
+kool-?aid	принять без критики	warn	idiom: drink the Kool-Aid
+\bдвига\w*\s+границ	добиваться большего / идти дальше	warn	idiom: push the envelope
+на\s+скользком\s+пути	движется к провалу	warn	idiom: on a slippery slope
+держ\w+\s+в\s+ежедневн\w+\s+рутин	держит перед глазами каждый день	warn	calque: keep in daily routine
+данн\w+\s+теря\w+\s+силу	данные теряют ценность	warn	calque: data loses power
+лини\w+\s+обзора	ясно видеть / прослеживаемый путь (line of sight)	warn	calque: line of sight
+теря\w*\s+цикл	теряете время	warn	calque: lost cycles
+храповик	закреплять прогресс	warn	metaphor: ratchet toward success
+грубо\s+по\s+смыслу	в общих чертах по смыслу	warn	calque: roughly
+похоже\s+на\s+то,\s+как\s+будто	Получается, что / скажите, с чем сравнивают	warn	pleonasm: it is as if
+унаследованн\w+\s+взгляд	прежние продукты / старые привычки	warn	calque: legacy view
+«?бол(и|ь)»?\s+интеграци	от того, насколько тяжела интеграция	warn	calque: integration pain
+полу-?offline	почти без реального времени	warn	calque: semi-offline
+поверх\s+команд	решать вопросы поверх границ команд	warn	calque: act across teams
+\bрулить	вести процесс	warn	slang: steer
+запутанн\w+\s+клуб	много и запутаны	warn	metaphor: tangled ball
+затемня\w+\s+структур	скрывают структуру	warn	calque: obscure the structure
+вы(шел|шла|йти|ход\w*)\s+из\s+бизнеса	компанию выгодно продали (exit)	warn	calque: exited the business
+ткан\w*\s+(компани|организаци|бизнес)	становится частью работы компании	warn	metaphor: fabric of the company
+добавля\w+\s+хрупкост	многое легко ломается	warn	calque: adds brittleness
+метаданн\w+\s+(в\s+покое|покоя)\b	метаданные хранимых данных (at rest)	warn	calque: at rest (for data it is a known security term)
+страховочн\w+\s+сетк	формальная защита / методика	warn	metaphor: safety net
+квадратн\w+\s+отверсти	рамка (критерии), в которую решение должно войти	warn	idiom: square hole
+ортоскопическ	артроскопическ	warn	wrong word in the source: orthoscopic means arthroscopic
+ввод\w*\s+(\S+\s+){0,2}в\s+прод\b	запускает в проде	warn	calque: introduce into prod
+жучк	ошибки	warn	calque: bugs
+масштабир\w+\s+вниз	плохо уменьшается под малую нагрузку	warn	calque: scale down
+нырн\w+\s+сквозь	пройти сквозь	warn	calque: dive through
+больше,?\s+чем\s+равные\s+шансы	скорее вероятно, чем нет	warn	calque: better than even odds
+(часть\s+клея|клей,?\s+котор)	связывает	warn	metaphor: glue
+хорош\w+\s+рассказчик	хорошо доносят мысли	warn	calque: good storytellers
+многогранн\w+\s+вид	с разных сторон	warn	calque: multifaceted view
+пита\w+\s+(rag|модел|llm)	на которых работает RAG / модель	warn	calque: feed the model
+польз\w+\s+со\s+временем	постепенно показывать пользу	warn	calque: show value over time
+приложени\w+\s+на\s+рабочем\s+столе	настольное приложение	warn	calque: desktop app
+# --- Data Engineering with AWS (Dec 2026)
+логическ\w+\s+взгляд	логическое описание / логическая схема	warn	calque: logical view
+ум(еет|еют)\s+с\s+(ним|ней|ними)\s+говорить	умеет с ним работать	warn	calque: can talk to
+стар\w+\s+бед	старые проблемы	warn	slang: old troubles
+для\s+облегчени	чтобы упростить	warn	calque: to ease
+закры(ть|вать|вает|вают|ли|л|ет)\s+(все\s+)?сценари	охватить все сценарии	warn	slang: close scenarios
+закрыва\w*\s+ли\s+(\w+\s+)?задач	решит ли задачу	warn	slang: close a task
+богат\w*\s+возможност	у них много функций (назовите их)	warn	calque: rich in features
+проводи\w*\s+статистик	делать статистический анализ	warn	calque: run statistics
+тревожн\w+\s+мест	проблемные места	warn	calque: alarming spots
+разор\w*\s+бюджет	обойдутся очень дорого	warn	slang: ruin the budget
+логичн\w+\s+групп	группы, которые логично держать вместе	warn	calque: logical groups
+усили\w+\s+по\s+управлени	сколько сил уходит на управление	warn	calque: management effort
+временн\w+\s+сет(и|ь|ью)\b	временный сбой сети	warn	wrong object: transient network
+\bтюн(ить|ьте|им|ят|ит)\b	оптимизировать / настраивать	warn	slang: tune
+открыть\s+лишн	не открыть закрытые данные	warn	vague: expose too much
+развязанн\w+	из слабо связанных частей	warn	calque: decoupled
+тянул\w*\s+только	могли себе позволить только	warn	slang: could afford
+(больше|много)\s+(всего\s+)?импульс	развивается быстрее других	warn	calque: momentum
+в\s+тих\w+\s+(время|час)	в часы низкой нагрузки	warn	calque: quiet time
+в\s+минимуме\s+файлов	в минимальном числе файлов	warn	calque: minimum of files
+
+# --- Practical Data Engineering with Apache Projects (Dec 2026)
+предагрегат	заранее агрегированные данные	warn	slang: pre-aggregates
+\bвы\s+играете\b	Читатель выступает в роли	warn	calque: you play (the role of)
+навести\s+порядок\s+в\s+данн	задать данным структуру и схему	warn	vague: bring order to data
+содерж\w+\s+(\w+\s+)?кэш	имеет встроенный кэш	warn	calque: contains a cache
+игра\w+\s+роль\s+состояни	заменяет состояние	warn	calque: acts as state
+\bдерж\w*\s+`?exactly-once	обрабатывать каждое событие ровно один раз (`exactly-once`)	warn	slang: hold exactly-once

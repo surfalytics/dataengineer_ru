@@ -2,6 +2,41 @@
 
 What to do next. Update this file when you finish a step or plan a new one.
 
+## Batch 6: 10 data engineering books (built 2026-12-06, not committed)
+
+Source PDFs: `~/Downloads/Batch5` (the owner's folder name). Prep output, not in git: `~/Downloads/Batch5/prep/<slug>/` (`src/chNN.txt`, `next-args.json`, `run.js`, `doubts.md`). Prep scripts: `~/Downloads/Batch5/prep/tools/`. Branch: `books/batch6-de-books`.
+
+All 10 books are written, reviewed and built (133 chapters, `npm run build` ok, EPUB and carousel cover for each). The owner said "Ok, build" on 2026-12-06, which accepted the defaults: 97 Things in 11 topic chapters, appendices skipped, partial Docker lab for the Practical book, glossary forms as drafted, 3 waves with a one-chapter test first.
+
+| Book | Ch | Words | Est. $ | Real $ | Code |
+|---|---|---|---|---|---|
+| Deciphering Data Architectures | 16 | 79K | 24 | 29.9 | DuckDB practice |
+| Kafka for Architects | 12 | 119K | 37 | 27.7 | Kafka + Schema Registry in Docker |
+| Architecting an Apache Iceberg Lakehouse | 11 | 113K | 35 | 27.1 | PyIceberg |
+| 97 Things Every Data Engineer Should Know | 11 | 50K | 16 | 20.8 | none |
+| Unlocking dbt, 2nd ed. | 13 | 142K | 44 | 31.0 | dbt + DuckDB |
+| Data Engineering for Beginners | 13 | 99K | 31 | 31.5 | DuckDB + Airflow 3.4.0 |
+| Data Management at Scale, 2nd ed. | 12 | 129K | 40 | 26.6 | none |
+| Data Engineering with AWS, 2nd ed. | 17 | 181K | 56 | 37.5 | DuckDB, nothing in AWS |
+| Data Engineering Best Practices | 18 | 209K | 65 | 40.4 | DuckDB |
+| Practical DE with Apache Projects | 10 | 35K | 11 | 23.3 | Docker lab: Spark + Iceberg, Postgres + pgvector, Kafka + Debezium, ClickHouse, Airflow |
+| **Total** | **133** | **1.16M** | **~359** | **~296** | |
+
+Real $ includes the one-chapter tests (Kafka, 97 Things, dbt, Practical). It does not include the fix passes (one Sonnet agent per book, about 0.1M tokens each).
+
+How each book was finished:
+
+- A fix agent per book read `prep/<slug>/doubts.md` (the agents' notes, made by `prep/tools/doubts.py`) and fixed only real problems: wrong claims (at-most-once, a reversed CDC claim), a dropped table, unclear sentences.
+- New calque rules from the book leads were checked with `prep/tools/calque_hits.py`. Rules that flag normal Russian were removed.
+- Glossary bans that hit normal words were dropped with `scripts/book-tools/relax_bans.py` (AWS: 20 bans).
+- The Practical book's sample users (names and emails from the book) were replaced with our own.
+
+Open:
+
+- [ ] The owner reads a few chapters, then decides on commit and PR.
+- [ ] Appendices are skipped: Iceberg A (metadata tables), B (PyIceberg), C (spec); Beginners interview questions. The text is ready in the prep folders.
+- [ ] Practical book: MinIO, Superset, Trino, Flink and OpenSearch are not in our lab. Those blocks are marked «не запускается».
+
 ## Book workflow: test the token changes on the next book
 
 On 2026-11-24 we changed the `book-summary` workflow to use fewer tokens. A test on one chapter did not show a saving. Test it again on the next whole book.

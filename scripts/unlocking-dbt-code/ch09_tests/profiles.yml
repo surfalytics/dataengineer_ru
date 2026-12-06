@@ -1,0 +1,7 @@
+ch09_tests:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch09.duckdb
+      threads: 1
