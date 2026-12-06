@@ -2,7 +2,7 @@
 
 What to do next. Update this file when you finish a step or plan a new one.
 
-## Batch 6: 10 data engineering books (built 2026-12-06, not committed)
+## Batch 6: 10 data engineering books (PR #127, 2026-12-06)
 
 Source PDFs: `~/Downloads/Batch5` (the owner's folder name). Prep output, not in git: `~/Downloads/Batch5/prep/<slug>/` (`src/chNN.txt`, `next-args.json`, `run.js`, `doubts.md`). Prep scripts: `~/Downloads/Batch5/prep/tools/`. Branch: `books/batch6-de-books`.
 
@@ -33,7 +33,6 @@ How each book was finished:
 
 Open:
 
-- [ ] The owner reads a few chapters, then decides on commit and PR.
 - [ ] Appendices are skipped: Iceberg A (metadata tables), B (PyIceberg), C (spec); Beginners interview questions. The text is ready in the prep folders.
 - [ ] Practical book: MinIO, Superset, Trino, Flink and OpenSearch are not in our lab. Those blocks are marked «не запускается».
 
