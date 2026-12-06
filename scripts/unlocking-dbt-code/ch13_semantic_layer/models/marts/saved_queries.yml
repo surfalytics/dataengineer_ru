@@ -1,0 +1,14 @@
+saved_queries:
+  - name: orders_by_status
+    description: Заказы по статусам для главного дашборда
+    query_params:
+      metrics:
+        - number_of_orders
+        - net_order_value
+      group_by:
+        - "Dimension('order__order_status')"
+    exports:
+      - name: orders_by_status
+        config:
+          export_as: table
+          schema: exports

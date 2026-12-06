@@ -1,0 +1,13 @@
+name: ch11_production
+version: "1.0.0"
+config-version: 2
+profile: ch11_production
+
+model-paths: ["models"]
+
+models:
+  ch11_production:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

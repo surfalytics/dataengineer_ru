@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Поднимает Postgres (pgvector), Kafka, Debezium Connect и ClickHouse в Docker и ждёт, пока они ответят.
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+# Несколько проверок кода могут стартовать одновременно: ошибка "up" не страшна, ниже ждём готовности.
+docker compose -f "$DIR/docker-compose.yml" up -d >/dev/null 2>&1 || true
+for _ in $(seq 1 90); do
+  if docker exec pde-postgres pg_isready -U postgres -d oneshop >/dev/null 2>&1 \
+     && curl -sf http://localhost:8283/connectors >/dev/null \
+     && curl -sf http://localhost:8223/ping >/dev/null \
+     && "$DIR/.venv/bin/python" -I -c "from confluent_kafka.admin import AdminClient; AdminClient({'bootstrap.servers': 'localhost:9292'}).list_topics(timeout=2)" >/dev/null 2>&1; then
+    exit 0
+  fi
+  sleep 2
+done
+echo "services-up: сервисы не ответили за 3 минуты" >&2
+exit 1

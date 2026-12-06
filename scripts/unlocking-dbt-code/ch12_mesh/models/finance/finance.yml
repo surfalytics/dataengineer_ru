@@ -1,0 +1,7 @@
+models:
+  - name: revenue_by_day
+    description: Выручка по дням. Закрытая модель Finance
+    access: private
+  - name: revenue_summary
+    description: Итог выручки. Доступна всему проекту
+    access: protected

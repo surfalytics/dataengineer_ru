@@ -1,0 +1,16 @@
+name: ch05_models
+version: "1.0.0"
+config-version: 2
+profile: ch05_models
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  ch05_models:
+    staging:
+      +materialized: table
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: view

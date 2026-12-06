@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Выполняет один SQL-блок из stdin. Движок задаёт первая строка блока:
+#   -- ClickHouse, база ch07   ->  clickhouse-client в контейнере pde-clickhouse, база ch07
+#   -- Postgres, база ch06     ->  psql в контейнере pde-postgres, база ch06
+#   любая другая               ->  DuckDB. Блоки одной проверки (один процесс check_code.py) идут в один
+#                                  файл DuckDB, поэтому таблицы из прошлых блоков видны, как в одной сессии.
+# Базы chNN создаются сами. Пример: scripts/practical-de-apache-code/practical-sql < query.sql
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+sql="$(cat)"
+first="$(printf '%s\n' "$sql" | grep -m1 -v '^[[:space:]]*$' || true)"
+low="$(printf '%s' "$first" | tr 'A-Z' 'a-z')"
+db="$(printf '%s' "$low" | grep -o -E 'ch[0-9]{2}' | head -1 || true)"
+case "$low" in
+  --*clickhouse*)
+    "$DIR/services-up"
+    db="${db:-default}"
+    docker exec pde-clickhouse clickhouse-client --password clickhouse -q "CREATE DATABASE IF NOT EXISTS $db" >/dev/null
+    printf '%s\n' "$sql" | docker exec -i pde-clickhouse clickhouse-client --password clickhouse \
+      --database "$db" --multiquery --format PrettyCompactMonoBlock 2>&1
+    ;;
+  --*postgres*)
+    "$DIR/services-up"
+    db="${db:-oneshop}"
+    docker exec pde-postgres psql -U postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$db'" | grep -q 1 \
+      || docker exec pde-postgres createdb -U postgres "$db"
+    printf '%s\n' "$sql" | docker exec -i -e PGOPTIONS='-c client_min_messages=warning' pde-postgres psql -U postgres -d "$db" -v ON_ERROR_STOP=1 -q -X 2>&1
+    ;;
+  *)
+    key="$PPID-$(ps -o lstart= -p "$PPID" 2>/dev/null | tr -cd '0-9A-Za-z')"
+    tmp="${TMPDIR:-/tmp}"; tmp="${tmp%/}"
+    find "$tmp" -maxdepth 1 -name 'practical-sql-*.duckdb*' -mmin +120 -delete 2>/dev/null || true
+    printf '%s\n' "$sql" | duckdb -bail "$tmp/practical-sql-$key.duckdb"
+    ;;
+esac

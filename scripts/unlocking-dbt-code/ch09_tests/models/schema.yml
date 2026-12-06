@@ -1,0 +1,31 @@
+models:
+  - name: stg_sales
+    columns:
+      - name: sales_id
+        data_tests:
+          - unique
+          - not_null
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [placed, shipped, completed, returned]
+              config:
+                severity: warn
+      - name: price
+        data_tests:
+          - not_negative
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('customers')
+                field: customer_id
+              config:
+                warn_if: ">0"
+                error_if: ">5"
+  - name: order_totals
+    columns:
+      - name: order_id
+        data_tests:
+          - unique

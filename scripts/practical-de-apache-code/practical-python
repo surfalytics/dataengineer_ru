@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Запускает Python-пример конспекта Practical Data Engineering with Apache Projects.
+# Сначала поднимает сервисы (services-up). Скрипт с import pyspark идёт в образ practical-de-spark:4.1.4
+# (Spark 4.1 + Iceberg) в сети Docker, там Postgres — postgres:5432. Остальные скрипты идут в .venv этой
+# папки: Postgres localhost:5442, Kafka localhost:9292, Debezium Connect http://localhost:8283,
+# ClickHouse http://localhost:8223 (пароль clickhouse).
+# Пример: scripts/practical-de-apache-code/practical-python -I scripts/practical-de-apache-code/ch10_search.py
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO="$(cd "$DIR/../.." && pwd)"
+"$DIR/services-up"
+script=""
+for arg in "$@"; do case "$arg" in *.py) script="$arg"; break ;; esac; done
+if [ -n "$script" ] && grep -q -E '^[[:space:]]*(from|import)[[:space:]]+pyspark' "$script"; then
+  case "$PWD" in "$REPO"*) WD="$PWD" ;; *) WD="$REPO" ;; esac
+  exec docker run --rm -i --network practical-de-apache_default -v "$REPO:$REPO" -w "$WD" \
+    -e PYTHONHASHSEED="${PYTHONHASHSEED:-0}" "${SPARK_IMAGE:-practical-de-spark:4.1.4}" python3 "$@"
+fi
+exec "$DIR/.venv/bin/python" "$@"

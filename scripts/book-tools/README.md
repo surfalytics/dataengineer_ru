@@ -178,3 +178,27 @@ What we learned:
 - The Trino CLI writes status lines (`CREATE TABLE: 5 rows`) to stderr. `trino-sql` merges stderr into stdout, so the page and the check see the same output.
 - Some writers drew far more than 3-4 diagrams (Multimodal ch12: 13). The writer prompt does not cap the number.
 - Parallel books collide in the build step: the first books failed `npm run build` because the last book was not in `nav.mjs` yet. Run the build once after all books finish.
+
+Batch 6: 10 data engineering books, 2026-12-06. 3 waves of 3-4 books, a one-chapter test first for books with new code setups (Kafka, 97 Things, dbt, Practical).
+
+| Book | Chapters | Source words | Est. $ | $ per 1,000 words |
+|---|---|---|---|---|
+| Deciphering Data Architectures | 16 | 79K | 29.87 | 0.38 |
+| Kafka for Architects | 12 | 119K | 27.74 | 0.23 |
+| Architecting an Apache Iceberg Lakehouse | 11 | 113K | 27.05 | 0.24 |
+| 97 Things Every Data Engineer Should Know | 11 | 50K | 20.81 | 0.42 |
+| Unlocking dbt, 2nd ed. | 13 | 142K | 31.03 | 0.22 |
+| Data Engineering for Beginners | 13 | 99K | 31.49 | 0.32 |
+| Data Management at Scale, 2nd ed. | 12 | 129K | 26.58 | 0.21 |
+| Data Engineering with AWS, 2nd ed. | 17 | 181K | 37.51 | 0.21 |
+| Data Engineering Best Practices | 18 | 209K | 40.38 | 0.19 |
+| Practical DE with Apache Projects | 10 | 35K | 23.33 | 0.67 |
+| **Total** | **133** | **1.16M** | **295.79** | **0.26** |
+
+What we learned:
+
+- The estimate ($0.31 per 1,000 words) was 18% too high for long books. Short books with much code cost more per word: Practical cost twice its estimate.
+- Add the wave's books to `nav.mjs` before the wave starts. Then parallel builds pass.
+- Book leads add calque rules and glossary bans that also hit normal Russian. Count each new rule's hits on the whole site, and drop bans on normal words with `relax_bans.py`.
+- A fix agent per book on the collected agent notes (`doubts.md`) found real errors in most books, for about 0.1M tokens each.
+- Check code folders for the book's sample data (names, emails). Replace it with our own data.

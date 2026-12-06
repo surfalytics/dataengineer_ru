@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: product
+    description: Сырые данные магазина, их грузит внешний процесс
+    database: ch04
+    schema: "{{ env_var('PRODUCT_SCHEMA', 'product') }}"
+    loader: handmade_script
+    loaded_at_field: loaded_at
+    config:
+      freshness:
+        warn_after: {count: 24, period: hour}
+        error_after: {count: 48, period: hour}
+    tables:
+      - name: items
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+              - unique
+        config:
+          freshness:
+            warn_after: {count: 12, period: hour}
+            error_after: {count: 24, period: hour}
+      - name: purchases
+      - name: item_types
+        config:
+          freshness: null

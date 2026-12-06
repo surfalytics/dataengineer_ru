@@ -1,0 +1,27 @@
+name: ch08_hooks
+version: "1.0.0"
+config-version: 2
+profile: ch08_hooks
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+# Хуки на весь запуск. Таблицу dbt_logs ведём только в prod.
+on-run-start:
+  - "{{ create_hook_trace() }}"
+  - "{{ trace('on-run-start') }}"
+  - "{% if target.name == 'prod' %}{{ create_logs_table('dbt_logs') }}{% endif %}"
+
+on-run-end:
+  - "{{ trace('on-run-end') }}"
+  - "{% if target.name == 'prod' %}{{ insert_log_records('dbt_logs') }}{% endif %}"
+
+models:
+  ch08_hooks:
+    +materialized: table
+    hr:
+      # pre-hook на всю папку: смена параметра сессии (в Snowflake тут было бы use role)
+      +pre-hook: "set TimeZone = 'Europe/Moscow'"
+    traced:
+      +pre-hook: "{{ trace('pre-hook: YAML') }}"
+      +post-hook: "{{ trace('post-hook: YAML') }}"

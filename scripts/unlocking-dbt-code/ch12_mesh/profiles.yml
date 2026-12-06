@@ -1,0 +1,7 @@
+ch12_mesh:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch12.duckdb
+      threads: 1

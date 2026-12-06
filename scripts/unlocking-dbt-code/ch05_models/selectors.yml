@@ -1,0 +1,9 @@
+selectors:
+  - name: incremental_finance
+    description: Инкрементальные модели с тегом finance.
+    definition:
+      intersection:
+        - method: tag
+          value: finance
+        - method: config.materialized
+          value: incremental

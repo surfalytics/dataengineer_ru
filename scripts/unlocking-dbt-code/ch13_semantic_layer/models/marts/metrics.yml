@@ -1,0 +1,64 @@
+metrics:
+  - name: number_of_orders
+    label: Number of Orders
+    type: simple
+    type_params:
+      measure: orders
+
+  - name: completed_orders
+    description: Число завершённых заказов.
+    type: simple
+    type_params:
+      measure:
+        name: orders
+        fill_nulls_with: 0
+    filter: "{{ Dimension('order__order_status') }} = 'completed'"
+
+  - name: cancelled_orders
+    type: simple
+    type_params:
+      measure:
+        name: orders
+        fill_nulls_with: 0
+    filter: "{{ Dimension('order__order_status') }} = 'cancelled'"
+
+  - name: order_cancellation_rate
+    type: ratio
+    type_params:
+      numerator: cancelled_orders
+      denominator: number_of_orders
+
+  - name: gross_order_value
+    type: simple
+    type_params:
+      measure: gross_value
+
+  - name: order_discount_value
+    type: simple
+    type_params:
+      measure: discount_value
+
+  - name: net_order_value
+    type: derived
+    type_params:
+      expr: gross_order_value - order_discount_value
+      metrics:
+        - name: gross_order_value
+        - name: order_discount_value
+
+  - name: year_to_date_orders
+    type: cumulative
+    type_params:
+      measure: orders
+      cumulative_type_params:
+        grain_to_date: year
+
+  - name: account_balance
+    type: simple
+    type_params:
+      measure: balance
+
+  - name: order_value_p90
+    type: simple
+    type_params:
+      measure: order_value_p90

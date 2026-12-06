@@ -1,0 +1,13 @@
+name: ch02_data_modeling
+version: "1.0.0"
+config-version: 2
+profile: ch02_data_modeling
+
+model-paths: ["models"]
+
+models:
+  ch02_data_modeling:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

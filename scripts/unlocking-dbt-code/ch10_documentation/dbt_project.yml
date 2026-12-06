@@ -1,0 +1,11 @@
+name: ch10_documentation
+version: "1.0.0"
+config-version: 2
+profile: ch10_documentation
+
+model-paths: ["models"]
+asset-paths: ["assets"]
+
+models:
+  ch10_documentation:
+    +materialized: view

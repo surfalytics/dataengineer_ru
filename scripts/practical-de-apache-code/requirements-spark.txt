@@ -1,0 +1,4 @@
+pyspark==4.1.4
+numpy==2.3.5
+pandas==2.3.3
+pyarrow==21.0.0

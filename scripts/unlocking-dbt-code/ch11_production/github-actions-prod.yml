@@ -1,0 +1,14 @@
+# не запускается: нужен GitHub Actions
+name: dbt-prod
+on:
+  schedule:
+    - cron: "15 * * * *"      # каждый час на 15-й минуте
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4           # берём код из main: это и есть CD
+      - run: pip install dbt-core==1.12.8 dbt-duckdb==1.11.1
+      - run: dbt build --target prod
+        env:
+          DBT_PROFILES_DIR: .

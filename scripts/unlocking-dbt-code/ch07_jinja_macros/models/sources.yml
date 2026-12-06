@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: raw
+    database: "{{ var('raw_db') }}"
+    schema: raw
+    tables:
+      - name: events

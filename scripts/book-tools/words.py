@@ -32,7 +32,8 @@ def prose(text, path):
     text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
     text = re.sub(r"^```.*?^```[^\n]*$", "", text, flags=re.S | re.M)
     text = re.sub(r"<details>.*?</details>", "", text, flags=re.S)
-    text = re.sub(r"<[^>]+>", " ", text)
+    # PDF text: a stray "<" (as in "latency < 10 ms") must not eat the lines up to the next ">"
+    text = re.sub(r"<[^<>\n]+>" if path.suffix == ".txt" else r"<[^>]+>", " ", text)
     text = re.sub(r"\]\([^)]*\)", "]", text)
     text = re.sub(r"https?://\S+", " ", text)
     text = STAMP.sub(" ", text)

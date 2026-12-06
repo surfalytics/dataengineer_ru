@@ -1,0 +1,20 @@
+name: ch07_jinja_macros
+version: "1.0.0"
+config-version: 2
+profile: ch07_jinja_macros
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+
+# Переменная проекта: её читает var('raw_db') в sources.yml
+vars:
+  raw_db: ch07
+
+models:
+  ch07_jinja_macros:
+    +materialized: view
+    staging:
+      +schema: staging
+    marts:
+      +schema: marts

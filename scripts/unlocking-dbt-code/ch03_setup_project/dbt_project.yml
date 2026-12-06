@@ -1,0 +1,17 @@
+name: ch03_setup_project
+version: "1.0.0"
+config-version: 2
+profile: ch03_setup_project
+
+model-paths: ["models"]
+
+models:
+  ch03_setup_project:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+    masterdata:
+      +materialized: table

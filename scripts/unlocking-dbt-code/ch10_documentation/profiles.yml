@@ -1,0 +1,7 @@
+ch10_documentation:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch10.duckdb
+      threads: 1

@@ -1,0 +1,65 @@
+semantic_models:
+  - name: orders
+    description: Заказы, грейн один заказ
+    model: ref('fct_orders')
+    defaults:
+      agg_time_dimension: ordered_at
+    entities:
+      - name: order
+        type: primary
+        expr: order_id
+      - name: customer
+        type: foreign
+        expr: customer_id
+    dimensions:
+      - name: ordered_at
+        type: time
+        type_params:
+          time_granularity: day
+      - name: order_status
+        type: categorical
+    measures:
+      - name: orders
+        agg: sum
+        expr: "1"
+      - name: gross_value
+        agg: sum
+      - name: discount_value
+        agg: sum
+      - name: order_value_p90
+        agg: percentile
+        expr: gross_value
+        agg_params:
+          percentile: 0.9
+          use_discrete_percentile: true
+
+  - name: customers
+    model: ref('dim_customers')
+    entities:
+      - name: customer
+        type: primary
+        expr: customer_id
+    dimensions:
+      - name: country
+        type: categorical
+
+  - name: account_balances
+    model: ref('fct_account_balances')
+    primary_entity: account
+    defaults:
+      agg_time_dimension: balance_date
+    entities:
+      - name: account
+        type: foreign
+        expr: account_id
+    dimensions:
+      - name: balance_date
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: balance
+        agg: sum
+        non_additive_dimension:
+          name: balance_date
+          window_choice: max

@@ -1,0 +1,40 @@
+asyncapi: 3.0.0
+info:
+  title: Customer 360
+  version: 1.0.0
+  description: Сводный вид клиента из профилей и транзакций.
+channels:
+  customerProfile:
+    description: Профили клиентов. Последнее значение по ключу.
+    address: CUSTOMER_PROFILES
+    messages:
+      profile:
+        bindings:
+          kafka:
+            key:
+              type: string
+              description: идентификатор клиента
+    bindings:
+      kafka:
+        partitions: 9
+        replicas: 3
+        topicConfiguration:
+          cleanup.policy: ["compact"]
+          min.insync.replicas: 2
+  transactions:
+    description: Транзакции клиентов.
+    address: TRANSACTIONS
+    messages:
+      transaction:
+        bindings:
+          kafka:
+            key:
+              type: string
+              description: идентификатор транзакции
+    bindings:
+      kafka:
+        partitions: 9
+        replicas: 3
+        topicConfiguration:
+          retention.ms: 432000000
+          min.insync.replicas: 2

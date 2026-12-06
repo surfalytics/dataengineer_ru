@@ -1,0 +1,13 @@
+ch07_jinja_macros:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch07.duckdb
+      schema: dev_anna
+      threads: 1
+    prod:
+      type: duckdb
+      path: ch07.duckdb
+      schema: analytics
+      threads: 1

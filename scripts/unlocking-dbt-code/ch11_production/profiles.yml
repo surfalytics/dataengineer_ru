@@ -1,0 +1,19 @@
+ch11_production:
+  target: dev            # по умолчанию работаем в dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch11.duckdb
+      schema: dbt_dev
+      threads: 1
+    ci:
+      type: duckdb
+      path: ch11.duckdb
+      # схема на каждый pull request: номер берём из переменной среды
+      schema: "dbt_ci_pr_{{ env_var('PR_ID', '0') }}"
+      threads: 1
+    prod:
+      type: duckdb
+      path: ch11.duckdb
+      schema: analytics
+      threads: 1

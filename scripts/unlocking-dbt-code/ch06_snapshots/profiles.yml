@@ -1,0 +1,7 @@
+ch06_snapshots:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ch06.duckdb
+      threads: 1
