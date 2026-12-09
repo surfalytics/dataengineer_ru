@@ -73,8 +73,8 @@ Apache Spark — самый популярный инструмент среди
 - Посмотрим как запустить Spark на Windows
 - Посмотрим на Spark UI
 - Узнаем про основные компоненты Spark
-- Начнем использовать `PySpark`
-- Начнем использовать `spark-submit`
+- Начнём использовать `PySpark`
+- Начнём использовать `spark-submit`
 
 Вы можете посмотреть видео про [запуск программы в Apache Spark](https://youtu.be/FiaZnMMOV-A?t=1944) 🇷🇺 ⭐. 
 
@@ -115,7 +115,7 @@ Apache Spark — самый популярный инструмент среди
 - Методы SparkSession для работы с SQL 
 - Как создавать таблицы и представления (views)
 - Виды таблиц — Managed vs Unmanaged
-- Примеры SQL запросов в PySpark
+- Примеры SQL-запросов в PySpark
 - Кеш в Spark
 - Результат SQL-запроса в DataFrame и наоборот
 - Пример работы с различными файлами в Spark — Parquet, CSV, JSON, AVRO, ORC

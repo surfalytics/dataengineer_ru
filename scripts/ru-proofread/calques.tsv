@@ -4,8 +4,9 @@
 # English technical terms are NOT checked here. We keep them in English on purpose.
 
 # --- calques from English: always wrong
-имеет\s+смысл	разумно / логично / так нужно	error	it makes sense
-делает\s+смысл	имеет смысл → «логично»	error	makes sense
+\bэто\s+имеет\s+смысл	это логично / разумно	error	that makes sense (calque)
+(?<!это )\bимеет\s+смысл	usually fine: «имеет смысл, когда…». Calque only as agreement: → «логично»	warn	it makes sense
+делает\s+смысл	логично / разумно	error	makes sense
 человек[а-я]*\s+в\s+цикле	участие человека	error	human in the loop
 справедливо\s+(распредел|раздел|сбаланс)	равномерно	error	fairly
 \bлечат?\b|\bлечит\b	решают проблему	warn	heal
@@ -32,6 +33,9 @@
 стоит\s+отметить|следует\s+отметить|важно\s+отметить|необходимо\s+отметить	(delete, say the fact)	warn	filler
 \bпроизводить\s+(анализ|расчёт|расчет|проверк|обработк)	анализировать / считать / проверять / обрабатывать	warn	канцелярит
 в\s+целях\s	чтобы / для	warn	канцелярит
+в\s+связи\s+с\s+тем,?\s+что	потому что / так как	warn	канцелярит (YandexGPT review, 2026-12)
+имеет\s+место\s+быть	есть / бывает / случается	error	канцелярит, wrong form (YandexGPT review, 2026-12)
+\bимеет\s+место\b(?!\s+быть)	есть / бывает / случается	warn	канцелярит (YandexGPT review, 2026-12)
 пайплайн[а-яё]*	`pipeline`	error	site term: always `pipeline` (owner decision 2026-11-14)
 
 # --- found by the clarity pass (Analytics Engineering with SQL and dbt, 2026-11)
@@ -205,7 +209,7 @@ api-дизайн	дизайн API / проектирование API	warn	calque
 \bизбежим\w*	которых можно было избежать	warn	calque: avoidable
 шаблон\w*\s+тяжеле\w*	разрастается	warn	calque: get heavy
 оборачива\w*\s+сожалени	потом пожалеете	warn	calque: turns into regret
-органическ\w+\s+(процесс|подход)	стихийный процесс	warn	calque: organic process
+органическ\w+\s+(процесс|подход)	естественный, постепенный процесс	warn	calque: organic process («стихийный» means uncontrolled)
 \bприкип\w*\s+к\b	застрять на одной точке зрения	warn	calque: get attached to
 оптимизир\w+\s+побочн	гонится за побочной целью	warn	calque: optimizes a side goal
 \bглохн\w*|\bзаглох\w*	застопорится	warn	calque: stall
@@ -789,3 +793,14 @@ kool-?aid	принять без критики	warn	idiom: drink the Kool-Aid
 содерж\w+\s+(\w+\s+)?кэш	имеет встроенный кэш	warn	calque: contains a cache
 игра\w+\s+роль\s+состояни	заменяет состояние	warn	calque: acts as state
 \bдерж\w*\s+`?exactly-once	обрабатывать каждое событие ровно один раз (`exactly-once`)	warn	slang: hold exactly-once
+
+# --- YandexGPT review of the rules (2026-12): anglicisms with a normal Russian word
+имплементир\w*|имплементац\w*	реализовать / реализация / внедрить	error	anglicism: implement
+\bаффект(ит|ят|ить|ил|нул)\w*	влиять / затрагивать	error	slang: to affect
+\bинстанс\w*	экземпляр (или `instance`)	warn	anglicism: instance; the site uses «экземпляр» (247) far more than «инстанс» (18)
+
+# --- Alice Flash run on the site pages (2026-12): real errors the script missed
+(\b(SQL|BI|ETL|ML|DWH|Git)|A/B)\s+(анализ(а|у|ом|е)?|разработчик\w*|запрос\w*|инженер\w*|операци\w*|тест\w*)\b	SQL-анализ, BI-разработчик, Git-операции	warn	hyphen: Latin abbreviation + Russian noun is one word
+\bобоих\s+(групп|таблиц|сторон|верси\w*|моделей|колонок|систем|задач|веток|баз|метрик|книг|команд|партиций|схем)\b	обеих (with a feminine noun)	error	agreement: обоих is for m/n nouns
+(?<![\w-])о\s+(всех|всём|всем)\b	обо всех / обо всём	error	preposition: «обо» before «всех, всём»
+\b(видео|аудио|мульти|медиа|фото)-[а-яё]{3,}	одним словом: видеоразбор, аудиоурок, мультиагентный	warn	prefix is written together; «аудио-текст» (a pair) and terms like «мульти-мастер» are fine

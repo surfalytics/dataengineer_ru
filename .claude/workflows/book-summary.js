@@ -134,6 +134,7 @@ const REVIEW = {
     changes: { type: 'integer' }, byType: { type: 'string', description: 'e.g. calque 5, punctuation 3' },
     meaningRisks: { type: 'array', items: { type: 'string' } }, doubtful: { type: 'array', items: { type: 'string' } },
     guardOk: { type: 'boolean' }, statsLow: { type: 'boolean' },
+    yandexApplied: { type: 'integer', description: 'Yandex hints applied; -1 if the script printed SKIP' },
   },
   required: ['changes', 'byType', 'meaningRisks', 'doubtful', 'guardOk', 'statsLow'],
 }
@@ -257,7 +258,7 @@ ${COMMON}`, { label: `size ch${r.c.n}`, phase: 'Size', schema: SIZE, ...M('size'
     const review = await agent(`Proofread a Russian page: correctness review.
 
 1. \`mkdir -p ${beforeDir} && [ -f ${before} ] || cp ${page(r.c)} ${before}\`
-2. Read \`.claude/skills/ru-proofread/references/review-prompt.md\` and do the job in its prompt block. File: ${page(r.c)}. Glossary: ${a.glossary}. Get the script output yourself: \`python3 -I scripts/ru-proofread/check.py --glossary ${a.glossary} ${page(r.c)}\`.
+2. Read \`.claude/skills/ru-proofread/references/review-prompt.md\` and do the job in its prompt block. File: ${page(r.c)}. Glossary: ${a.glossary}. Get the script output yourself: \`python3 -I scripts/ru-proofread/check.py --glossary ${a.glossary} ${page(r.c)}\`. Optional Yandex hints: \`node scripts/yandex-proofread/proofread.mjs ${page(r.c)}\`. If it prints SKIP, go on without it. Its hints come from a small model and are often wrong: apply a hint only if it is a real spelling, grammar or punctuation error by the rules in rules.md. Never take a hint that changes a term, a name, the style, a link or anchor, a code name, a number or year, a decimal comma or a quote. Count the hints you applied in yandexApplied.
 3. Guard: \`python3 -I scripts/ru-proofread/check.py --before ${before} ${page(r.c)}\`. If it shows ERROR, undo the edit that caused it. guardOk = no ERROR left.
 4. \`python3 -I scripts/ru-proofread/check.py --stats ${page(r.c)}\`. statsLow = it prints LOW, or check.py reports \`choppy\`.
 5. \`touch ${stateDir}/ch${pad(r.c.n)}.review.done\`

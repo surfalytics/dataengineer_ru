@@ -41,7 +41,7 @@ tags:
 
 | Идея | Где |
 |---|---|
-| Pipeline это граф небольших задач | [Глава 1](/book-summaries/engineering/data-pipelines-with-apache-airflow/01-meet-airflow/) |
+| Pipeline — это граф небольших задач | [Глава 1](/book-summaries/engineering/data-pipelines-with-apache-airflow/01-meet-airflow/) |
 | Расписание через `data interval`, а не «время запуска» | [Глава 3](/book-summaries/engineering/data-pipelines-with-apache-airflow/03-time-based-scheduling/) |
 | Связь DAG через `asset`, а не через общий cron | [Глава 4](/book-summaries/engineering/data-pipelines-with-apache-airflow/04-asset-aware-scheduling/) |
 | Task должна быть атомарной и идемпотентной | [Глава 3](/book-summaries/engineering/data-pipelines-with-apache-airflow/03-time-based-scheduling/), [глава 12](/book-summaries/engineering/data-pipelines-with-apache-airflow/12-best-practices/) |

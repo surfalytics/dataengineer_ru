@@ -44,7 +44,7 @@ tags:
 ![Цепочка: проект dbt с YAML, dbt Semantic Interfaces, MetricFlow, Service Layer и API, инструменты. MetricFlow выполняет SQL в хранилище.](/assets/unlocking-dbt/ch13-architecture.png)
 
 1. **dbt Semantic Interfaces** — спецификация, общий «язык» описания `semantic model` и метрик. Здесь создаётся `semantic manifest` (JSON-файл со всеми определениями).
-2. **MetricFlow** — движок. Он читает `semantic manifest`. Когда ему дают метрику и нужные измерения, он сам строит SQL запроса.
+2. **MetricFlow** — движок. Он читает `semantic manifest`. Когда ему дают метрику и нужные измерения, он сам строит SQL-запрос.
 3. **Service Layer** и 4. **Semantic Layer APIs** — закрытые части `dbt Platform`. Служба слушает запросы от инструментов, передаёт их MetricFlow, выполняет SQL в хранилище и возвращает результат.
 
 Это разделение показывает, что доступно в какой версии. В открытом `dbt` есть MetricFlow: метрики можно описывать и запрашивать локально из командной строки. Для проверки логики этого достаточно. Но чтобы Tableau, Google Sheets или Power BI подключались к метрикам по сети, нужны слои из `dbt Platform`.

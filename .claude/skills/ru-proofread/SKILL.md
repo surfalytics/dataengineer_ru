@@ -49,7 +49,9 @@ python3 -I scripts/ru-proofread/check.py --stats <page.md>        # rhythm numbe
 
 Prompt: `references/review-prompt.md`. Give the agent the page, `references/rules.md`, the glossary, and the output of step 1.
 
-Model: `sonnet`, effort `medium`. It does two passes: meaning (who does what to whom), then terms, calques and punctuation. It fixes the page in place with small `Edit` calls. It writes no full copy and no change log. It replies with counts per type and a list of **meaning risks**.
+Model: `sonnet`, effort `medium`. It does two passes: meaning (who does what to whom), then terms, calques and punctuation.
+
+**Optional Yandex hints.** If `.env` has `YANDEX_GPT_KEY`, the agent also runs `node scripts/yandex-proofread/proofread.mjs <page.md>`. It asks `aliceai-llm-flash` for spelling, grammar and punctuation errors (about 0.5 ₽ per 2,000 words). With no key, no balance or no network it prints `SKIP` and the review goes on. The hints are often wrong (a dash in the wrong place, a correct case "fixed"), so the agent applies only real errors and never a change to a term, a name, the style, a link or anchor, a code name, a number or year, a decimal comma or a quote. Setup: `scripts/yandex-proofread/README.md`. It fixes the page in place with small `Edit` calls. It writes no full copy and no change log. It replies with counts per type and a list of **meaning risks**.
 
 ### Step 3. Guard
 
@@ -111,7 +113,7 @@ If the original book is not in front of you, say so.
 
 1. Definition `X — это Y` needs a dash. Not `X это Y`.
 2. Every verb has its object and the right subject. Not "он путает", not "чтение должно читать".
-3. No calques. Not "имеет смысл", "человек в цикле", "справедливо распределена", "лечат проблему".
+3. No calques. Not "это имеет смысл" (as agreement), "человек в цикле", "справедливо распределена", "лечат проблему".
 4. Do not translate technical terms. Do translate the words around them. One form per term on a page.
 5. Link the sentences and vary the rhythm. No more than 3 short sentences in a row.
 6. Typography: «ёлочки», `—` as dash, `–` in ranges, `0,85` in text.

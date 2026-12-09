@@ -61,7 +61,7 @@ tags:
 | Технологии и `pipeline` | 3–5 | Как выбирать инструменты, проектировать `pipeline` и хранить данные: хранилище, `data lake`, `data mesh` |
 | Данные в движении | 6–7 | `CDC`, лог событий, время событий, распределённые системы и производительность |
 | Качество и доверие | 8–10 | Тесты и проверки данных, платформа и метаданные, безопасность и приватность |
-| Данные для ML | 11 | A/B тесты, проекты `data science` и ML с точки зрения дата-инженера |
+| Данные для ML | 11 | A/B-тесты, проекты `data science` и ML с точки зрения дата-инженера |
 
 Главы не зависят друг от друга, поэтому их можно читать в любом порядке. Эссе внутри главы тоже независимы, так что удобно читать по одному эссе за раз.
 
@@ -102,7 +102,7 @@ tags:
 | [8. Качество данных и тесты](/book-summaries/engineering/97-things-every-data-engineer-should-know/08-data-quality-and-testing/) | 10 | Где ставить проверки, кто пишет бизнес-правила и что делать, когда тест упал |
 | [9. Платформа, метаданные и observability](/book-summaries/engineering/97-things-every-data-engineer-should-know/09-platform-and-metadata/) | 9 | Как автоматизировать инфраструктуру, вести метаданные и `lineage` и наблюдать за данными |
 | [10. Безопасность, приватность и этика](/book-summaries/engineering/97-things-every-data-engineer-should-know/10-security-and-privacy/) | 5 | Как собирать данные с согласием, защищать их и когда делиться ими опасно |
-| [11. Data science и ML](/book-summaries/engineering/97-things-every-data-engineer-should-know/11-data-science-and-ml/) | 7 | Как помочь A/B тестам и ML-проектам и почему командам нужны `generalist` |
+| [11. Data science и ML](/book-summaries/engineering/97-things-every-data-engineer-should-know/11-data-science-and-ml/) | 7 | Как помочь A/B-тестам и ML-проектам и почему командам нужны `generalist` |
 
 ## Все 97 эссе
 
