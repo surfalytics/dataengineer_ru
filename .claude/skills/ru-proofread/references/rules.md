@@ -27,7 +27,12 @@ Gender of an English term in a sentence follows the Russian noun you would use f
 | Dash for a dropped verb | часть определяет партицию, часть порядок | одна часть определяет партицию, другая — порядок |
 | Colon, not comma, before an explanation | Не путайте с network partition, это сбой сети | Не путайте с network partition: это сбой сети |
 | Comma before «и» between two clauses with different subjects | Узлы было дорого добавлять и нагрузка распределялась плохо | …добавлять, и нагрузка распределялась плохо |
-| No comma inside a participle phrase | Индекс, разбитый отдельно, по term | Индекс, разбитый отдельно по term |
+| No comma inside a participle phrase (commas go around the whole phrase, not inside it) | Индекс, разбитый отдельно, по term, хранится… | Индекс, разбитый отдельно по term, хранится… |
+| Comma before «что, как, чтобы, который, если, когда» that starts a clause | проверяйте что делают агенты; для правил которые нужны всегда | проверяйте, что делают агенты; для правил, которые нужны всегда |
+| Hyphen in «Latin abbreviation + noun» | Git операции, SQL анализ, A/B тесты, data science команда | Git-операции, SQL-анализ, A/B-тесты, data science-команда |
+| Prefix written together | видео-разбор, аудио-урок, мульти-агентный | видеоразбор, аудиоурок, мультиагентный |
+| Comma before a comparison with «чем» | дальше чем на порядок вперёд | дальше, чем на порядок вперёд |
+| Dash for a dropped verb in a list of pairs | Сумма 7 даёт шесть миров, сумма 12 один; в первый месяц на 10%, во второй на 5% | …сумма 12 — один; …во второй — на 5% |
 | Short dash in ranges | 00-99, 1-3 | 00–99, 1–3 |
 | One dash per paragraph is plenty | three `—` in one paragraph | split the sentences, use a colon or a period |
 
@@ -49,11 +54,18 @@ Check every sentence: who does what to whom? Is there a subject, a verb, and an 
 | «Это/этого» with no clear link | от этого отказались | от этой схемы отказались |
 | «Должен/обязан» for a thing | Хеш-функция не обязана быть криптографической | Хеш-функции не нужно быть криптографической / Хеш-функция может быть простой |
 | Wrong agreement | Когда выбрать каждый? (about a neuter noun) | Когда выбирать каждый подход? |
+| «обоих» with a feminine noun | у обоих групп | у обеих групп |
+| «обо» before «всех, всём» | о всех моделях, о всём контексте | обо всех моделях, обо всём контексте |
+| Several verbs, one subject: all agree with it | Соответствие тормозит разработку, портят качество и вынуждают… | …тормозит разработку, портит качество и вынуждает… |
+| A pronoun for one person in plural | `enterprise architect`. Они «ездят на лифте» | `enterprise architect`. Он «ездит на лифте» |
+| Wrong form of a word | ценьте; Мона Лизой; записан каждое изменение | цените; Моной Лизой; записано каждое изменение |
 | Wrong preposition after a verb | запускает на обновление; запустит на любую комбинацию | запускает при каждом обновлении; запустит при любой комбинации |
 | Book or code does a human action | Книга проверяет, есть ли…; Consumer пишет шаблон и падает | В примере книги задача проверяет…; В consumer написан шаблон, и он падает |
 | Verb missing after «советует» | Автор советует настоящий URI | Автор советует использовать настоящий URI |
 | Impersonal verb without a subject | Но подходы смешивают | Но подходы можно смешивать |
 | Same thing, two words (term drift) | потребитель / consumer в одном абзаце | consumer (as in the glossary) everywhere |
+| Passive when the doer is known | Данные были обработаны планировщиком | Планировщик обработал данные |
+| Chain of 4+ nouns in the genitive | описание процесса обработки данных системы | как система обрабатывает данные |
 
 ## 3. Calques from English
 
@@ -61,7 +73,7 @@ Source of truth: `scripts/ru-proofread/calques.tsv`. The script finds them. Samp
 
 | English | Wrong (calque) | Right |
 |---|---|---|
-| it makes sense | имеет смысл | логично, разумно |
+| that makes sense | это имеет смысл | это логично, разумно («имеет смысл, когда…» is fine) |
 | human in the loop | человек в цикле | участие человека |
 | fairly (distributed) | справедливо распределена | равномерно распределена |
 | overhead | лишние расходы | накладные расходы |
@@ -72,7 +84,7 @@ Source of truth: `scripts/ru-proofread/calques.tsv`. The script finds them. Samp
 | to address | адресовать проблему | решить проблему |
 | actually | актуально | на самом деле |
 
-Stop words (канцелярит). Say it with a verb: `является` → `это`; `осуществлять` → `делать`; `в рамках` → `в`, `при`; `данный` → `этот`; `в случае, если` → `если`.
+Stop words (канцелярит). Say it with a verb: `является` → `это`; `осуществлять` → `делать`; `в рамках` → `в`, `при`; `данный` → `этот`; `в случае, если` → `если`; `в связи с тем, что` → `потому что`; `имеет место` → `есть`, `бывает`.
 
 ## 4. Flow: how to make it pleasant to read
 
@@ -140,5 +152,10 @@ After: `Новичку лучше читать по порядку: главы 1
 - A table cell without a final period.
 - A definition with a colon instead of a dash: `Skew: неравномерная нагрузка`.
 - A sentence that starts with a Latin term.
+- «кеш» and «кэш»: both are correct. Keep the form the page (or section) already uses. Do not mix them on one page.
+- «вместо того чтобы» with or without a comma before «чтобы».
+- No comma in fixed phrases: «и то и другое», «ни тот ни другой», «ни то ни сё».
+- No comma before a single question word at the end: «объясните почему», «спросите зачем».
+- A decimal comma in prose (`3,20`) is right. Do not "fix" it to a point.
 
 When in doubt, leave the text and list it under "doubtful" in the report.

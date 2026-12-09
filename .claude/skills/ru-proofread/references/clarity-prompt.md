@@ -37,6 +37,7 @@ A sentence can be correct Russian and still be a problem: loose, vague, or empty
 | 7 | **Word that means something else in Russian** | «адекватный» for adequate, «утилизировать» for utilize, «драматически» for dramatically → the right word |
 | 8 | **Loose comparison or link**: «как X», «так же, как Y», «по сути» where the reader cannot tell what is compared | «Это работает как конвейер.» → say what exactly is the same |
 | 9 | **Promise and content do not match**: «в два шага», then four steps; «три причины», then two | fix the number or the text |
+| 10 | **Abbreviation a newcomer cannot read**: first use on the page with no expansion | «Настройте SCD2.» → «Настройте SCD2 (slowly changing dimension, тип 2): история изменений в отдельных строках.» Expand once, at the first use. Skip SQL, ETL, API and other words every reader knows |
 
 Hard limits:
 - Check every change against the book chapter. Do not add facts the book does not have. Do not change numbers, names, code, links, image paths, headings or front matter.

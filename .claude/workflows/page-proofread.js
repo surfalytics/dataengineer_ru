@@ -63,6 +63,7 @@ const REVIEW = {
     doubtful: { type: 'array', items: { type: 'string' } },
     guardOk: { type: 'boolean' },
     lowPages: { type: 'array', items: { type: 'string' }, description: 'page paths exactly as given: dry rhythm and at least one paragraph of 3+ sentences' },
+    yandexApplied: { type: 'integer', description: 'Yandex hints applied; -1 if the script printed SKIP' },
   },
   required: ['changes', 'byType', 'meaningRisks', 'doubtful', 'guardOk', 'lowPages'],
 }
@@ -104,7 +105,7 @@ ${list(b.pages)}
 
 1. Save a copy of each page (pages saved earlier are kept): \`${loop(b.pages, `mkdir -p "$(dirname ${a.scratch}/before/$p)" && { [ -f ${a.scratch}/before/$p ] || cp $p ${a.scratch}/before/$p; }`)}\`
 2. Script findings: \`python3 -I scripts/ru-proofread/check.py ${b.pages.join(' ')}\`.
-3. Read \`.claude/skills/ru-proofread/references/review-prompt.md\` and do the job in its prompt block, page by page. Fix the script findings too: every ERROR, and every WARN that is a real problem.
+3. Read \`.claude/skills/ru-proofread/references/review-prompt.md\` and do the job in its prompt block, page by page. Fix the script findings too: every ERROR, and every WARN that is a real problem. Optional Yandex hints: \`node scripts/yandex-proofread/proofread.mjs ${b.pages.join(' ')}\`. If it prints SKIP, go on without it. Its hints come from a small model and are often wrong: apply a hint only if it is a real spelling, grammar or punctuation error by the rules in rules.md. Never take a hint that changes a term, a name, the style, a link or anchor, a code name, a number or year, a decimal comma or a quote. Count the hints you applied in yandexApplied.
 4. Guard: \`${guard(b.pages)}\`. If it shows ERROR, undo the edit that caused it. guardOk = no ERROR left.
 5. Rhythm: \`python3 -I scripts/ru-proofread/check.py --stats ${b.pages.join(' ')}\`. lowPages = the pages where it prints LOW or check.py reported \`choppy\`, and that have at least one paragraph of 3 or more sentences. A page that is only a list of links is not in lowPages.
 

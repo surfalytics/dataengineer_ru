@@ -68,7 +68,7 @@ Shared rules for all four:
 
 - **Own words, not translation.** Retell the source. Do not copy text or pictures.
 - **Simple Russian.** Short sentences. Tables and lists instead of long paragraphs. English terms stay in English: `grain`, `fact table`, `SCD`. Lecture summaries show each term in two languages at its first mention: «токенизация (`tokenization`)», «`embedding` (векторное представление)». See the `lecture-summary` skill.
-- **Proofread before commit.** Load the `ru-proofread` skill and run `python3 -I scripts/ru-proofread/check.py <page.md>`. It finds calques, missing dashes (`X — это Y`), straight quotes, term drift and choppy paragraphs. Then fresh agents review correctness and flow. How it works: `scripts/ru-proofread/README.md`.
+- **Proofread before commit.** Load the `ru-proofread` skill and run `python3 -I scripts/ru-proofread/check.py <page.md>`. It finds calques, missing dashes (`X — это Y`), straight quotes, term drift and choppy paragraphs. Then fresh agents review correctness and flow. How it works: `scripts/ru-proofread/README.md`. Optional: if `.env` has `YANDEX_GPT_KEY`, the review also takes spelling hints from YandexGPT (`scripts/yandex-proofread/`); with no key it is skipped.
 - **Every code block must run.** Check SQL with DuckDB and Python with `python3` before commit. Write the real answers into the page.
 - **Data is generated or open.** Build data in SQL (`VALUES`, `generate_series`) or with a script in `scripts/<name>/` with a fixed seed.
 - **Diagram sources live in git** under `scripts/<name>/`, so anyone can rebuild the images.

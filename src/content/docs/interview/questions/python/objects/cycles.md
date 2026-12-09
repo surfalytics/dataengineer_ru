@@ -5,7 +5,7 @@ next: {"label":"Освобождение памяти","link":"/interview/questi
 editUrl: false
 ---
 
-Что такое garbage collector? Что такое цикличные ссылки?
+Что такое garbage collector? Что такое циклические ссылки?
 
 ## Ответ
 

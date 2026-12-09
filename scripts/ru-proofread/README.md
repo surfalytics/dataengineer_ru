@@ -14,6 +14,7 @@ Tools and rules to make our Russian text read like Russian, not like a translati
 |---|---|---|
 | 1. Script | `check.py` | Fixed patterns. `--fix` repairs quotes and number ranges |
 | 2. Correctness review | Fresh agent | Meaning, grammar, terms, calques, punctuation |
+| 2a. Yandex hints (optional) | `scripts/yandex-proofread/proofread.mjs` | Spelling and punctuation hints from `aliceai-llm-flash`. Skipped with no key. The agent filters them |
 | 3. Guard | `check.py --before` | Code, links, numbers, headings did not change |
 | 4. Flow pass | Fresh agent | Links between sentences, rhythm, fragments |
 | 5. Re-run and compare | `check.py`, `compare.py` | No errors left. Before/after page for the owner |
@@ -74,7 +75,7 @@ It checks prose only. It skips front matter, code blocks, inline code, links and
 |---|---|---|
 | `quotes` | ERROR | `"текст"` → `«текст»` |
 | `double-hyphen` | ERROR | `--` |
-| `calque` | ERROR or WARN | `имеет смысл`, `человек в цикле`, `лишние расходы`, `является` |
+| `calque` | ERROR or WARN | `это имеет смысл`, `человек в цикле`, `лишние расходы`, `является` |
 | `glossary` | ERROR | a spelling from the `Не писать` column of the book glossary, with its inflected forms |
 | `dash-before-eto` | WARN | `Партиция это часть` → `Партиция — это часть` |
 | `term-drift` | WARN | the page has `потребителей` (3) and `consumer` (32) |
