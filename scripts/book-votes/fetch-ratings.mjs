@@ -1,6 +1,7 @@
 // Перед сборкой сайта: свежие оценки книг из API в src/data/book-ratings.json (файл не в git).
 // Каталог /book-summaries/ (BookCatalog.astro) берёт из него средние оценки и места книг.
-// Без PUBLIC_BOOK_VOTES_API ничего не делает. Если API не ответил, сборка идёт дальше без свежих оценок.
+// Без PUBLIC_BOOK_VOTES_API ничего не делает. Если API не ответил, сборка идёт дальше без свежих оценок:
+// тогда страница сама возьмёт их из API в браузере (см. data-ratings-at в BookCatalog.astro).
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const OUT = 'src/data/book-ratings.json';
