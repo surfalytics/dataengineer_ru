@@ -397,7 +397,7 @@ report.book = await agent(`Finish the book "${a.title}" (${a.author}): all chapt
 
 Load the \`book-summary\` skill, then read its \`references/lead.md\`. Do lead steps 6 and 7 only. Step 5 (registers) is done by a script: ${report.registers || 'see merge_registers.py'}. Check the merged glossary only for clear conflicts (one term, two forms).
 - overview page ${bookDir}/index.md (section "Overview page"), with the EPUB link line from the book-epub skill;
-- src/nav.mjs, the row in src/content/docs/book-summaries/index.md, the cover (section "Cover"; source: ${a.source}), the link in src/content/docs/resources/books.md if the book is there.
+- src/nav.mjs, \`about:\` in the overview front matter (one line for the catalog on /book-summaries/), the cover (section "Cover"; source: ${a.source}), the link in src/content/docs/resources/books.md if the book is there.
 Run \`python3 -I scripts/ru-proofread/check.py --glossary ${a.glossary} ${bookDir}/index.md\` and fix every ERROR. Run \`check.py --stats\` on index.md too; if it shows LOW, link the sentences (rules in \`.claude/skills/ru-proofread/references/rules.md\`, section "Flow").
 Add the chapters' new clarity patterns to scripts/ru-proofread/calques.tsv if they are real and repeatable (keep its format; WARN level unless sure): ${JSON.stringify(ok.flatMap(r => (r.clarity && r.clarity.newPatterns) || []))}
 Check the chapters as a set (writers worked in parallel and could not see each other):

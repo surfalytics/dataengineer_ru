@@ -5,6 +5,7 @@ head:
     content: "Дилемма инноватора Кристенсена: конспект | Инжиниринг Данных"
 description: "Конспект The Innovator's Dilemma Клейтона Кристенсена на русском. Disruptive technology, value network, почему лидеры проигрывают новичкам. Разбор по главам."
 author: "Clayton M. Christensen"
+about: "Почему хорошо управляемые лидеры проигрывают `disruptive technology`: жёсткие диски, экскаваторы, сталь, `value network`, рамка RPV и кейс электромобиля"
 sidebar:
   order: 0
   label: "Обзор книги"

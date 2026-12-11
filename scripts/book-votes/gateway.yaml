@@ -1,0 +1,25 @@
+# API Gateway для API оценок книг. deploy.sh подставляет __FUNCTION_ID__ и __SA_ID__.
+# Три адреса, все ведут в одну функцию (handler.mjs сам разбирает путь).
+openapi: 3.0.0
+info:
+  title: book-votes
+  version: 1.0.0
+paths:
+  /challenge:
+    get:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: __FUNCTION_ID__
+        service_account_id: __SA_ID__
+  /vote:
+    post:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: __FUNCTION_ID__
+        service_account_id: __SA_ID__
+  /stats:
+    get:
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: __FUNCTION_ID__
+        service_account_id: __SA_ID__

@@ -5,6 +5,7 @@ head:
     content: "Unlocking dbt: конспект книги о dbt на русском | Инжиниринг Данных"
 description: "Подробный конспект книги Unlocking dbt на русском: модели, snapshots, Jinja, тесты, документация, dbt в production, dbt Mesh, semantic layer. 13 глав."
 author: "Dustin Dorsey, Cameron Cyr"
+about: "`dbt` от первой модели до production: моделирование данных, `source` и `seed`, `materialization`, `snapshot`, Jinja и макросы, `hook`, тесты, документация, CI/CD, `dbt Mesh` и `semantic layer`. Практика на DuckDB. 13 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

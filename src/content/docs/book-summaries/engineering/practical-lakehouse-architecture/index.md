@@ -5,6 +5,7 @@ head:
     content: "Practical Lakehouse Architecture | Инжиниринг Данных"
 description: "Как спроектировать lakehouse: выбор форматов и движков, каталоги, права доступа и миграция с существующей платформы. Конспект восьми глав."
 author: "Gaurav Ashok Thalpati"
+about: "Архитектура lakehouse, открытые форматы, каталоги, движки, безопасность и миграция. Восемь глав Early Release"
 sidebar:
   order: 0
   label: "Обзор книги"

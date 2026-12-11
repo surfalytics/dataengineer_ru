@@ -5,6 +5,7 @@ head:
     content: "Claude Code: Up and Running — конспект книги | Инжиниринг Данных"
 description: "Конспект книги Claude Code: Up and Running на русском: Agent-Driven Development, prompt, plan mode, тесты с агентом, CLAUDE.md, память и context window."
 author: "Ken Kousen"
+about: "Agent-Driven Development с Claude Code: масштабы проекта, prompt, plan mode, тесты, CLAUDE.md, память и контекст. Early Release, вышли главы 1–4"
 sidebar:
   order: 0
   label: "Обзор книги"

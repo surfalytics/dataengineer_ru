@@ -5,6 +5,7 @@ head:
     content: "Crafting Engineering Strategy: конспект книги Ларсона | Инжиниринг Данных"
 description: "Конспект книги Crafting Engineering Strategy Уилла Ларсона на русском. Как написать инженерную стратегию: диагноз, политика, проверка и реальные кейсы."
 author: "Will Larson"
+about: "Как написать инженерную стратегию: исследование, диагноз, политика, проверка, `systems modeling`, `Wardley mapping` и кейсы Uber, Calm, Stripe"
 sidebar:
   order: 0
   label: "Обзор книги"

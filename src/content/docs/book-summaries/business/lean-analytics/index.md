@@ -5,6 +5,7 @@ head:
     content: "Lean Analytics: конспект книги на русском | Инжиниринг Данных"
 description: "Конспект книги Lean Analytics на русском. Зачем читать, как измерять стартап, метрики по бизнес-моделям и этапам, разбор по главам."
 author: "Alistair Croll, Benjamin Yoskovitz"
+about: "Как измерять стартап, метрики по бизнес-моделям и стадиям"
 sidebar:
   order: 0
   label: "Обзор книги"

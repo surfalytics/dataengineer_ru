@@ -5,6 +5,7 @@ head:
     content: "Как завоёвывать друзей: Карнеги в цифровую эпоху | Инжиниринг Данных"
 description: "Конспект книги How to Win Friends and Influence People in the Digital Age на русском. Принципы Карнеги для писем, соцсетей, команды и лидерства."
 author: "Dale Carnegie & Associates, Brent Cole"
+about: "Принципы Карнеги для писем, соцсетей и команды: без критики и споров, слушание, признание ошибок, вопросы вместо приказов, похвала"
 sidebar:
   order: 0
   label: "Обзор книги"

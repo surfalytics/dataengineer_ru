@@ -5,6 +5,7 @@ head:
     content: "Machines that Think: конспект книги про LLM | Инжиниринг Данных"
 description: "Конспект книги Machines that Think на русском. Как работают LLM, думают ли они, где ошибаются, что с этикой и как AI меняет работу. Разбор 8 глав."
 author: "Rubén Castillo Sánchez"
+about: "Как работают LLM и думают ли они: история AI, токены и embeddings, нейросети, transformer, ошибки, этика, влияние на работу"
 sidebar:
   order: 0
   label: "Обзор книги"

@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Каждую ночь (04:20 по Москве) пересобираем сайт: свежие оценки книг на /book-summaries/.
+  schedule:
+    - cron: '20 1 * * *'
 
 permissions:
   contents: read
@@ -26,6 +29,9 @@ jobs:
           fetch-depth: 0
       - name: Build with Astro
         uses: withastro/action@v3
+        env:
+          # API оценок книг (scripts/book-votes/README.md). Адрес публичный, это не секрет.
+          PUBLIC_BOOK_VOTES_API: https://d5d2gvvolrk4blr8mups.fovt0b64.apigw.yandexcloud.net
         with:
           node-version: 22
           package-manager: npm

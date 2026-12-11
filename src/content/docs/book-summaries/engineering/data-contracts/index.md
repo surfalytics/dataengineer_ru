@@ -5,6 +5,7 @@ head:
     content: "Data Contracts: конспект книги на русском | Инжиниринг Данных"
 description: "Подробный конспект книги Data Contracts на русском: качество данных, producer и consumer, спецификация контракта, CI/CD, shift left, внедрение. 12 глав."
 author: "Chad Sanderson, Mark Freeman, B.E. Schmidt"
+about: "Data contracts: качество данных, `producer` и `consumer`, спецификация контракта, проверки в CI/CD, кейсы Convoy и Glassdoor, `shift left`, внедрение и метрики. 12 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

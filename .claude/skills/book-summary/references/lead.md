@@ -9,7 +9,7 @@ Read this file only if you are the lead (the main session). Chapter workers do n
 3. **Start one worker per chapter** (model `sonnet`, effort `high`). Give each worker only: the path to its `chNN.txt`, the book slug, the glossary path, the chapter number and title, the source word count and the size target, the previous and next chapter URLs, and the path of the old page if one exists. Do not paste book text or the skill into the prompt: the worker loads the skill itself.
 4. **When the workers finish,** run the `ru-proofread` review and flow agents, one agent per chapter (see the `ru-proofread` skill for models). A worker never reviews its own text.
 5. **Merge** `figures-chNN.md`, `glossary-chNN.md`, `README-chNN.md` into the registers: `python3 -I scripts/book-tools/merge_registers.py <prefix>`. Then check the glossary for one term with two forms.
-6. Overview page, `src/nav.mjs` (`collapsed: true` item with `autogenerate`), row in `src/content/docs/book-summaries/index.md`, `author:` in front matter, and the **cover** (see below). Never skip the cover: without the file the carousel draws a plain placeholder from the title. The home page carousel (`src/components/BookCarousel.astro`) picks the book up from `src/nav.mjs`.
+6. Overview page, `src/nav.mjs` (`collapsed: true` item with `autogenerate`), `author:` and `about:` in front matter, and the **cover** (see below). Never skip the cover: without the file the carousel draws a plain placeholder from the title. The home page carousel (`src/components/BookCarousel.astro`) and the catalog on `/book-summaries/` (`src/components/BookCatalog.astro`) pick the book up from `src/nav.mjs`.
 7. If the book is listed in `src/content/docs/resources/books.md`, link it to the summary.
 8. **Build and check the EPUB** with the `book-epub` skill: link on the overview page, build, validate. Do this for a new book and after any change to a chapter.
 9. Run `npm run build 2>&1 | tail -20` once at the end, not in parallel.
@@ -38,7 +38,7 @@ node -e "require('sharp')(process.argv[1]).resize({width:240}).jpeg({quality:70,
 
 ## Overview page (`index.md`)
 
-Front matter: `sidebar.order: 0`, `sidebar.label: "Обзор книги"`, `author: "<Имя Автора>"`, `tags: [books, ...]`.
+Front matter: `sidebar.order: 0`, `sidebar.label: "Обзор книги"`, `author: "<Имя Автора>"`, `about: "<о чём книга>"`, `tags: [books, ...]`. `about` is one line for the card in the catalog on `/book-summaries/`: the main topics in Russian, 60–200 characters, English terms in backticks, no period at the end. Look at the other books for the style.
 
 Sections, in this order:
 1. First paragraph: full title, authors, publisher, year. What the book is about. How many chapters.
@@ -59,7 +59,7 @@ For the whole book, answer yes to all:
 
 - [ ] `public/assets/book-covers/<book-slug>.jpg` exists, is 240px wide, under 30 KB, and you looked at it.
 - [ ] The book is listed in `src/nav.mjs` and the built `dist/index.html` contains its cover file name (the carousel shows it).
-- [ ] `index.md` has `author:` in front matter (the carousel prints it under the title).
+- [ ] `index.md` has `author:` and `about:` in front matter (the carousel and the catalog print them).
 - [ ] The EPUB is built and checked with the `book-epub` skill, and the overview page has the download link.
 - [ ] `npm run build` passes.
 - [ ] The book's row in `scripts/book-tools/status.md` is current: status, date, PR, what is left.

@@ -5,6 +5,7 @@ head:
     content: "Data Management at Scale: конспект на русском | Инжиниринг Данных"
 description: "Подробный конспект книги Питхейна Стренгхольта на русском: домены данных, data mesh, data products, API, события, governance, метаданные, MDM. 12 глав."
 author: "Piethein Strengholt"
+about: "Управление данными в большой компании: домены, гибрид вместо чистой `data mesh`, `data product`, API, события, governance, метаданные, `MDM` и план внедрения по фазам. 12 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

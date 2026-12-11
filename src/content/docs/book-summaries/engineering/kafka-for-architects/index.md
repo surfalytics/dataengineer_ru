@@ -5,6 +5,7 @@ head:
     content: "Kafka для архитектора: конспект книги на русском | Инжиниринг Данных"
 description: "Подробный конспект книги Kafka for Architects на русском: topic и партиции, producer и consumer, data contracts, паттерны, Kafka Streams, KRaft. 12 глав."
 author: "Katya Gorshkova"
+about: "Kafka глазами архитектора: `topic` и партиции, `producer` и `consumer`, `data contract`, паттерны интеграции, Kafka Streams, KRaft, безопасность, эксплуатация и `disaster recovery`. 12 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

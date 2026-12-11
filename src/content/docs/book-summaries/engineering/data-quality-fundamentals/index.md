@@ -5,6 +5,7 @@ head:
     content: "Data Quality Fundamentals: конспект книги | Инжиниринг Данных"
 description: "Подробный конспект книги Data Quality Fundamentals на русском: data downtime, мониторинг, lineage, SLA, инциденты, data mesh. 10 глав, схемы, SQL-практика."
 author: "Barr Moses, Lior Gavish, Molly Vorwerck"
+about: "Качество данных: data downtime, тесты, мониторинг, lineage, SLA, инциденты, data mesh. SQL-практика на DuckDB"
 sidebar:
   order: 0
   label: "Обзор книги"

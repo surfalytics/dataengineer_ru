@@ -5,6 +5,7 @@ head:
     content: "The Data Warehouse Toolkit: конспект и SQL | Инжиниринг Данных"
 description: "Конспект The Data Warehouse Toolkit (Kimball) на русском: dimensional modeling, star schema, SCD, bus matrix, ETL. Краткое содержание всех 21 глав."
 author: "Ralph Kimball, Margy Ross"
+about: "Dimensional modeling, star schema, SCD, ETL. SQL-практика на DuckDB"
 sidebar:
   order: 0
   label: "Обзор книги"

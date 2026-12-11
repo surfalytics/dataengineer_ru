@@ -5,6 +5,7 @@ head:
     content: "AI Engineering Chip Huyen: конспект | Инжиниринг Данных"
 description: "Подробный конспект книги AI Engineering (Chip Huyen) на русском. Foundation models, evaluation, prompt, RAG, агенты, finetuning, данные, inference: 10 глав."
 author: "Chip Huyen"
+about: "Как строить приложения на foundation models: оценка, prompt, RAG, агенты, finetuning, данные, inference, архитектура"
 sidebar:
   order: 0
   label: "Обзор книги"

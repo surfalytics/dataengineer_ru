@@ -5,6 +5,7 @@ head:
     content: "Measure What Matters: OKR — конспект на русском | Инжиниринг Данных"
 description: "Конспект книги Measure What Matters Джона Дёрра на русском. Что такое OKR, четыре суперсилы целей, CFR вместо годовых оценок, истории Intel, Google и YouTube."
 author: "John Doerr"
+about: "Как ставить цели по системе `OKR`: фокус, согласованность, контроль прогресса, смелые цели, `CFR` и истории Intel, Google, YouTube"
 sidebar:
   order: 0
   label: "Обзор книги"
