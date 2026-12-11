@@ -12,6 +12,8 @@ export const collections = {
         // Учебный трек (дорожная карта) для навигации по пути обучения.
         track: z.string().optional(),
         author: z.string().optional(),
+        // Книги: одна строка «о чём книга» для каталога /book-summaries/.
+        about: z.string().optional(),
         pubDate: z.coerce.date().optional(),
       }),
     }),

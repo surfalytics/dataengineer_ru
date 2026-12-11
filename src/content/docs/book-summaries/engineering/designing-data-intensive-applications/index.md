@@ -5,6 +5,7 @@ head:
     content: "Designing Data-Intensive Applications: конспект | Инжиниринг Данных"
 description: "Конспект 2-го издания Designing Data-Intensive Applications на русском: хранение, репликация, sharding, транзакции, консенсус, потоки. 14 глав."
 author: "Martin Kleppmann, Chris Riccomini"
+about: "Как устроены базы данных и распределённые системы: хранение, репликация, `sharding`, транзакции, консенсус, пакеты и потоки, этика данных. 14 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

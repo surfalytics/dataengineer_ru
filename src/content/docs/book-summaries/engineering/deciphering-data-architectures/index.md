@@ -5,6 +5,7 @@ head:
     content: "Deciphering Data Architectures: конспект на русском | Инжиниринг Данных"
 description: "Подробный конспект книги Джеймса Серры на русском: хранилище, data lake, MDW, data fabric, lakehouse и data mesh. Как выбрать архитектуру данных. 16 глав."
 author: "James Serra"
+about: "Как выбрать архитектуру данных: реляционное хранилище, `data lake`, `modern data warehouse`, `data fabric`, `lakehouse` и `data mesh`. Моделирование, загрузка, роли в команде и выбор облака. 16 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

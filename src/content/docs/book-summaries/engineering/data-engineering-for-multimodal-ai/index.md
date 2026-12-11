@@ -5,6 +5,7 @@ head:
     content: "Data Engineering for Multimodal AI: конспект | Инжиниринг Данных"
 description: "Конспект книги Data Engineering for Multimodal AI на русском: данные для мультимодального AI, embedding, feature store, потоки, MLOps, serving. 12 глав."
 author: "Vasundra Srinivasan"
+about: "Данные для мультимодального AI: semantic layer, `data contract`, `embedding`, `fusion`, `feature store`, потоки и `drift`, MLOps, `serving`, `governance`. 12 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

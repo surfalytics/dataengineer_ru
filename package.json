@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "node scripts/epub/build.mjs && astro build",
+    "build": "node scripts/epub/build.mjs && node scripts/book-votes/fetch-ratings.mjs && astro build",
     "epub": "node scripts/epub/build.mjs",
     "preview": "astro preview",
     "astro": "astro"
@@ -14,6 +14,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
     "@astrojs/starlight": "^0.40.0",
+    "altcha-lib": "^2.10.0",
     "astro": "^6.4.8",
     "sharp": "^0.35.2",
     "starlight-sidebar-topics": "^0.8.0"

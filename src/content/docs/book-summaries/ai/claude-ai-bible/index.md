@@ -5,6 +5,7 @@ head:
     content: "Claude AI Bible: конспект книги на русском | Инжиниринг Данных"
 description: "Конспект книги Claude AI Bible на русском: модели Claude, prompt, Projects, Cowork, Claude Code, skills, MCP, API, Agent SDK и агенты."
 author: "Stephen Clear"
+about: "Вся экосистема Claude: модели, prompt, Projects, Cowork, Claude Code, skills, MCP, API, Agent SDK, агенты и риски"
 sidebar:
   order: 0
   label: "Обзор книги"

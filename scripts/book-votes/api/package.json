@@ -1,0 +1,14 @@
+{
+  "name": "book-votes-api",
+  "private": true,
+  "description": "API оценок книг dataengineer.ru: Yandex Cloud Function + YDB. Как развернуть: scripts/book-votes/README.md",
+  "dependencies": {
+    "@ydbjs/auth": "6.3.2",
+    "@ydbjs/core": "6.3.2",
+    "@ydbjs/query": "6.4.0",
+    "altcha-lib": "2.10.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
+  }
+}

@@ -5,6 +5,7 @@ head:
     content: "Data Engineering with AWS: конспект книги на русском | Инжиниринг Данных"
 description: "Подробный конспект книги Data Engineering with AWS на русском: data lake на S3, Glue, Redshift, Athena, QuickSight, Iceberg, data mesh и DataOps. 17 глав."
 author: "Gareth Eagar"
+about: "Аналитические `pipeline` на AWS: `data lake` на S3, загрузка через DMS и Kinesis, Glue, Redshift, Athena, QuickSight, оркестрация, Iceberg, `data mesh` и DataOps. Практика на DuckDB. 17 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

@@ -111,6 +111,7 @@ The content schema is extended in `src/content.config.ts` with optional `tags`, 
 - **`public/`**: static files served as-is. Images go in `public/assets/` and are referenced as `/assets/<file>`. Contains `CNAME` (custom domain) and `favicon.png`.
 - **`src/assets/`**: imported/optimized images (the logo `surf2.svg`).
 - **`src/styles/custom.css`**: brand CSS overrides.
+- **`scripts/book-votes/`**: reader ratings for books on `/book-summaries/` (API in Yandex Cloud, `PUBLIC_BOOK_VOTES_API` in `deploy.yml`). New books get votes automatically through `/books.json`. How to deploy and test: its `README.md`.
 
 ### Image paths
 Reference body images with root-absolute paths: `![alt](/assets/file.png)` (files live in `public/assets/`). Do **not** use relative `../assets/` paths.

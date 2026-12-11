@@ -5,6 +5,7 @@ head:
     content: "Learning Spark: конспект книги об Apache Spark | Инжиниринг Данных"
 description: "Конспект книги Learning Spark на русском: DataFrame, Spark SQL, оптимизация, Structured Streaming, Delta Lake, MLlib и MLflow. Разбор 12 глав со схемами."
 author: "Jules S. Damji и др."
+about: "Apache Spark: `DataFrame`, Spark SQL, оптимизация, Structured Streaming, Delta Lake, MLlib и MLflow. Код проверен на Spark 4.3"
 sidebar:
   order: 0
   label: "Обзор книги"

@@ -5,6 +5,7 @@ head:
     content: "The Hard Thing About Hard Things: конспект на русском | Инжиниринг Данных"
 description: "Конспект книги Бена Хоровица The Hard Thing About Hard Things на русском. Кризисы, сокращения, найм, культура, wartime CEO и уроки Loudcloud и Opsware."
 author: "Ben Horowitz"
+about: "Как руководить компанией, когда всё рушится: кризисы, сокращения, найм, культура, `wartime CEO` и истории Loudcloud и Opsware"
 sidebar:
   order: 0
   label: "Обзор книги"

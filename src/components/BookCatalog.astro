@@ -1,0 +1,545 @@
+---
+// Каталог конспектов книг на /book-summaries/: обложка, о чём книга, оценка читателей, голосование.
+// Книги и разделы: src/nav.mjs. Описание: поле about в index.md книги. Обложка: public/assets/book-covers/<slug>.jpg.
+// Оценки: src/data/book-ratings.json ({ books: { slug: { votes, sum } } }), файл обновляет сборка.
+// В разделе сначала книги с MIN_VOTES+ оценками по байесовскому среднему, потом остальные в порядке nav.mjs.
+// Голосование видно, только если задан PUBLIC_BOOK_VOTES_API (адрес API, см. scripts/book-votes/).
+import { existsSync, readFileSync } from 'node:fs';
+import { getCollection } from 'astro:content';
+import { bookGroups } from '../book-list';
+
+const MIN_VOTES = 5;
+const api = String(import.meta.env.PUBLIC_BOOK_VOTES_API ?? '').replace(/\/$/, '');
+
+type Stat = { votes: number; sum: number };
+type Book = {
+  slug: string;
+  title: string;
+  author?: string;
+  about?: string;
+  href: string;
+  cover?: string;
+  votes: number;
+  sum: number;
+  score: number;
+  rank?: number;
+};
+
+const ratingsFile = process.env.BOOK_RATINGS_FILE || 'src/data/book-ratings.json';
+const stats: Record<string, Stat> = existsSync(ratingsFile) ? (JSON.parse(readFileSync(ratingsFile, 'utf8')).books ?? {}) : {};
+const totalVotes = Object.values(stats).reduce((a, s) => a + s.votes, 0);
+// Среднее по всем книгам: к нему «тянется» книга с малым числом оценок.
+const mean = totalVotes ? Object.values(stats).reduce((a, s) => a + s.sum, 0) / totalVotes : 0;
+
+const docs = await getCollection('docs');
+const groups: { label: string; books: Book[] }[] = [];
+
+for (const g of bookGroups()) {
+  const books: Book[] = [];
+  for (const { label, dir, slug } of g.books) {
+    const index = docs.find((d) => d.id === dir);
+    if (!index) continue;
+    const s = stats[slug] ?? { votes: 0, sum: 0 };
+    const cover = `/assets/book-covers/${slug}.jpg`;
+    books.push({
+      slug,
+      title: label,
+      author: index.data.author,
+      about: index.data.about,
+      href: `/${dir}/`,
+      cover: existsSync(`public${cover}`) ? cover : undefined,
+      votes: s.votes,
+      sum: s.sum,
+      score: (s.sum + MIN_VOTES * mean) / (s.votes + MIN_VOTES),
+    });
+  }
+  const ranked = books.filter((b) => b.votes >= MIN_VOTES).sort((a, b) => b.score - a.score || b.votes - a.votes);
+  ranked.forEach((b, i) => (b.rank = i + 1));
+  groups.push({ label: g.label, books: [...ranked, ...books.filter((b) => b.votes < MIN_VOTES)] });
+}
+const count = groups.reduce((a, g) => a + g.books.length, 0);
+const showScores = Boolean(api) || totalVotes > 0;
+
+const plural = (n: number, one: string, few: string, many: string) => {
+  const d = n % 10;
+  const h = n % 100;
+  return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
+};
+const avg = (b: Book) => (b.sum / b.votes).toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+// В описании английские термины в `обратных кавычках` — показываем их как код.
+const parts = (s = '') => s.split('`').map((text, i) => ({ text, code: i % 2 === 1 }));
+---
+
+<div class="bk-root not-content" data-bk data-api={api}>
+  <svg width="0" height="0" class="bk-defs" aria-hidden="true">
+    <symbol id="bk-star" viewBox="0 0 24 24">
+      <path d="M12 2.8l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.24l-5.66 2.97 1.08-6.3-4.57-4.46 6.32-.92z"></path>
+    </symbol>
+  </svg>
+
+  <div class="bk-chips" role="group" aria-label="Раздел">
+    <button type="button" aria-pressed="true" data-group="">Все <span>{count}</span></button>
+    {
+      groups.map((g) => (
+        <button type="button" aria-pressed="false" data-group={g.label}>
+          {g.label} <span>{g.books.length}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    api && (
+      <p class="bk-note">
+        Оцените книги, которые читали. Оценка анонимная, одна на книгу, её можно изменить. В рейтинг раздела книга
+        попадает после {MIN_VOTES} оценок.
+      </p>
+    )
+  }
+
+  {
+    groups.map((g) => (
+      <section class="bk-group" data-group={g.label}>
+        <h2>
+          {g.label} <span>{g.books.length}</span>
+        </h2>
+        <ol class="bk-list">
+          {g.books.map((b) => (
+            <li class="bk" data-book={b.slug}>
+              <a class="bk-cover" href={b.href}>
+                {b.cover ? (
+                  <img src={b.cover} alt={`Обложка книги ${b.title}`} width="240" height="320" loading="lazy" decoding="async" />
+                ) : (
+                  <span class="bk-fallback">{b.title}</span>
+                )}
+                {b.rank && (
+                  <span class="bk-rank" title={`Место в разделе «${g.label}»`}>
+                    <span class="sr-only">Место в разделе: </span>
+                    {b.rank}
+                  </span>
+                )}
+              </a>
+              <div class="bk-body">
+                <h3 class="bk-title">
+                  <a href={b.href}>{b.title}</a>
+                </h3>
+                {b.author && <p class="bk-author">{b.author}</p>}
+                {b.about && <p class="bk-about">{parts(b.about).map((p) => (p.code ? <code>{p.text}</code> : p.text))}</p>}
+                {showScores && (
+                  <div class="bk-foot">
+                    <span class="bk-score" data-empty={b.votes ? undefined : ''}>
+                      <svg aria-hidden="true">
+                        <use href="#bk-star" />
+                      </svg>
+                      <span class="bk-avg">
+                        <span class="sr-only">Средняя оценка</span>
+                        <b>{b.votes ? avg(b) : ''}</b>
+                      </span>
+                      <span class="bk-count">
+                        {b.votes ? `· ${b.votes} ${plural(b.votes, 'оценка', 'оценки', 'оценок')}` : 'Нет оценок'}
+                      </span>
+                    </span>
+                    {api && (
+                      <span class="bk-vote" hidden>
+                        <span class="bk-vote-label" aria-hidden="true">
+                          Ваша оценка
+                        </span>
+                        <span class="bk-stars" role="group" aria-label={`Ваша оценка книги ${b.title}`}>
+                          {[1, 2, 3, 4, 5].map((n) => (
+                            <button type="button" data-stars={n} aria-pressed="false" aria-label={`${n} из 5`}>
+                              <svg aria-hidden="true">
+                                <use href="#bk-star" />
+                              </svg>
+                            </button>
+                          ))}
+                        </span>
+                        <span class="bk-msg" role="status" />
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  import { createVoting, myVotes } from './book-votes';
+
+  const MESSAGES: Record<string, string> = {
+    ip_limit: 'С вашего адреса сегодня уже много оценок. Попробуйте завтра.',
+    net_limit: 'Из вашей сети эту книгу уже оценили несколько раз.',
+    network: 'Нет связи с сервером оценок. Попробуйте позже.',
+    default: 'Не получилось сохранить оценку. Обновите страницу и попробуйте ещё раз.',
+  };
+
+  const plural = (n: number, one: string, few: string, many: string) => {
+    const d = n % 10;
+    const h = n % 100;
+    return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
+  };
+
+  function renderScore(el: HTMLElement, votes: number, sum: number) {
+    el.removeAttribute('data-empty');
+    el.querySelector('b')!.textContent = (sum / votes).toLocaleString('ru-RU', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    });
+    el.querySelector('.bk-count')!.textContent = `· ${votes} ${plural(votes, 'оценка', 'оценки', 'оценок')}`;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-bk]').forEach((root) => {
+    // Фильтр по разделам.
+    const chips = root.querySelectorAll<HTMLButtonElement>('.bk-chips button');
+    const sections = root.querySelectorAll<HTMLElement>('.bk-group');
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const g = chip.dataset.group;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        sections.forEach((s) => (s.hidden = !!g && s.dataset.group !== g));
+      }),
+    );
+
+    const api = root.dataset.api;
+    if (!api) return;
+    const voting = createVoting(api);
+    const mine = myVotes();
+
+    // Числа на странице обновляются раз в день, при сборке. Читатель, который уже оценивал книги,
+    // сразу видит свежие суммы, иначе после перезагрузки кажется, что его оценка пропала.
+    if (Object.keys(mine).length) {
+      fetch(`${api}/stats`, { credentials: 'omit' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          root.querySelectorAll<HTMLElement>('.bk[data-book]').forEach((card) => {
+            const s = d?.books?.[card.dataset.book!];
+            const score = card.querySelector<HTMLElement>('.bk-score');
+            if (s?.votes && score) renderScore(score, s.votes, s.sum);
+          });
+        })
+        .catch(() => {});
+    }
+
+    root.querySelectorAll<HTMLElement>('.bk[data-book]').forEach((card) => {
+      const book = card.dataset.book!;
+      const box = card.querySelector<HTMLElement>('.bk-vote');
+      const score = card.querySelector<HTMLElement>('.bk-score');
+      if (!box || !score) return;
+      const buttons = [...box.querySelectorAll<HTMLButtonElement>('button[data-stars]')];
+      const msg = box.querySelector<HTMLElement>('.bk-msg')!;
+      const paint = (n: number) =>
+        buttons.forEach((b, i) => {
+          b.classList.toggle('on', i < n);
+          b.setAttribute('aria-pressed', String(i === n - 1));
+        });
+
+      paint(mine[book] ?? 0);
+      box.hidden = false;
+      // Задачу решаем заранее, пока читатель выбирает оценку.
+      const warm = () => voting.prepare().catch(() => {});
+      box.addEventListener('pointerenter', warm);
+      box.addEventListener('focusin', warm);
+
+      buttons.forEach((btn) =>
+        btn.addEventListener('click', async () => {
+          const stars = Number(btn.dataset.stars);
+          box.setAttribute('aria-busy', 'true');
+          paint(stars);
+          msg.className = 'bk-msg';
+          msg.textContent = 'Сохраняем…';
+          const r = await voting.vote(book, stars);
+          box.removeAttribute('aria-busy');
+          if (r.ok) {
+            msg.textContent = 'Спасибо!';
+            renderScore(score, r.votes, r.sum);
+          } else {
+            paint(myVotes()[book] ?? 0);
+            msg.classList.add('is-error');
+            msg.textContent = MESSAGES[r.error] ?? MESSAGES.default;
+          }
+        }),
+      );
+    });
+  });
+</script>
+
+<style>
+  .bk-root {
+    --bk-star: #f2b33d;
+    margin-top: 1.5rem;
+  }
+  :global(:root[data-theme='light']) .bk-root {
+    --bk-star: #d18a00;
+  }
+  .bk-defs {
+    position: absolute;
+  }
+
+  /* Разделы */
+  .bk-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .bk-chips button {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sl-color-gray-2);
+    font: inherit;
+    font-size: var(--sl-text-sm);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .bk-chips button span {
+    color: var(--muted);
+    font-size: 0.78rem;
+  }
+  .bk-chips button:hover {
+    color: var(--sl-color-white);
+  }
+  .bk-chips button[aria-pressed='true'] {
+    border-color: var(--sl-color-accent);
+    color: var(--sl-color-white);
+  }
+  .bk-note {
+    margin: 1rem 0 0;
+    max-width: 46rem;
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+  }
+
+  .bk-group h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 2.75rem 0 1.25rem;
+    font-size: var(--sl-text-h3);
+    line-height: 1.2;
+    color: var(--sl-color-white);
+  }
+  .bk-group h2 span {
+    color: var(--muted);
+    font-size: var(--sl-text-sm);
+    font-weight: 400;
+  }
+  .bk-group[hidden] {
+    display: none;
+  }
+
+  /* Карточка книги */
+  .bk-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr));
+    gap: 2.25rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bk {
+    display: grid;
+    grid-template-columns: 5.75rem 1fr;
+    gap: 1.1rem;
+    align-items: start;
+  }
+  .bk-cover {
+    position: relative;
+    display: block;
+  }
+  .bk-cover img,
+  .bk-fallback {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    transition: transform 0.15s;
+  }
+  .bk-fallback {
+    display: flex;
+    align-items: flex-end;
+    padding: 0.5rem;
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .bk-cover:hover img {
+    transform: translateY(-2px);
+  }
+  .bk-rank {
+    position: absolute;
+    top: -0.55rem;
+    left: -0.55rem;
+    display: grid;
+    place-items: center;
+    min-width: 1.7rem;
+    height: 1.7rem;
+    padding: 0 0.35rem;
+    border-radius: 999px;
+    background: var(--sl-color-white);
+    box-shadow: 0 0 0 3px var(--sl-color-bg);
+    color: var(--sl-color-black);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .bk-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .bk-title {
+    margin: 0;
+    font-size: var(--sl-text-base);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .bk-title a {
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  .bk-title a:hover {
+    color: var(--sl-color-accent);
+  }
+  .bk-author {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+  .bk-about {
+    display: -webkit-box;
+    margin: 0.15rem 0 0;
+    overflow: hidden;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .bk-about code {
+    padding: 0 0.2em;
+    border-radius: 3px;
+    background: var(--sl-color-gray-6);
+    font-size: 0.86em;
+  }
+
+  /* Оценка и голосование */
+  .bk-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 1.25rem;
+    margin-top: 0.45rem;
+    font-size: var(--sl-text-sm);
+  }
+  .bk-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--sl-color-white);
+    font-variant-numeric: tabular-nums;
+  }
+  .bk-score svg {
+    width: 1rem;
+    height: 1rem;
+    fill: var(--bk-star);
+  }
+  .bk-score[data-empty] svg,
+  .bk-score[data-empty] .bk-avg {
+    display: none;
+  }
+  .bk-count {
+    color: var(--muted);
+  }
+  .bk-vote {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.1rem 0.4rem;
+  }
+  .bk-vote[hidden] {
+    display: none;
+  }
+  .bk-vote-label {
+    color: var(--muted);
+  }
+  .bk-stars {
+    display: inline-flex;
+  }
+  .bk-stars button {
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--sl-color-gray-3);
+    cursor: pointer;
+  }
+  .bk-stars svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    transition: transform 0.1s;
+  }
+  .bk-stars button.on,
+  .bk-stars:hover button {
+    color: var(--bk-star);
+  }
+  .bk-stars button.on svg,
+  .bk-stars:hover svg {
+    fill: currentColor;
+  }
+  .bk-stars button:hover ~ button {
+    color: var(--sl-color-gray-3);
+  }
+  .bk-stars button:hover ~ button svg {
+    fill: transparent;
+  }
+  .bk-stars button:hover svg {
+    transform: scale(1.15);
+  }
+  .bk-stars button:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: -2px;
+  }
+  .bk-vote[aria-busy='true'] .bk-stars {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .bk-msg {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .bk-msg.is-error {
+    color: var(--sl-color-red-high, #e5484d);
+  }
+
+  @media (max-width: 40rem) {
+    .bk {
+      grid-template-columns: 4.75rem 1fr;
+      gap: 0.9rem;
+    }
+    .bk-list {
+      gap: 1.75rem;
+    }
+  }
+</style>

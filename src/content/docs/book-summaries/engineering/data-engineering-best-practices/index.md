@@ -5,6 +5,7 @@ head:
     content: "Data Engineering Best Practices: конспект | Инжиниринг Данных"
 description: "Подробный конспект книги Шиллера и Ларошеля на русском: архитектура данных, зоны, data factory, тесты, эксплуатация, доставка данных, MLOps. 18 глав."
 author: "Richard J. Schiller, David Larochelle"
+about: "Практики построения системы данных: зоны и `data factory`, три уровня архитектуры, разработка, тесты, эксплуатация, доставка данных, пересчёты, MLOps и `knowledge graph`. 18 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

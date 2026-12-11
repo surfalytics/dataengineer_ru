@@ -5,6 +5,7 @@ head:
     content: "Apache Iceberg: конспект книги | Инжиниринг Данных"
 description: "Конспект Apache Iceberg: The Definitive Guide: архитектура, движки, эксплуатация и практические сценарии."
 author: "Tomer Shiran, Jason Hughes, Alex Merced"
+about: "Как Iceberg хранит состояние таблицы, обрабатывает чтение и запись и поддерживает несколько движков. Каталоги, обслуживание и миграция"
 sidebar:
   order: 0
   label: "Обзор книги"

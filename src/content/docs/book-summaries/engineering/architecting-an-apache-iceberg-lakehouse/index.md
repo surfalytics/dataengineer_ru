@@ -5,6 +5,7 @@ head:
     content: "Lakehouse на Apache Iceberg: конспект книги | Инжиниринг Данных"
 description: "Конспект книги Алекса Мерседа на русском: как спроектировать lakehouse на Apache Iceberg — хранение, ingestion, каталог, federation, потребление и обслуживание."
 author: "Alex Merced"
+about: "Как спроектировать `lakehouse` на Iceberg: аудит и требования, хранение, `ingestion`, каталог, `federation`, потребление, обслуживание и эксплуатация. 11 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

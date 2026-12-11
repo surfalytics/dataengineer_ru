@@ -5,6 +5,7 @@ head:
     content: "Data engineering на Apache: Spark, Kafka, Flink | Инжиниринг Данных"
 description: "Конспект книги Practical Data Engineering with Apache Projects на русском: lakehouse на Iceberg, Spark, Airflow, CDC, ClickHouse, Flink, pgvector. 10 глав."
 author: "Dunith Danushka"
+about: "Десять проектов для одного интернет-магазина: `lakehouse` на Iceberg, Spark, Superset, Airflow, `CDC` на Debezium и Kafka, ClickHouse, Flink, рекомендации на Spark MLlib и поиск в `pgvector`. 10 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

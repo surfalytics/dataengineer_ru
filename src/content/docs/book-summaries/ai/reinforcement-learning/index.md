@@ -5,6 +5,7 @@ head:
     content: "Обучение с подкреплением: конспект книги Winder | Инжиниринг Данных"
 description: "Конспект книги Reinforcement Learning (Phil Winder) на русском: MDP, Q-learning, DQN, PPO, SAC, RL в продакшене. Разбор 11 глав с кодом на Python."
 author: "Phil Winder"
+about: "Обучение с подкреплением для инженеров: `MDP`, Q-learning, `DQN`, градиент политики, `PPO`, `SAC`, постановка задачи и RL в продакшене. Код на Python. 11 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

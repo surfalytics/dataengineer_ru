@@ -5,6 +5,7 @@ head:
     content: "Trino: The Definitive Guide — конспект на русском | Инжиниринг Данных"
 description: "Подробный конспект книги Trino: The Definitive Guide на русском: архитектура, установка, connector, federated query, SQL, безопасность, продакшен. 13 глав."
 author: "Matt Fuller, Manfred Moser, Martin Traverso"
+about: "Распределённый SQL-движок Trino: архитектура, установка, `connector` к PostgreSQL, Hive, Iceberg, Kafka, federated query, SQL, безопасность и работа в продакшене. 13 глав"
 sidebar:
   order: 0
   label: "Обзор книги"

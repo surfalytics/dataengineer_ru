@@ -5,6 +5,7 @@ head:
     content: "Engineering Executive's Primer Ларсона: конспект | Инжиниринг Данных"
 description: "Конспект книги The Engineering Executive's Primer Уилла Ларсона на русском. Как стать CTO или VP of engineering: стратегия, планирование, найм, оценка, команда."
 author: "Will Larson"
+about: "Как работать `CTO` или `VP of engineering`: получение роли, первые 90 дней, стратегия, планирование, найм, оценка, команда руководителей и уход"
 sidebar:
   order: 0
   label: "Обзор книги"

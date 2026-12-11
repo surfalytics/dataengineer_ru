@@ -5,6 +5,7 @@ head:
     content: "Redefining Data Engineering with AI: конспект | Инжиниринг Данных"
 description: "Конспект книги Redefining Data Engineering with AI на русском: data governance, AI slop, контроль человека, LLM, RAG, MCP и агенты для дата-инженера."
 author: "Ashok Singamaneni, Sarath Chandra Bandaru и др."
+about: "Инжиниринг данных в эпоху AI: data governance, AI slop, LLM, RAG, MCP, агенты. Early Release, вышли главы 1–2"
 sidebar:
   order: 0
   label: "Обзор книги"

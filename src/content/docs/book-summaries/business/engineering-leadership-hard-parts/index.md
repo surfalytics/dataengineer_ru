@@ -5,6 +5,7 @@ head:
     content: "Engineering Leadership: The Hard Parts: конспект | Инжиниринг Данных"
 description: "Конспект книги Engineering Leadership: The Hard Parts на русском. Как руководить инженерной командой в хаосе: роль, команда, направление, бюджет, метрики."
 author: "Juan Pablo Buriticá, James Turnbull"
+about: "Как руководить инженерной командой в хаосе: роль, сплочённая команда, направление, бюджет, техническая стратегия, `RFC`, метрики"
 sidebar:
   order: 0
   label: "Обзор книги"

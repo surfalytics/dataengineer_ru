@@ -5,6 +5,7 @@ head:
     content: "Analytics engineering и dbt: конспект книги | Инжиниринг Данных"
 description: "Подробный конспект книги Analytics Engineering with SQL and dbt на русском: моделирование данных, SQL, dbt, тесты, semantic layer. 6 глав, схемы, практика."
 author: "Rui Machado, Hélder Russa"
+about: "Analytics engineering на `dbt`: моделирование данных, SQL, модели, тесты, документация, `incremental`, `snapshot`, `semantic layer`. SQL-практика на DuckDB"
 sidebar:
   order: 0
   label: "Обзор книги"
