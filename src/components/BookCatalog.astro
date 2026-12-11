@@ -1,7 +1,7 @@
 ---
 // Каталог конспектов книг на /book-summaries/: обложка, о чём книга, оценка читателей, голосование.
 // Книги и разделы: src/nav.mjs. Описание: поле about в index.md книги. Обложка: public/assets/book-covers/<slug>.jpg.
-// Оценки: src/data/book-ratings.json ({ books: { slug: { votes, sum } } }), файл обновляет сборка.
+// Оценки: src/data/book-ratings.json ({ updatedAt, books: { slug: { votes, sum } } }), файл обновляет сборка.
 // В разделе сначала книги с MIN_VOTES+ оценками по байесовскому среднему, потом остальные в порядке nav.mjs.
 // Голосование видно, только если задан PUBLIC_BOOK_VOTES_API (адрес API, см. scripts/book-votes/).
 import { existsSync, readFileSync } from 'node:fs';
@@ -26,7 +26,10 @@ type Book = {
 };
 
 const ratingsFile = process.env.BOOK_RATINGS_FILE || 'src/data/book-ratings.json';
-const stats: Record<string, Stat> = existsSync(ratingsFile) ? (JSON.parse(readFileSync(ratingsFile, 'utf8')).books ?? {}) : {};
+const ratings = existsSync(ratingsFile) ? JSON.parse(readFileSync(ratingsFile, 'utf8')) : {};
+const stats: Record<string, Stat> = ratings.books ?? {};
+// Когда сборка взяла оценки из API. Если этим числам больше суток, страница возьмёт свежие из API.
+const ratingsAt: string | undefined = ratings.updatedAt;
 const totalVotes = Object.values(stats).reduce((a, s) => a + s.votes, 0);
 // Среднее по всем книгам: к нему «тянется» книга с малым числом оценок.
 const mean = totalVotes ? Object.values(stats).reduce((a, s) => a + s.sum, 0) / totalVotes : 0;
@@ -70,7 +73,7 @@ const avg = (b: Book) => (b.sum / b.votes).toLocaleString('ru-RU', { minimumFrac
 const parts = (s = '') => s.split('`').map((text, i) => ({ text, code: i % 2 === 1 }));
 ---
 
-<div class="bk-root not-content" data-bk data-api={api}>
+<div class="bk-root not-content" data-bk data-api={api} data-ratings-at={ratingsAt}>
   <svg width="0" height="0" class="bk-defs" aria-hidden="true">
     <symbol id="bk-star" viewBox="0 0 24 24">
       <path d="M12 2.8l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.24l-5.66 2.97 1.08-6.3-4.57-4.46 6.32-.92z"></path>
@@ -170,6 +173,8 @@ const parts = (s = '') => s.split('`').map((text, i) => ({ text, code: i % 2 ===
 <script>
   import { createVoting, myVotes } from './book-votes';
 
+  const DAY = 24 * 60 * 60 * 1000;
+
   const MESSAGES: Record<string, string> = {
     ip_limit: 'С вашего адреса сегодня уже много оценок. Попробуйте завтра.',
     net_limit: 'Из вашей сети эту книгу уже оценили несколько раз.',
@@ -209,9 +214,11 @@ const parts = (s = '') => s.split('`').map((text, i) => ({ text, code: i % 2 ===
     const voting = createVoting(api);
     const mine = myVotes();
 
-    // Числа на странице обновляются раз в день, при сборке. Читатель, который уже оценивал книги,
-    // сразу видит свежие суммы, иначе после перезагрузки кажется, что его оценка пропала.
-    if (Object.keys(mine).length) {
+    // Числа в HTML записала сборка, она идёт каждую ночь. Свежие числа берём из API, если:
+    // - читатель уже оценивал книги: иначе после перезагрузки кажется, что его оценка пропала;
+    // - числам в HTML больше суток или их нет: ночная сборка не прошла или API тогда не ответил.
+    const fresh = Date.now() - Date.parse(root.dataset.ratingsAt ?? '') < DAY; // нет даты: NaN, не свежие
+    if (Object.keys(mine).length || !fresh) {
       fetch(`${api}/stats`, { credentials: 'omit' })
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {

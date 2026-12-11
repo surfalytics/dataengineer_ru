@@ -13,7 +13,12 @@ Readers rate books on `/book-summaries/` with 1–5 stars. There are no accounts
 | Book list | `src/pages/books.json.ts` | `/books.json`. The API takes votes only for these books |
 | Ratings in the build | `fetch-ratings.mjs` | Before each build, saves `/stats` to `src/data/book-ratings.json` (not in git) |
 
-The site rebuilds every night (cron in `deploy.yml`). So ranks and averages change once a day. A reader who voted sees fresh numbers at once.
+The site rebuilds every night (cron in `deploy.yml`). So ranks and averages change once a day.
+
+The page loads fresh numbers from `/stats` in two cases:
+
+- The reader has voted in this browser. They see fresh numbers at once.
+- The numbers in the page are older than 24 hours, or missing. This happens when GitHub skips the nightly run, or the API did not answer during the build. So, while the API works, readers never see numbers older than one day.
 
 ## Bot protection
 
