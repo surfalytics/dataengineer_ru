@@ -1,0 +1,42 @@
+name: Check book votes
+
+# Каждые 6 часов проверяем голосование за книги: API отвечает, защита от ботов включена, каталог открыт.
+# В базу ничего не пишет. Если проверка не прошла, запуск падает, и GitHub шлёт письмо тому,
+# кто последним менял расписание (нужна настройка github.com/settings/notifications, Actions: Email).
+# Ночная сборка сайта при сломанном API не падает: она только пишет предупреждение.
+on:
+  schedule:
+    - cron: '40 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      api:
+        description: 'Адрес API. Неверный адрес проверит письмо об ошибке. Пусто: рабочий API'
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/book-votes
+      - name: Check API and catalog (up to 3 tries)
+        shell: bash
+        env:
+          # Тот же адрес, что в deploy.yml.
+          PUBLIC_BOOK_VOTES_API: ${{ github.event.inputs.api || 'https://d5d2gvvolrk4blr8mups.fovt0b64.apigw.yandexcloud.net' }}
+        run: |
+          # Один сбой сети не считаем поломкой: пробуем 3 раза с паузой в минуту.
+          for try in 1 2 3; do
+            echo "Попытка $try из 3"
+            if node scripts/book-votes/smoke.mjs --site | tee result.txt; then exit 0; fi
+            if [ "$try" -lt 3 ]; then sleep 60; fi
+          done
+          # Причина видна сразу на странице запуска.
+          grep '✗' result.txt | sed 's/^/::error::/' || echo '::error::Проверка не прошла. Подробности в логе.'
+          exit 1

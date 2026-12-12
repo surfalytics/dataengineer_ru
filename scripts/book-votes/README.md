@@ -46,14 +46,23 @@ Folder `default`. All resources are named `book-votes`.
 - The secret `VOTES_SECRET` is in `.env` (not in git) and in the function settings. If you change it, the IP and network limits reset.
 - Function logs: Yandex closed Cloud Logging to new accounts on 2026-10-22. Look in Monium.
 
+## Alerts
+
+`.github/workflows/book-votes-check.yml` runs `smoke.mjs --site` every 6 hours. It tries up to 3 times, one minute apart. If all tries fail, the run fails and GitHub sends an email.
+
+- The email goes to the person who last changed the schedule in that file. They need this setting in GitHub: Settings → Notifications → Actions → Email, "Only notify for failed workflows".
+- To test the email: Actions → Check book votes → Run workflow, and enter a wrong API address.
+- The nightly site build does not fail when the API is down. It only prints a warning.
+- GitHub turns off scheduled runs after 60 days with no repository activity. Then there are no checks and no emails.
+
 ## Commands
 
 ```bash
 # Deploy or update. Safe to run again.
 bash scripts/book-votes/deploy.sh
 
-# Check the live API. Writes nothing.
-node scripts/book-votes/smoke.mjs https://d5d2gvvolrk4blr8mups.fovt0b64.apigw.yandexcloud.net
+# Check the live API. Writes nothing. With --site, also checks the catalog page and /books.json.
+node scripts/book-votes/smoke.mjs https://d5d2gvvolrk4blr8mups.fovt0b64.apigw.yandexcloud.net --site
 
 # Tests in memory
 node scripts/book-votes/test.mjs
